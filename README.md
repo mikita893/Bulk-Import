@@ -1,18 +1,24 @@
-# Bulk Import: Wspólna Galaktyka — v29
+# Bulk Import: Wspólna Galaktyka — v30
 
 Historia zmian: [CHANGELOG.md](CHANGELOG.md) — aktualizowana przy każdym nowym wydaniu, począwszy od v16.
 
-**Jedna gra, jeden plik, dwa sposoby uruchomienia:** [Bulk-Import-v29.html](Bulk-Import-v29.html). Nowa wspólna gałąź: [`feature/bulk-import-unified-v13`](https://github.com/mikita893/Bulk-Import/tree/feature/bulk-import-unified-v13). Zawiera pełną kampanię 3D, kooperację, Salesforce kontra Excel i minigry **Bird Game 3**, **Gwintforce: Wojna rekordów**, **CSV Double**, **Sudoku**, **Metro Import 3D**, **Apex Souls 3D**, **Grand Theft CSV: Vice Import** i **Importic: Kolonia Legacy**. Wcześniejsze wydania HTML i gałęzie pozostają zachowane.
+**Jedna gra, jeden plik, dwa sposoby uruchomienia:** [Bulk-Import-v30.html](Bulk-Import-v30.html). Nowa wspólna gałąź: [`feature/bulk-import-unified-v13`](https://github.com/mikita893/Bulk-Import/tree/feature/bulk-import-unified-v13). Zawiera pełną kampanię 3D, kooperację, Salesforce kontra Excel i minigry **Bird Game 3**, **Gwintforce: Wojna rekordów**, **CSV Double**, **Sudoku**, **Metro Import 3D**, **Apex Souls 3D**, **Grand Theft CSV: Vice Import** i **Importic: Kolonia Legacy**. Wcześniejsze wydania HTML i gałęzie pozostają zachowane.
+
+## Protokół NULL
+
+Po ukończeniu Sandbox-7 spotkasz Lyrę Voss w laboratorium. Po Archiwum Protean do warsztatu trafi Kael Drake. Podejdź do postaci i naciśnij **F**. Znak nad głową oznacza nowy temat. Na mapie **M** i w terminalu znajdziesz dziennik NULL z celem kolejnej wyprawy. Podczas rozmów w tle możesz podejść i nacisnąć **E**, żeby zareagować.
+
+Archiwum Usuniętych, Rollback Sumienia i FINAL_FINAL_REAL_v7 mają własne mapy, walki i decyzje. Na ich odblokowanie wpływają śledztwo oraz postęp pierwszych czterech operacji kampanii. Wyprawy są dostępne również po zwycięstwie nad Excelem. Terminale na miejscu obsługujesz klawiszem **E**. W dzienniku zostają decyzje dotyczące raportu i pamięci załogi.
 
 ## Pobierz HTML i graj lokalnie
 
-Pobierz **Bulk-Import-v29.html** i otwórz go w przeglądarce z WebGL. Wystarcza ten jeden plik: kampania, Three.js, grafika, dźwięki, Bird Game 3, Gwintforce, CSV Double, Sudoku, Metro Import, Apex Souls, Vice Import i Importic są osadzone. Nie potrzebujesz serwera, połączenia z Internetem ani pozostałych plików repozytorium.
+Pobierz **Bulk-Import-v30.html** i otwórz go w przeglądarce z WebGL. Wystarcza ten jeden plik: kampania, Three.js, grafika, dźwięki, Bird Game 3, Gwintforce, CSV Double, Sudoku, Metro Import, Apex Souls, Vice Import i Importic są osadzone. Nie potrzebujesz serwera, połączenia z Internetem ani pozostałych plików repozytorium.
 
 Menu automatycznie rozpoznaje uruchomienie z pliku. **Kampania solo działa offline; Bird Game 3 i Gwintforce uruchomisz w terminalu na statku; CSV Double otworzysz wewnątrz Bird Game 3, a Sudoku wewnątrz CSV Double. Kooperacja, VS oraz dołączanie do pokoju są wyszarzone.** Tryb lokalny nie otwiera WebSocketów i nie pobiera konfiguracji. Rekord minigry i kampania zapisują się w localStorage, jeżeli przeglądarka na to pozwala. Różne pliki mogą mieć odrębną pamięć: przed zmianą wydania wyeksportuj kampanię do JSON, a następnie ją zaimportuj.
 
 ## Publiczny link do solo — GitHub Pages
 
-Przygotowana strona: **https://mikita893.github.io/Bulk-Import/**. Właściciel musi ją jednorazowo włączyć: **Settings → Pages → Deploy from a branch → feature/bulk-import-unified-v13 → /docs → Save**. Po publikacji gracze wchodzą bez logowania, konta i karty. Pełna instrukcja: [docs/GITHUB-PAGES.md](docs/GITHUB-PAGES.md).
+Graj w przeglądarce: **https://mikita893.github.io/Bulk-Import/**. Po publikacji gracze wchodzą bez logowania, konta i karty. Pełna instrukcja: [docs/GITHUB-PAGES.md](docs/GITHUB-PAGES.md).
 
 `npm run build:client` aktualizuje też `docs/index.html`, więc kolejne pushe na gałąź gry publikują nowe wydanie pod tym samym linkiem. Dostępne są solo i wszystkie minigry, multi pozostaje wyszarzone. Postęp zapisuje się w przeglądarce pod stałym adresem. Przy przejściu z lokalnego pliku przenieś zapis eksportem/importem JSON. Przycisk nad grą pobiera aktualny oryginalny HTML. Alwaysdata nadal jest wstrzymane.
 
@@ -39,14 +45,14 @@ Otwórz `http://localhost:3000`. Serwer udostępnia ten sam HTML; po udanym poł
 
 - **Nowości v23:** malowane portrety postaci na kartach Gwintforce, głos komandora i bogatsze efekty walki oraz zakupów. Po ukończeniu Sudoku automatycznie otwiera się **Metro Import 3D — Ucieczka przed Audytem**: bieg po trzech torach, skok, ślizg, pociągi, CSV i bonusy. Start biegu na ekranie minigry; powrót zachowuje ukończone Sudoku. Szczegóły: [DESIGN-v23.md](DESIGN-v23.md).
 
-- **Polski dubbing (rozbudowany w v23):** 290 nagrań dialogów, odpowiedzi komandora i załogi, Zwiastuna, Excela, hologramu Marca i wybranych komunikatów. Przycisk **DUBBING** na górnym pasku kampanii otwiera głośność, wyłącznik i odsłuch obsady. Kwestie można pomijać i powtarzać; tekst pozostaje widoczny. Nagrania są osadzone w HTML i działają offline, bez syntezy w przeglądarce ani serwera TTS. Szczegóły: [DESIGN-v22.md](DESIGN-v22.md).
+- **Polski dubbing (rozbudowany w v30):** 537 nagrań dialogów, odpowiedzi komandora, Lyry, Kaela i pozostałej załogi, Zwiastuna, Excela, hologramu Marca i wybranych komunikatów. Przycisk **DUBBING** na górnym pasku kampanii otwiera głośność, wyłącznik i odsłuch obsady. Kwestie można pomijać i powtarzać; tekst pozostaje widoczny. Nagrania są osadzone w HTML i działają offline, bez syntezy w przeglądarce ani serwera TTS. Szczegóły: [DESIGN-v22.md](DESIGN-v22.md).
 
 - **Zmiany v21:** klikalne kafelki zbrojowni z pięcioma segmentami ulepszenia, ceną i stanem MAX; animowany chód, ataki i odrzut broni przeciwników oraz obrót postaci ze świetlnym śladem podczas uniku R. Szczegóły: [DESIGN-v21.md](DESIGN-v21.md).
 
 - **Kampania solo 3D:** statek, proteańska załoga, rozmowy, relacje i romanse, zdrady, ulepszenia, apteczki, kolejne mapy, Zwiastun oraz obie formy finałowego Excela. Dotychczasowe mechaniki i zapisy pozostają zachowane.
 - **Kooperacja, do 3 osób:** osobna kampania sześciu misji, wspólne kredyty i wyposażenie, ratowanie powalonych graczy oraz finał z pomocą hologramu Marca.
 - **VS, 1v1 / 2v2 / 3v3:** równe podstawowe statystyki, różne umiejętności frakcji, symetryczna arena, odrodzenia i brak friendly fire. Salesforce: Apex i Permission Set. Excel: tabela przestawna i Ctrl+Z.
-- **Bird Game 3:** leśna arena 3D inspirowana ekranami i żartami z mema. Wybierz gołębia, wronę, sowę, kolibra, kaczkę albo Opium Birda: różnią się modelem, statystykami i mocą Q. Opium Bird ma biały, postrzępiony model z maskowym dziobem, zamrażające dziobnięcie i Winter Release (lodowy oddech i aura). Po odmarznięciu boty mają 2 s odporności. Zbieraj CSV, dziob boty i dostarcz 8 rekordów do niebieskiego gniazda w 120 sekund. Masz trzy próby i limit trzech CSV w dziobie, sygnalizowany stałym komunikatem o pełnym dziobie. Jest tylko 12 CSV: sześć luźnych (także w powietrzu), sześć u botów. Pliki nie odrastają; odbierz je przeciwnikom lub z ich gniazda Camp Cache. Czerwony stożek uprzedza atak o 0,9–1,05 s i pozostaje skierowany w to samo miejsce, aby dało się uniknąć trafienia. Las, staw, gniazda, ptaki i portrety są proceduralne, bez pobierania assetów.
+- **Bird Game 3:** leśna arena 3D inspirowana ekranami i żartami z mema. Wybierz gołębia, wronę, sowę, kolibra, kaczkę albo Opium Birda: różnią się modelem, statystykami i mocą Q. Opium Bird ma biały, postrzępiony model z maskowym dziobem, zamrażające dziobnięcie i Winter Release (lodowy oddech i aura). Po odmarznięciu boty mają 2 s odporności. Zbieraj CSV, dziob boty i dostarcz 8 rekordów do niebieskiego gniazda w 120 sekund. Masz trzy próby i limit trzech CSV w dziobie, sygnalizowany stałym komunikatem o pełnym dziobie. Jest tylko 12 CSV: sześć luźnych (także w powietrzu), trzy u botów i trzy w twoim gnieździe. Sroka wynosi po jednym CSV do Camp Cache. Pierwsze gniazdo z ośmioma plikami wygrywa. Pliki nie odrastają; odbierz je przeciwnikom lub z ich gniazda Camp Cache. Czerwony stożek uprzedza atak o 0,9–1,05 s i pozostaje skierowany w to samo miejsce, aby dało się uniknąć trafienia. Las, staw, gniazda, ptaki i portrety są proceduralne, bez pobierania assetów.
 
 - **Gwintforce: Wojna rekordów:** lokalna karcianka przeciw Vaelowi, Syrze albo ExcelBotowi. Trzy rzędy, maksymalnie trzy rundy, pas, więzi, morale, szpiedzy, medycy, bohaterowie, pogoda, Keynote, podmiana i DELETE. Darmowa talia startowa liczy 20 kart. Nowe karty kupisz za kredyty w **Zbrojownia → Karty do Gwintforce**. Pierwsza wygrana z każdym rywalem daje unikalną kartę. W terminalu ułożysz talię (16–24 kart, minimum 12 jednostek). Nieobecny załogant nie zagra; ExcelBot jest zawsze dostępny. Kolekcja, talia i wygrane zapisują się z kampanią, także w JSON. Starsze zapisy otrzymują darmowy zestaw.
 
@@ -58,11 +64,11 @@ Bird Game 3 jest częścią kampanii, dostępną wyłącznie w **głównym termi
 
 ## Sterowanie i zapis
 
-Kampania: WASD / strzałki — ruch, Shift — sprint, mysz — cel, LPM / spacja — ogień, Q — efekt masy, C — ZIPsert, R — unik, F — załoga, E — główny terminal, retranslator lub pomoc Marca, M — misje, U — ulepszenia, P — pauza.
+Kampania: WASD / strzałki — ruch, Shift — sprint, mysz — cel, LPM — ogień, Q — efekt masy, C — ZIPsert, spacja — przewrót w kierunku ruchu (również R), F — załoga, E — główny terminal, retranslator lub pomoc Marca, M — misje, U — ulepszenia, P — pauza.
 
 Multiplayer: WASD, mysz i strzał; Q — atak, F — obrona, C / R — dash, E — reanimacja lub wsparcie. Menu nie zatrzymuje meczu pozostałych graczy.
 
-Bird Game 3: WASD / strzałki — ruch; spacja — wzlot; Shift — sprint; J / LPM — dziobnięcie pobliskiego bota; Q — moc ptaka; C — unik; P / Escape — pauza; PPM z ruchem myszy — kamera. Na małym ekranie są przyciski dotykowe. Lot i sprint zużywają wytrzymałość; na wyczerpaniu ptak musi odpocząć. Utrata widoczności lub fokusu zatrzymuje mecz. Rekord i wybór ptaka zapisują się osobno; wynik starej minigry z v13 pozostaje w archiwum.
+Bird Game 3: WASD / strzałki — ruch; spacja — wzlot; Shift — sprint; J / LPM — atak stożkowy przed dziobem, B — zrzut jaja; Q — moc ptaka; C — unik; P / Escape — pauza; PPM z ruchem myszy — kamera. Na małym ekranie są przyciski dotykowe. Lot i sprint zużywają wytrzymałość; na wyczerpaniu ptak musi odpocząć. Utrata widoczności lub fokusu zatrzymuje mecz. Rekord i wybór ptaka zapisują się osobno; wynik starej minigry z v13 pozostaje w archiwum.
 
 Metro Import 3D: **A/D lub ←/→** — zmiana toru; **W/↑/spacja** — skok; **S/↓** — ślizg lub szybkie opadanie; **P/Escape** — pauza. Telefon: gesty i przyciski ekranowe. Rekord zapisuje się osobno pod `bulk-import-metro-runner-v1`.
 

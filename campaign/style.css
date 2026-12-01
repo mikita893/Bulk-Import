@@ -1372,3 +1372,37 @@ body[data-encounter='excel'] #boss-hud {
   color: #91daca;
   margin-right: 6px;
 }
+
+.null-profile {
+  display: grid;
+  grid-template-columns: minmax(76px, 115px) minmax(0, 1fr);
+  align-items: start;
+  gap: 15px;
+  margin: 6px 0 12px;
+}
+.null-portrait {
+  width: 100%;
+  height: auto;
+  border: 1px solid #526178;
+  border-radius: 8px;
+}
+.null-line {
+  margin: 0 0 0.65em;
+  line-height: 1.55;
+}
+.null-line b {
+  display: block;
+  color: #a6e2de;
+  font-size: 0.81em;
+  letter-spacing: 0.04em;
+}
+.null-kicker {
+  color: #d8b8ff;
+}
+#panel-body details {
+  margin: 0.8em 0;
+}
+#panel-body summary {
+  cursor: pointer;
+  color: #a4ded9;
+}

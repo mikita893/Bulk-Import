@@ -44,6 +44,8 @@ function catalogue() {
   for (const e of VOICE_EVENTS) add(e.speaker, e.text);
   for (const text of [...Object.values(HERO_LINES), ...Object.values(HERO_BARKS).flat()])
     add('hero', text);
+  for (const [speaker, text] of require('../campaign/null-dialogues.js').nullVoiceLines())
+    add(speaker, text);
   return [...rows.values()];
 }
 module.exports = { catalogue, profileVersion };

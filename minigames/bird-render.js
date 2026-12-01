@@ -66,7 +66,7 @@ class BulkBirdRenderer {
       this.players[id] = this.makeBird(id);
       this.scene.add(this.players[id].root);
     }
-    this.enemies = ['crow', 'owl', 'hummingbird'].map((id) => {
+    this.enemies = ['crow', 'owl', 'hummingbird', 'crow'].map((id) => {
       const model = this.makeBird(id);
       this.scene.add(model.root);
       return model;
@@ -124,6 +124,56 @@ class BulkBirdRenderer {
       this.scene.add(m);
       return m;
     });
+    const thief = this.enemies[3];
+    thief.body.scale.setScalar(1.12);
+    this.mesh(
+      thief.body,
+      this.geo.sphere,
+      this.mat('magpieBreast', 0xf3efdf),
+      0,
+      0.22,
+      0.38,
+      0.48,
+      0.46,
+      0.5,
+    );
+    this.mesh(
+      thief.body,
+      this.geo.sphere,
+      this.mat('magpieTail', 0x1e595e),
+      0,
+      0.15,
+      -1,
+      0.22,
+      0.12,
+      0.95,
+    );
+    const badge = this.label('SROKA / ZŁODZIEJKA');
+    badge.position.y = 2.7;
+    badge.scale.set(3.2, 0.42, 1);
+    thief.root.add(badge);
+    this.playerCone = new THREE.Mesh(
+      this.geo.attack,
+      new THREE.MeshBasicMaterial({
+        color: 0x42fbe4,
+        opacity: 0.54,
+        transparent: true,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+    );
+    this.eggModel = this.mesh(
+      this.scene,
+      this.geo.sphere,
+      this.mat('fallingEgg', 0xffe7a5),
+      0,
+      0,
+      0,
+      0.26,
+      0.36,
+      0.26,
+    );
+    this.scene.add(this.playerCone);
     const frostPoints = [];
     for (let i = 0; i < 24; i++) {
       const a = (-Math.PI * 2) / 9 + (i * Math.PI * 4) / 9 / 24,
@@ -715,6 +765,18 @@ class BulkBirdRenderer {
         ring.material.opacity = (f.life / f.total) * 0.7;
       }
     });
+    this.playerCone.visible = !preview && game.player.alive && game.player.peck > 0;
+    if (this.playerCone.visible) {
+      const p = game.player;
+      this.playerCone.position.set(p.x, Math.max(0.15, p.attackY - 0.65), p.z);
+      this.playerCone.rotation.y = p.attackAngle;
+      this.playerCone.scale.setScalar(p.attackRange);
+    }
+    this.eggModel.visible = !preview && !!game.egg;
+    if (this.eggModel.visible) {
+      const { x, y, z } = game.egg;
+      this.eggModel.position.set(x, y, z);
+    }
     this.renderFrost(game, time, preview);
     if (preview) {
       this.target.set(-6, 4.8, 8);

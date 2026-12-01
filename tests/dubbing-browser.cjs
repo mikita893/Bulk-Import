@@ -37,7 +37,7 @@ const { createGameServer } = require('../server/index.cjs'),
     let frame = await (await page.locator('#campaign-frame').elementHandle()).contentFrame();
     console.log('dubbing: campaign boot');
     await frame.locator('#voice-settings').click();
-    assert.equal(await frame.locator('[data-voice-sample]').count(), 7);
+    assert.equal(await frame.locator('[data-voice-sample]').count(), 9);
     await frame.getByRole('button', { name: 'Wróć', exact: true }).click();
     assert(
       await frame.getByRole('button', { name: '▶ ROZPOCZNIJ KAMPANIĘ', exact: true }).isVisible(),
@@ -85,7 +85,7 @@ const { createGameServer } = require('../server/index.cjs'),
     await frame.locator('#voice-enabled').check();
     await frame.locator('#voice-volume').fill('45');
     assert.equal(await frame.locator('#voice-volume-value').textContent(), '45%');
-    for (const speaker of ['hero', 'syra', 'excel', 'reaper', 'marc', 'ship']) {
+    for (const speaker of ['hero', 'syra', 'excel', 'reaper', 'marc', 'ship', 'lyra', 'kael']) {
       await frame.locator('[data-voice-sample="' + speaker + '"]').click();
       await frame.waitForFunction(
         (s) =>
@@ -95,7 +95,7 @@ const { createGameServer } = require('../server/index.cjs'),
         speaker,
       );
     }
-    console.log('dubbing: seven samples played');
+    console.log('dubbing: nine samples played');
     await page.setViewportSize({ width: 430, height: 932 });
     assert(await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     await page.screenshot({ path: '/tmp/bulk-v' + release.major + '-dubbing-mobile.png' });
@@ -152,9 +152,16 @@ const { createGameServer } = require('../server/index.cjs'),
       mouse.down = false;
     });
     const shots = await frame.evaluate(() => soundEffects.counts.shot || 0);
-    await page.keyboard.down('Space');
+    await page.keyboard.press('Space');
+    assert(
+      await frame.evaluate(
+        (n) => (soundEffects.counts.shot || 0) === n && dodgeCooldown > 0,
+        shots,
+      ),
+    );
+    await page.mouse.down();
     await frame.waitForFunction((n) => (soundEffects.counts.shot || 0) > n, shots);
-    await page.keyboard.up('Space');
+    await page.mouse.up();
     assert(await frame.evaluate(() => soundEffects.active.size <= 32));
     await frame.evaluate(() => notify('EXCEL: „Scal komórki” / test'));
     await frame.waitForFunction(() => dubbing.audio.currentTime > 0.05);
@@ -188,7 +195,7 @@ const { createGameServer } = require('../server/index.cjs'),
       await context.close();
       return count;
     });
-    assert(decoded >= 290);
+    assert.equal(decoded, 537);
     assert.deepEqual(traffic, []);
     await context.close();
     // Same-origin reload preserves dubbing preferences independently from campaign saves.
@@ -215,7 +222,7 @@ const { createGameServer } = require('../server/index.cjs'),
     console.log(
       'PASS prerecorded dubbing: ' +
         decoded +
-        ' real MP3s decoded with nonzero audio, standalone/no traffic, seven voices, actual playback progress, crew questions/replies, skip/replay, volume/mute, Marc priority, pause/navigation cleanup, settings overlay/return, mobile and saved preferences.',
+        ' real MP3s decoded with nonzero audio, standalone/no traffic, nine voices, actual playback progress, crew questions/replies, skip/replay, volume/mute, Marc priority, pause/navigation cleanup, settings overlay/return, mobile and saved preferences.',
     );
   } finally {
     await browser?.close();

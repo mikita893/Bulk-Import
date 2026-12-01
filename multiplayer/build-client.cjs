@@ -32,6 +32,12 @@ const campaign = versioned(
     .replace('/*CAMPAIGN_APP*/', () =>
       [
         'campaign/dialogues.js',
+        'campaign/null-dialogues.js',
+        'campaign/null-state.js',
+        'campaign/null-world.js',
+        'campaign/null-ship.js',
+        'campaign/null-missions.js',
+        'campaign/omega-hazards.js',
         'campaign/game.js',
         'campaign/enemy-models.js',
         'campaign/actor-animation.js',

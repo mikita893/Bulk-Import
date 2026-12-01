@@ -47,7 +47,7 @@ test('recording catalogue covers every dialogue and ships verified playable-size
   assert.equal(pack.length, rows.length);
   assert(pack.length >= 290);
   assert.equal(new Set(pack.map((c) => c.id)).size, pack.length);
-  assert.equal(new Set(pack.map((c) => c.speaker)).size, 7);
+  assert.equal(new Set(pack.map((c) => c.speaker)).size, 9);
   for (const c of pack) {
     assert(c.duration > 0.3 && c.duration < 40);
     assert(Buffer.from(c.data, 'base64').length > 2000);

@@ -88,9 +88,9 @@ class BulkBirdGame {
         '</small></span></button>',
     )
     .join('')}</div>
-  <div class="bird-bottom"><p><kbd>WASD</kbd> ruch · <kbd>SPACJA</kbd> wzlot · <kbd>SHIFT</kbd> sprint · <kbd>J / LPM</kbd> dziób · <kbd>Q</kbd> moc · <kbd>C</kbd> unik · <kbd>P / ESC</kbd> pauza · PPM: kamera</p><div><button id="bird-double">CSV Double · gra w symbole</button><button id="bird-pause" disabled>Pauza</button><button id="bird-restart">Wybierz ptaka</button></div></div>
-  <div class="bird-touch" aria-label="Sterowanie dotykowe"><div><button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div><div><button data-key="Space">LOT</button><button data-key="KeyJ">DZIÓB</button><button data-key="KeyQ">Q</button><button data-key="KeyC">UNIK</button></div></div>
-  <p class="bird-joke" id="bird-joke">„Koliber dostał nerfa? Nie, tylko zmniejszono czcionkę w patch notes.”</p><div class="bird-phases"><span>1 / WYBIERZ PTAKA</span><span>2 / ZBIERZ CSV · MAKS. 3 W DZIOBIE</span><span>3 / ODBIERZ CSV BOTOM LUB Z CAMP CACHE</span></div></div>`;
+  <div class="bird-bottom"><p><kbd>WASD</kbd> ruch · <kbd>SPACJA</kbd> wzlot · <kbd>SHIFT</kbd> sprint · <kbd>J / LPM</kbd> stożek dzioba · <kbd>B</kbd> zrzut jaja · <kbd>Q</kbd> moc · <kbd>C</kbd> unik · <kbd>P / ESC</kbd> pauza · PPM: kamera</p><div><button id="bird-double">CSV Double · gra w symbole</button><button id="bird-pause" disabled>Pauza</button><button id="bird-restart">Wybierz ptaka</button></div></div>
+  <div class="bird-touch" aria-label="Sterowanie dotykowe"><div><button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div><div><button data-key="Space">LOT</button><button data-key="KeyJ">DZIÓB</button><button data-key="KeyB">JAJO</button><button data-key="KeyQ">Q</button><button data-key="KeyC">UNIK</button></div></div>
+  <p class="bird-joke" id="bird-joke">„Koliber dostał nerfa? Nie, tylko zmniejszono czcionkę w patch notes.”</p><div class="bird-phases"><span>1 / WYBIERZ PTAKA</span><span>2 / ZBIERZ CSV · MAKS. 3 W DZIOBIE</span><span>3 / BROŃ GNIAZDA PRZED SROKĄ</span></div></div>`;
     this.$ = (id) => host.querySelector('#' + id);
     this.canvas = this.$('bird-canvas');
     try {
@@ -118,7 +118,7 @@ class BulkBirdGame {
         return;
       }
       this.keys[e.code] = true;
-      if (!e.repeat && ['KeyQ', 'KeyC'].includes(e.code)) this.edge[e.code] = true;
+      if (!e.repeat && ['KeyQ', 'KeyC', 'KeyB'].includes(e.code)) this.edge[e.code] = true;
     };
     this.onUp = (e) => (this.keys[e.code] = false);
     this.onBlur = () => this.pause();
@@ -281,7 +281,7 @@ class BulkBirdGame {
     this.$('bird-pause').textContent = 'Pauza';
     if (!resuming) {
       this.game.event(
-        '8 z 12 CSV do niebieskiego gniazda. Pliki też w powietrzu! Czerwony stożek: nadchodzi atak, użyj C albo odleć.',
+        'Masz 3 CSV. Pierwsze gniazdo z 8 wygrywa! Pilnuj sroki. J/LPM: stożek przed dziobem. B: zrzuć jajo na cel poniżej.',
       );
       this.renderer.render(this.game, 1, this.game.time);
     }
@@ -344,7 +344,10 @@ class BulkBirdGame {
         ('Wysokość ' + p.y.toFixed(1) + ' m · pliki: ziemia i powietrze'),
     );
     this.$('bird-cargo-full').hidden = p.cargo < 3;
-    this.set('bird-delivered', 'IMPORT ' + g.delivered + ' / ' + g.goal);
+    this.set(
+      'bird-delivered',
+      'Twoje ' + g.delivered + '/' + g.goal + ' · Camp Cache ' + g.enemyVault + '/' + g.goal,
+    );
     this.set('bird-timer', Math.ceil(g.remaining) + ' s');
     this.set(
       'bird-lives',
@@ -362,7 +365,10 @@ class BulkBirdGame {
     );
     this.set(
       'bird-dash-status',
-      'C · Ptasia migracja / ' + (p.dashCooldown > 0 ? p.dashCooldown.toFixed(1) + ' s' : 'GOTOWA'),
+      (g.eggCooldown ? 'B · jajo ' + g.eggCooldown.toFixed(1) + ' s' : 'B · jajo gotowe') +
+        ' / ' +
+        'C · Ptasia migracja / ' +
+        (p.dashCooldown > 0 ? p.dashCooldown.toFixed(1) + ' s' : 'GOTOWA'),
     );
     this.set('bird-joke', g.status);
     this.$('bird-respawn').hidden = p.alive;
@@ -397,6 +403,7 @@ class BulkBirdGame {
           fly: !!this.keys.Space,
           sprint: !!(this.keys.ShiftLeft || this.keys.ShiftRight),
           fire: !!(this.keys.KeyJ || this.keys.MouseFire),
+          egg: !!this.edge.KeyB,
           skill: !!this.edge.KeyQ,
           dash: !!this.edge.KeyC,
         });

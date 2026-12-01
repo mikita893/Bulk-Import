@@ -189,7 +189,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     await page.screenshot({ path: '/tmp/bulk-unified-v' + release.major + '-bird-select.png' });
     await page.locator('#bird-start').click();
     await page.keyboard.press('KeyQ');
-    await page.waitForFunction(() => BulkUnified.bird.game.delivered >= 1);
+    await page.waitForFunction(() => BulkUnified.bird.game.delivered > 3);
     const before = await page.evaluate(() => ({
       z: BulkUnified.bird.game.player.z,
       y: BulkUnified.bird.game.player.y,
@@ -217,6 +217,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       e.hp = 34;
       e.inv = 0;
       e.alive = true;
+      p.heading = Math.PI / 2;
       p.attackCooldown = 0;
     });
     await page.keyboard.down('KeyJ');
@@ -362,16 +363,18 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     assert(await online.locator('#create-versus').isEnabled());
     await online.locator('#play-campaign').click();
     frame = await campaignFrame(online);
-    await frame.locator('#import-file').setInputFiles({
-      name: 'previous-solo-v10.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(
-        JSON.stringify({
-          ...localBackup,
-          progress: { ...localBackup.progress, cards: undefined },
-        }),
-      ),
-    });
+    await frame
+      .locator('#import-file')
+      .setInputFiles({
+        name: 'previous-solo-v10.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(
+          JSON.stringify({
+            ...localBackup,
+            progress: { ...localBackup.progress, cards: undefined },
+          }),
+        ),
+      });
     await frame.waitForFunction(() => active && mode === 'hub');
     assert.equal(
       await online.evaluate(

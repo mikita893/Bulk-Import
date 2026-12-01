@@ -43,7 +43,7 @@ test('CSV collection has a three-item capacity, a height limit and one-time nest
   p.x = BIRD_NEST.x;
   p.z = BIRD_NEST.z;
   g.step(1 / 60);
-  assert.equal(g.delivered, 3);
+  assert.equal(g.delivered, 6);
   assert.equal(g.score, 300);
   assert.equal(p.cargo, 0);
   g.step(1 / 60);
@@ -59,6 +59,7 @@ test('pecks respect range, altitude, cooldowns, short immunity and bot respawn',
   e.y = p.y;
   e.hp = 38;
   e.grace = 100;
+  p.heading = Math.PI / 2;
   g.peck(p);
   assert.equal(e.hp, 19);
   g.peck(p);
@@ -207,7 +208,7 @@ test('all bird builds can finish the objective using ordinary movement and real 
     for (let n = 0; n < 9; n++) g.spawnCSV(-10 + (n % 3) * 0.3, 10 + Math.floor(n / 3) * 0.3);
     for (let i = 0; i < 60 * 60 && g.mode === 'playing'; i++) {
       const p = g.player;
-      assert.equal(g.pickups.length + p.cargo + g.delivered, 9);
+      assert.equal(g.pickups.length + p.cargo + g.delivered, 12);
       const goal = p.cargo ? BIRD_NEST : g.pickups[0],
         dx = goal.x - p.x,
         dz = goal.z - p.z,
@@ -216,7 +217,7 @@ test('all bird builds can finish the objective using ordinary movement and real 
     }
     assert(g.won, id + ' should be able to gather and bank the required data');
     assert(g.delivered >= 8);
-    assert(g.score >= 800);
+    assert(g.score >= 500);
   }
 });
 test('entity effects stay bounded and old v13 records migrate without touching campaign saves', () => {
@@ -299,7 +300,7 @@ test('finite CSV survive bot defeats/respawns, theft, deposits and enemy-base ra
   assert(g.pickups.some((i) => i.y > 3));
   for (let i = 0; i < 3000 && g.mode === 'playing'; i++) {
     if (i % 240 === 0) {
-      const e = g.enemies[((i / 240) % 3) | 0];
+      const e = g.enemies[(i / 240) % 3 | 0];
       if (e.alive) {
         e.inv = 0;
         g.damage(e, 1000, g.player);
@@ -315,17 +316,17 @@ test('finite CSV survive bot defeats/respawns, theft, deposits and enemy-base ra
     e.cargo = 0;
     e.grace = 100;
   });
-  h.enemyVault = 12;
+  h.enemyVault = 9;
   h.player.x = BIRD_RIVAL_NEST.x;
   h.player.z = BIRD_RIVAL_NEST.z;
   h.step(1 / 60);
   assert.equal(h.player.cargo, 3);
-  assert.equal(h.enemyVault, 9);
+  assert.equal(h.enemyVault, 6);
   assert.equal(h.csvTotal, 12);
   h.player.x = BIRD_NEST.x;
   h.player.z = BIRD_NEST.z;
   h.step(1 / 60);
-  assert.equal(h.delivered, 3);
+  assert.equal(h.delivered, 6);
   assert.equal(h.csvTotal, 12);
 });
 
@@ -483,4 +484,67 @@ test('v16/v17 bird saves keep records and the sixth bird persists under the same
   assert.equal(next.selected, 'opium');
   assert.equal(next.records.opium, 1200);
   assert.equal(next.records.duck, 975);
+});
+
+test('the magpie completes an actual round trip, carried files can be intercepted and a full rival nest ends play', () => {
+  const g = new BulkBirdState(28),
+    e = g.enemies.find((b) => b.raider);
+  g.enemies = [e];
+  g.start();
+  assert.equal(g.delivered, 3);
+  const home = g.delivered;
+  e.grace = 0;
+  for (let i = 0; i < 60 * 35 && !e.cargo; i++) g.step(1 / 60);
+  assert.equal(e.cargo, 1);
+  assert.equal(g.delivered, home - 1);
+  assert.equal(g.enemyVault, 0);
+  const during = structuredClone({ x: e.x, z: e.z });
+  for (let i = 0; i < 60 * 40 && !g.enemyVault; i++) g.step(1 / 60);
+  assert.equal(g.enemyVault, 1);
+  assert(Math.hypot(e.x - during.x, e.z - during.z) > 20);
+  g.enemyVault = 7;
+  e.cargo = 1;
+  e.route = 2;
+  Object.assign(e, BIRD_RIVAL_NEST);
+  g.step(1 / 60);
+  assert.equal(g.mode, 'over');
+  assert.equal(g.won, false);
+  assert.equal(g.enemyVault, 8);
+  const h = new BulkBirdState(2);
+  h.start();
+  const thief = h.enemies.find((b) => b.raider);
+  Object.assign(thief, { ...BIRD_NEST, route: 2, grace: 0 });
+  for (let i = 0; i < 75; i++) h.step(1 / 60);
+  const count = h.pickups.length;
+  h.damage(thief, 1000, h.player);
+  assert.equal(h.pickups.length, count + 1);
+  assert.equal(h.csvTotal, 12);
+});
+test('player cone hits two frontal birds, misses rear and high birds; falling egg hits only on vertical contact', () => {
+  const g = new BulkBirdState(17),
+    p = g.player;
+  g.start();
+  Object.assign(p, { x: 0, z: 0, heading: 0 });
+  const [left, right, rear, high] = g.enemies;
+  const place = (b, x, z, y) => Object.assign(b, { x, z, y, grace: 100 });
+  place(left, -1, 2, 1.1);
+  place(right, 1, 2, 1.1);
+  place(rear, 0, -1, 1.1);
+  place(high, 0, 1, 4.4);
+  g.peck(p);
+  assert(left.hp < left.maxHp && right.hp < right.maxHp);
+  assert.equal(rear.hp, rear.maxHp);
+  assert.equal(high.hp, high.maxHp);
+  p.y = 6;
+  place(rear, 0, 0, 1.1);
+  const hp = rear.hp;
+  g.dropEgg();
+  g.updateEgg(0.04);
+  assert(g.egg && g.egg.y < 6.22);
+  assert.equal(rear.hp, hp);
+  for (let i = 0; i < 100 && g.egg; i++) g.updateEgg(1 / 60);
+  assert.equal(rear.hp, hp - 45);
+  assert.equal(g.egg, null);
+  g.dropEgg();
+  assert.equal(g.egg, null);
 });

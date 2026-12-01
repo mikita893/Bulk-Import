@@ -98,6 +98,24 @@ const BULK_BIRDS = Object.freeze({
 });
 const BIRD_NEST = { x: -14, z: 13 },
   BIRD_RIVAL_NEST = { x: 17, z: -15 };
+const BIRD_HOME_STOCK = 3;
+const BIRD_RAID_ROUTE = [
+  { x: 2, z: -14 },
+  { x: -13, z: 2 },
+];
+function inBirdCone(source, target) {
+  const x = target.x - source.x,
+    z = target.z - source.z,
+    distance = Math.hypot(x, z);
+  return (
+    target.alive &&
+    distance <= source.attackRange &&
+    Math.abs(target.y - source.attackY) < 1.8 &&
+    (distance < 0.45 ||
+      x * Math.sin(source.attackAngle) + z * Math.cos(source.attackAngle) >=
+        distance * Math.cos(source.attackArc / 2))
+  );
+}
 const BIRD_CSV_NODES = [
   [-10, 10, 1.1],
   [-6, 11, 4.2],
@@ -193,7 +211,7 @@ class BulkBirdState {
       time: 0,
       remaining: 120,
       score: 0,
-      delivered: 0,
+      delivered: BIRD_HOME_STOCK,
       goal: 8,
       lives: 3,
       kills: 0,
@@ -201,8 +219,10 @@ class BulkBirdState {
       nextId: 0,
       eventId: 0,
       fullNoticeCooldown: 0,
-      status: 'Wybierz ptaka. 12 CSV w całej rundzie. Część lata, część ma już właściciela.',
+      status: 'Wybierz ptaka. 12 CSV w całej rundzie. Oba gniazda ścigają się do ośmiu.',
       fx: [],
+      egg: null,
+      eggCooldown: 0,
       decoy: null,
       won: false,
       enemyVault: 0,
@@ -214,11 +234,20 @@ class BulkBirdState {
       this.makeBird('owl', -8, -12, 'bot-2', 'AudytorNocy'),
       this.makeBird('hummingbird', 19, -3, 'bot-3', 'HummingMain67'),
     ];
-    // Six CSV start in the world and six in enemy beaks. No timer creates replacements.
+    // Twelve actual files: three in our nest, three in beaks and six in the forest.
     this.enemies.forEach((b, i) => {
       b.grace = 3 + i;
-      b.cargo = 2;
+      b.cargo = 1;
     });
+    const thief = this.makeBird(
+      'crow',
+      BIRD_RIVAL_NEST.x,
+      BIRD_RIVAL_NEST.z,
+      'thief',
+      'Sroka · złodziejka CSV',
+    );
+    Object.assign(thief, { raider: true, route: 0, grace: 5, stealTime: 0 });
+    this.enemies.push(thief);
     this.pickups = [];
     BIRD_CSV_NODES.slice(0, 6).forEach(([x, z, y = 1.1]) => this.spawnCSV(x, z, 0, y));
   }
@@ -312,17 +341,7 @@ class BulkBirdState {
     return true;
   }
   resolveEnemyAttack(e) {
-    const p = this.player,
-      distance = Math.hypot(p.x - e.x, p.z - e.z);
-    const angle = Math.atan2(p.x - e.x, p.z - e.z) - e.attackAngle;
-    const diff = Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle)));
-    if (
-      p.alive &&
-      distance <= e.attackRange &&
-      Math.abs(p.y - e.attackY) < 1.8 &&
-      (distance < 0.45 || diff <= e.attackArc / 2)
-    )
-      this.damage(p, BULK_BIRDS[e.type].damage, e);
+    if (inBirdCone(e, this.player)) this.damage(this.player, BULK_BIRDS[e.type].damage, e);
     e.attackCooldown = BULK_BIRDS[e.type].interval + 0.65;
     e.peck = 0.2;
     this.effect('attack', e.x, e.z, 0xff8c66);
@@ -332,19 +351,83 @@ class BulkBirdState {
     if (!b.alive || b.attackCooldown > 0) return;
     b.attackCooldown = BULK_BIRDS[b.type].interval;
     b.peck = 0.18;
-    let target = null,
-      best = 3.35;
-    for (const t of this.enemies) {
-      const d = Math.hypot(b.x - t.x, b.z - t.z);
-      if (t.alive && d < best && Math.abs(t.y - b.y) < 1.8) {
-        best = d;
-        target = t;
-      }
-    }
-    if (target) {
-      b.heading = Math.atan2(target.x - b.x, target.z - b.z);
-      if (this.damage(target, BULK_BIRDS[b.type].damage, b) && b.type === 'opium')
+    b.attackAngle = b.heading;
+    b.attackY = b.y;
+    for (const target of this.enemies) {
+      if (
+        inBirdCone(b, target) &&
+        this.damage(target, BULK_BIRDS[b.type].damage, b) &&
+        b.type === 'opium'
+      )
         this.freezeBird(target, 0.8);
+    }
+  }
+  dropEgg() {
+    const p = this.player;
+    if (!p.alive || this.eggCooldown > 0 || this.egg) return;
+    this.egg = { x: p.x, y: p.y + 0.22, z: p.z, vy: -2 };
+    this.eggCooldown = 3.5;
+  }
+  updateEgg(dt) {
+    this.eggCooldown = Math.max(0, this.eggCooldown - dt);
+    const egg = this.egg;
+    if (!egg) return;
+    const top = egg.y;
+    egg.vy -= 15 * dt;
+    egg.y += egg.vy * dt;
+    const target = this.enemies
+      .filter(
+        (e) =>
+          e.alive &&
+          Math.hypot(e.x - egg.x, e.z - egg.z) < 1 &&
+          e.y + 0.7 >= egg.y &&
+          e.y - 0.65 <= top,
+      )
+      .sort((a, b) => b.y - a.y)[0];
+    if (target) this.damage(target, 45, this.player);
+    if (target || egg.y <= 0.1) {
+      this.effect('egg', egg.x, egg.z, 0xffdb88);
+      this.egg = null;
+    }
+  }
+  bankEnemyCargo(e) {
+    const batch = Math.min(e.cargo, this.goal - this.enemyVault);
+    this.enemyVault += batch;
+    e.cargo -= batch;
+    if (this.enemyVault >= this.goal)
+      this.finish(
+        false,
+        'Camp Cache ma ' + this.enemyVault + ' CSV. Rywale pierwsi zapełnili gniazdo.',
+      );
+  }
+  stepRaider(e, dt) {
+    const outbound = e.cargo === 0,
+      waypoints = BIRD_RAID_ROUTE;
+    const target =
+      e.route < waypoints.length
+        ? waypoints[outbound ? e.route : waypoints.length - 1 - e.route]
+        : outbound
+          ? BIRD_NEST
+          : BIRD_RIVAL_NEST;
+    const dx = target.x - e.x,
+      dz = target.z - e.z,
+      d = Math.hypot(dx, dz);
+    if (d > 1.3) {
+      e.heading = Math.atan2(dx, dz);
+      this.move(e, dx / d, dz / d, (outbound ? 7.2 : 5.7) * (e.slow > 0 ? 0.38 : 1), dt);
+    } else if (e.route < waypoints.length) e.route++;
+    else if (outbound && this.delivered > 0) {
+      e.stealTime += dt;
+      if (e.stealTime >= 1.15) {
+        this.delivered--;
+        e.cargo = 1;
+        e.route = 0;
+        e.stealTime = 0;
+        this.event('Sroka porwała CSV! Przechwyć ją w drodze do pomarańczowego gniazda.');
+      }
+    } else if (!outbound) {
+      e.route = 0;
+      this.bankEnemyCargo(e);
     }
   }
   // Immunity starts after thawing, so neither repeated pecks nor Q can create a permanent stun.
@@ -463,6 +546,7 @@ class BulkBirdState {
           Math.abs(e.y - p.y) < 1.8,
       );
       if (victim && p.cargo < 3) {
+        if (victim.raider) victim.route = 0;
         victim.cargo--;
         p.cargo++;
         n++;
@@ -502,7 +586,12 @@ class BulkBirdState {
       if (b.respawn <= 0 && this.mode === 'playing') {
         const x = b.id === 'you' ? BIRD_NEST.x : BIRD_RIVAL_NEST.x,
           z = b.id === 'you' ? BIRD_NEST.z : BIRD_RIVAL_NEST.z;
-        Object.assign(b, this.makeBird(b.type, x, z, b.id, b.name), { inv: 2, grace: 2 });
+        Object.assign(b, this.makeBird(b.type, x, z, b.id, b.name), {
+          inv: 2,
+          grace: 2,
+          route: 0,
+          stealTime: 0,
+        });
       }
     }
   }
@@ -553,6 +642,7 @@ class BulkBirdState {
         BULK_BIRDS[p.type].speed * (p.dashRemaining > 0 ? 2.7 : boost ? 1.5 : 1),
         dt,
       );
+      if (input.egg === true) this.dropEgg();
       if (input.fire === true) this.peck(p);
       if (input.skill === true) this.useSkill();
       this.pickups = this.pickups.filter((item) => {
@@ -595,6 +685,7 @@ class BulkBirdState {
         }
       }
     }
+    this.updateEgg(dt);
     this.updateFrost(p, dt);
     for (const e of this.enemies) {
       this.tickBird(e, dt);
@@ -606,6 +697,11 @@ class BulkBirdState {
       }
       e.grace = Math.max(0, (e.grace || 0) - dt);
       if (e.grace > 0) continue;
+      if (e.raider) {
+        this.stepRaider(e, dt);
+        if (this.mode === 'over') return;
+        continue;
+      }
       let target;
       if (this.decoy && Math.hypot(e.x - this.decoy.x, e.z - this.decoy.z) < 13)
         target = this.decoy;
@@ -661,8 +757,8 @@ class BulkBirdState {
         return true;
       });
       if (e.cargo && Math.hypot(e.x - BIRD_RIVAL_NEST.x, e.z - BIRD_RIVAL_NEST.z) < 3) {
-        this.enemyVault += e.cargo;
-        e.cargo = 0;
+        this.bankEnemyCargo(e);
+        if (this.mode === 'over') return;
       }
     }
     if (this.remaining <= 0)

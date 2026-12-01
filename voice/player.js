@@ -6,6 +6,8 @@
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   const STORAGE_KEY = 'bulk-import-dubbing-v1';
   const SPEAKERS = {
+    lyra: 'Lyra Voss',
+    kael: 'Kael Drake',
     hero: 'Komandor Admin',
     vael: 'Vael',
     syra: 'Syra',

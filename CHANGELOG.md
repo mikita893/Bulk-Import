@@ -2,6 +2,15 @@
 
 Historia zmian gry. Każde nowe wydanie otrzymuje osobny wpis na początku tego pliku, z datą, nazwą HTML, nowymi funkcjami, poprawkami i informacją o zgodności zapisów.
 
+## v30.0.0 — 2026-12-01
+
+[Bulk-Import-v30.html](Bulk-Import-v30.html) · [Graj na GitHub Pages](https://mikita893.github.io/Bulk-Import/)
+
+- Protokół NULL wprowadza Lyrę i Kaela, 24 rozmowy, osiem wydarzeń pokładowych, trzy misje i cztery zakończenia. Nowe polskie głosy działają offline.
+- Awatar Zwiastuna ma 410 HP, częstsze ataki, falę uderzeniową zatrzymywaną przez osłony i ścianę energii aktywną przez 14 sekund. Spacja wykonuje przewrót do przodu.
+- W Bird Game zaczynasz z trzema CSV w gnieździe. Sroka przenosi pliki do Camp Cache. Wygra pierwsze gniazdo z ośmioma CSV. J lub LPM uruchamia atak stożkowy, B zrzuca jajo.
+- Zapisy kampanii w formacie 10 i dotychczasowe rekordy minigier nadal działają. Nowe zapisy obejmują historię załogi i postęp w trakcie wyprawy.
+
 ## v29.0.0 — 2026-11-13
 
 Plik gry: [Bulk-Import-v29.html](Bulk-Import-v29.html).

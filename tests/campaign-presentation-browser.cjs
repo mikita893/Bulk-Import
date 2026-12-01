@@ -210,7 +210,7 @@ const release = require('../release.cjs');
       aim = { x: 0, z: -10 };
     });
     await page.keyboard.down('KeyD');
-    await page.keyboard.press('KeyR');
+    await page.keyboard.press('Space');
     const dash = await frame.evaluate(() => {
       const start = player.x;
       for (let i = 0; i < 6; i++) {
@@ -294,7 +294,7 @@ const release = require('../release.cjs');
       'PASS armory: seven clickable cards, five segments, actual prices/costs, keyboard/touch, unaffordable/MAX, capacity-only healing and old save schema.',
     );
     console.log(
-      'PASS campaign poses: actual movement/idle, firing/recoil/muzzle, melee, pooled reset, pause, stable GPU geometry, bounded draws, real R roll/ribbon and cleanup.',
+      'PASS campaign poses: actual movement/idle, firing/recoil/muzzle, melee, pooled reset, pause, stable GPU geometry, bounded draws, real Space roll/ribbon and cleanup.',
       JSON.stringify(result),
     );
   } finally {

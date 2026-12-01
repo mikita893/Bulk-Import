@@ -72,6 +72,7 @@ function fresh() {
     visit: 0,
     won: false,
     excelFirstFormCleared: false,
+    nullStory: freshNullStory(),
     cards: CardSystem.createCardCollection(),
   };
 }
@@ -502,6 +503,8 @@ batchStaticMeshes(hero.body, [...hero.legs, ...hero.arms, hero.gun]);
 actors.add(hero.root);
 // Animated enemy constructors are in enemy-models.js.
 function buildEnvironment(kind) {
+  nullWorld = null;
+  nullBeacons = [];
   clearExcelVisuals();
   sceneKind = kind;
   for (let t of labelTextures) t.dispose();
@@ -705,6 +708,11 @@ function buildEnvironment(kind) {
       glow(reactor, 0xff6044, 0, 5, 0, 12, 0.45);
     }
   }
+  if (id < 0) {
+    nullJoin(progress);
+    buildNullDeck();
+    refreshNullBadges();
+  }
   addArenaIdentity(id);
   let lamp = new THREE.PointLight(envAccent, 38, 28, 2);
   lamp.position.set(0, 5, -10);
@@ -723,12 +731,17 @@ function buildEnvironment(kind) {
       holo,
       reactor,
       ...getExcelVisualExclusions(),
+      nullWorld?.root,
+      ...nullBeacons.map((b) => b.group),
     ].filter(Boolean),
   );
   cameraSnap();
 }
 let medModels = [];
 const enemyPools = {
+  pointer: [],
+  zero: [],
+  echo: [],
   excel: [],
   reaper: [],
   elite: [],
@@ -843,6 +856,7 @@ function notify(t) {
   voiceNotice(t);
 }
 function wipeCombat() {
+  clearOmegaHazards();
   resetCombatAnimation();
   refillZipsert();
   clearExcelVisuals();
@@ -868,6 +882,7 @@ function restore(d) {
   active = true;
   wipeCombat();
   progress = d.progress;
+  progress.nullStory ??= freshNullStory();
   progress.cards = CardSystem.normalizeCardCollection(progress.cards);
   cardDuelToken = null;
   pendingWave = 0;
@@ -886,6 +901,9 @@ function restore(d) {
     buildEnvironment(pendingWave ? 'hub' : 'combat');
     enemies = a.enemies.map((e) => ({
       ...e,
+      ...(e.type === 'boss' && run.mission === 3 && e.maxHp === 260
+        ? { maxHp: 410, hp: (410 * e.hp) / 260 }
+        : {}),
       castTime: 0,
       t: Math.max(0.8, e.t),
       specialTimer: Math.max(2, e.specialTimer ?? 2),
@@ -1005,13 +1023,14 @@ function shipTerminalMenu() {
   openPanel(
     'Terminal główny',
     'SSV BULK IMPORT / SYSTEMY POKŁADOWE',
-    '<p>Misje, wyposażenie i chwila odpoczynku między importami.</p><div class="terminal-recreation"><b>REKREACJA / BIRD GAME 3</b><p>Leśna arena 3D, pięć ptasich mainów i boty, które nie podpisały NDA. Zapis kampanii czeka na powrót.</p><b>GWINTFORCE / WOJNA REKORDÓW</b><p>Karcianka Salesforce kontra Excel. Talia startowa gratis, nowe karty w zbrojowni. Czy tabela przestawna pokona więź Data Loaderów?</p></div>',
+    '<p>Misje, wyposażenie i chwila odpoczynku między importami.</p><div class="terminal-recreation"><b>REKREACJA / BIRD GAME 3</b><p>Leśna arena 3D, sześć ptaków i boty, które nie podpisały NDA. Zapis kampanii czeka na powrót.</p><b>GWINTFORCE / WOJNA REKORDÓW</b><p>Karcianka Salesforce kontra Excel. Talia startowa gratis, nowe karty w zbrojowni. Czy tabela przestawna pokona więź Data Loaderów?</p></div>',
     back,
   );
   terminalPanelOpen = true;
   button('Mapa galaktyki / misje', () => open(mapMenu), 'primary');
   button('Zbrojownia / modyfikacje', () => open(shopMenu));
   button('Archiwum kampanii / zapis', () => open(saveMenu));
+  if (nullAct(progress.nullStory)) button('Protokół NULL / dziennik', () => nullJournal(base));
   button('Rekreacja: Bird Game 3', () => window.parent.BulkUnified.openBird());
   button('Rekreacja: Gwintforce / wojna rekordów', () => window.parent.BulkUnified.openCards());
   button('Wróć na pokład', back);
@@ -1073,17 +1092,19 @@ function hud() {
   setText('sector', hub ? 'SSV Bulk Import' : m.name);
   setHTML(
     'progress',
-    MISSIONS.map(
-      (m, i) =>
-        '<div style="color:' +
-        (progress.completed.includes(i) ? '#96c5bf' : '#829db0') +
-        '">' +
-        (progress.completed.includes(i) ? '✓ ' : '◇ ') +
-        String(i + 1).padStart(2, '0') +
-        ' / ' +
-        m.name +
-        '</div>',
-    ).join(''),
+    MISSIONS.slice(0, EXCEL_MISSION + 1)
+      .map(
+        (m, i) =>
+          '<div style="color:' +
+          (progress.completed.includes(i) ? '#96c5bf' : '#829db0') +
+          '">' +
+          (progress.completed.includes(i) ? '✓ ' : '◇ ') +
+          String(i + 1).padStart(2, '0') +
+          ' / ' +
+          m.name +
+          '</div>',
+      )
+      .join(''),
   );
   setText(
     'bond',
@@ -1117,7 +1138,7 @@ function hud() {
     'combat-state',
     (overdrive > 0 ? 'TURBO CSV ' + overdrive.toFixed(1) + ' s / ' : '') +
       (combo > 1 ? 'SERIA ' + combo + '× / ' : '') +
-      (dodgeCooldown > 0 ? 'R: ' + dodgeCooldown.toFixed(1) + ' s' : 'R: UNIK GOTOWY'),
+      (dodgeCooldown > 0 ? 'SPACJA: ' + dodgeCooldown.toFixed(1) + ' s' : 'SPACJA: UNIK GOTOWY'),
   );
   updateExcelHUD();
   setText(
@@ -1127,6 +1148,22 @@ function hud() {
       '/2' +
       (flowDashCharges < 2 ? ' / ŁADUNEK ZA ' + flowDashRecharge.toFixed(1) + ' s' : ' / GOTOWY'),
   );
+  if (inNullMission() && sceneKind === 'combat') {
+    const nb = enemies.find((e) => e.hp > 0 && ['pointer', 'zero'].includes(e.type));
+    styleValue('boss-hud', 'display', nb ? 'block' : 'none');
+    setText('phase', 'PROTOKÓŁ NULL');
+    setText('harvest', nullObjective());
+    if (nb) {
+      setText('boss-name', TYPES[nb.type].name);
+      styleValue('boss-bar', 'width', (100 * nb.hp) / nb.maxHp + '%');
+      setText(
+        'boss-phase',
+        nb.type === 'zero' && nullZeroLocked(nb)
+          ? 'BLOKADA · AKTYWUJ KANAŁ'
+          : 'FAZA ' + (nb.hp > nb.maxHp * 0.66 ? 'I' : nb.hp > nb.maxHp * 0.33 ? 'II' : 'III'),
+      );
+    }
+  }
   if (boss) {
     setText(
       'boss-name',
@@ -1286,6 +1323,17 @@ function pause() {
     mode = base;
     saveMenu();
   });
+  if (inNullMission())
+    button('Przerwij wyprawę NULL', () => {
+      openPanel(
+        'Wrócić na statek?',
+        'EWAKUACJA',
+        '<p>Opuścisz bieżącą wyprawę. Wcześniejsze decyzje i ukończone misje są zapisane.</p>',
+        back,
+      );
+      button('Ewakuuj się', nullEvacuate, 'primary');
+      button('Kontynuuj wyprawę', back);
+    });
 }
 function die() {
   requeueBetrayalsAfterDeath();
@@ -1478,6 +1526,8 @@ function killEnemy(e) {
 function hurtEnemy(e, n) {
   if (e.hp <= 0) return;
   if (excelDamage(e, n)) return;
+  n = nullBossDamage(e, n);
+  if (n <= 0) return;
   e.hp -= n;
   if (e.hp <= 0) killEnemy(e);
   else {
@@ -1518,6 +1568,14 @@ function massEffect() {
   hud();
 }
 function useRelay() {
+  if (mode === 'combat' && inNullMission()) {
+    nullInteract();
+    return;
+  }
+  if (safeLocation() && nearNullEvent()) {
+    nullEventMenu(mode);
+    return;
+  }
   if (active && safeLocation() && nearShipTerminal()) {
     shipTerminalMenu();
     return;
@@ -1619,6 +1677,7 @@ function update(dt) {
     }
   }
   if (mode !== 'combat') {
+    nullAmbient(dt);
     saveClock += dt;
     if (saveClock > 5) save();
     return;
@@ -1627,7 +1686,7 @@ function update(dt) {
   massCooldown = Math.max(0, massCooldown - dt);
   relayCooldown = Math.max(0, relayCooldown - dt);
   shotClock = Math.max(-0.05, shotClock - dt);
-  if ((mouse.down || keys.Space) && shotClock <= 0) {
+  if (mouse.down && shotClock <= 0) {
     let a = Math.atan2(aim.x - player.x, aim.z - player.z),
       b = {
         x: player.x + Math.sin(a) * 0.8,
@@ -1643,7 +1702,10 @@ function update(dt) {
     soundEffects.play('shot');
     heroBark('shot');
   }
-  if (isExcelMission()) updateExcelEncounter(dt);
+  if (inNullMission()) {
+    nullMissionStep(dt);
+    if (mode !== 'combat') return;
+  } else if (isExcelMission()) updateExcelEncounter(dt);
   else {
     spawnPendingBetrayals();
     run.clock -= dt;
@@ -1778,6 +1840,7 @@ function update(dt) {
       hud();
     }
   }
+  updateOmegaHazards(dt);
   updateCombatTelegraphs(dt);
   enemies = enemies.filter((e) => e.hp > 0);
   for (let list of [bullets, hostile])
@@ -1810,6 +1873,7 @@ function update(dt) {
       return;
     }
   } else if (
+    !inNullMission() &&
     run.spawned >= totalEnemies() &&
     !enemies.length &&
     !hasPendingBetrayalEncounter() &&
@@ -1818,8 +1882,8 @@ function update(dt) {
     returnToShip(run.wave === MISSIONS[run.mission].waves);
     return;
   }
-  if (!isExcelMission()) indo -= dt;
-  if (!isExcelMission() && indo <= 0 && enemies.length) {
+  if (!inNullMission() && !isExcelMission()) indo -= dt;
+  if (!inNullMission() && !isExcelMission() && indo <= 0 && enemies.length) {
     startQTE();
     return;
   }
@@ -1884,6 +1948,7 @@ function drawRadar() {
     c.font = 'bold 10px Arial';
     c.fillText('M', px(run.excel.supportX) - 4, pz(run.excel.supportZ) - 9);
   }
+  drawNullRadar(c, px, pz);
   c.fillStyle = '#b5ffee';
   c.beginPath();
   c.arc(px(player.x), pz(player.z), 4, 0, Math.PI * 2);
@@ -1981,8 +2046,15 @@ function updateVisuals(dt) {
   }
   pulses = pulses.filter((p) => p.life > 0);
   styleValue('damage-flash', 'opacity', Math.min(0.35, shake * 0.9).toFixed(2));
+  if (live) {
+    syncNullDeck(false, dt);
+    syncNullBeacons();
+  }
   let prompt = '';
-  if (safeLocation()) {
+  if (safeLocation() && nearNullEvent()) prompt = 'E · PODSŁUCHAJ ROZMOWĘ / ZAREAGUJ';
+  else if (safeLocation() && nullNearbyCrew()) prompt = 'F · ' + NULL_CREW[nullNearbyCrew()].name;
+  else if (mode === 'combat' && inNullMission()) prompt = nullObjective();
+  else if (safeLocation()) {
     if (Math.hypot(player.x - 19, player.z + 13) < 6)
       prompt = progress.completed.includes(2)
         ? 'E · OMEGA → JĄDRO GALAKTYKI'
@@ -2083,6 +2155,11 @@ canvas.addEventListener('pointerleave', () => {
 });
 function interactCrew() {
   if (!safeLocation()) return;
+  const who = nullNearbyCrew();
+  if (who) {
+    nullCrewMenu(who, mode);
+    return;
+  }
   let i = progress.crew.findIndex((c, i) => {
     if (!crewAvailable(i)) return false;
     let p = crewPos(i);
@@ -2111,7 +2188,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyU') shopMenu();
   if (e.code === 'KeyF') interactCrew();
   if (e.code === 'KeyQ') massEffect();
-  if (e.code === 'KeyR') dodgeRoll();
+  if (e.code === 'Space' || e.code === 'KeyR') dodgeRoll();
   if (e.code === 'KeyC') zipsertDash();
   if (e.code === 'KeyE') useRelay();
 });
@@ -2881,6 +2958,7 @@ function crewMenu() {
       () => conversation(i, base),
     ),
   );
+  if (nullAct(progress.nullStory)) button('Protokół NULL · Lyra i Kael', () => nullJournal(base));
   button('Wróć na pokład', back);
 }
 function conversation(i, base, topicIndex = null, reply = null, playerLine = null) {
@@ -3152,8 +3230,36 @@ const MISSIONS = [
     theme: 'excel',
     desc: 'Dwie formy jednego bossa. C · ZIPsert. Widoczna tarcza = nietykalność. E przy Marcu otwiera okno obrażeń.',
   },
+  ...NULL_MISSIONS,
 ];
 const TYPES = {
+  pointer: {
+    name: 'NULL POINTER',
+    hp: 180,
+    damage: 13,
+    speed: 1.55,
+    r: 1.35,
+    color: 0xbb90ff,
+    reward: 380,
+  },
+  echo: {
+    name: 'FAŁSZYWY WSKAŹNIK',
+    hp: 9,
+    damage: 5,
+    speed: 1.8,
+    r: 0.95,
+    color: 0x7d83bb,
+    reward: 10,
+  },
+  zero: {
+    name: 'ADMINISTRATOR ZERO',
+    hp: 335,
+    damage: 17,
+    speed: 1.25,
+    r: 1.8,
+    color: 0x70e8cf,
+    reward: 560,
+  },
   excel: {
     name: 'EXCEL / OSTATECZNY ARKUSZ',
     hp: 2400,
@@ -3228,6 +3334,7 @@ const TYPES = {
   },
 };
 function layout(id) {
+  if (id >= NULL_FIRST) return nullMissionLayout(id);
   if (id === EXCEL_MISSION) return excelLayout();
   // First four layouts intentionally unchanged to preserve active v4/v5/v6 saves.
   if (id === 0)
@@ -3306,7 +3413,7 @@ function enemyStats(type, m = run?.mission ?? 0) {
     return { hp: excelMaxHealth(run?.excel?.stage || 1), damage: 36, speed: 1.45 };
   if (type === 'boss')
     return {
-      hp: m === FINAL_MISSION ? t.hp : 260,
+      hp: m === FINAL_MISSION ? t.hp : 410,
       damage: m === FINAL_MISSION ? t.damage : 20,
       speed: m === FINAL_MISSION ? t.speed : 1.55,
     };
@@ -3372,15 +3479,17 @@ function bossPhase(e) {
 }
 function enemyStopDistance(e) {
   if (betrayerIndex(e) >= 0) return betrayerStopDistance(e);
-  return e.type === 'boss'
-    ? 7
-    : e.type === 'husk'
-      ? 0.95
-      : e.type === 'geth'
-        ? 6
-        : e.type === 'banshee'
-          ? 5.5
-          : 2.3;
+  return ['pointer', 'echo', 'zero'].includes(e.type)
+    ? 6
+    : e.type === 'boss'
+      ? 7
+      : e.type === 'husk'
+        ? 0.95
+        : e.type === 'geth'
+          ? 6
+          : e.type === 'banshee'
+            ? 5.5
+            : 2.3;
 }
 function enemySpeed(e) {
   if (e.castTime > 0) return 0;
@@ -3394,6 +3503,7 @@ function enemyContactDamage(e) {
 }
 function enemyAttackInterval(e) {
   if (betrayerIndex(e) >= 0) return betrayerAttackInterval(e);
+  if (e.type === 'boss' && run.mission === 3) return bossPhase(e) === 1 ? 1.12 : 0.85;
   if (e.type === 'boss') return [0, 1.55, 1.12, 0.84][bossPhase(e)];
   return e.type === 'geth'
     ? 1.65
@@ -3513,6 +3623,11 @@ function updateBossMechanics(e, dt) {
   e.specialTimer = (e.specialTimer ?? 3.5) - dt;
   if (e.specialTimer > 0 || e.castTime > 0) return;
   e.attackIndex = (e.attackIndex || 0) + 1;
+  if (run.mission === 3 && e.attackIndex % 3 !== 0) {
+    castOmegaHazard(e, e.attackIndex % 3 === 1 ? 'wave' : 'wall');
+    e.specialTimer = p === 1 ? 4.6 : 4.1;
+    return;
+  }
   if (p === 3 && e.attackIndex % 2 === 0) {
     queueCombatWarning(e, 'nova', e.x, e.z, 7.5, 1.25, 0);
     notify('ZWIASTUN ŁADUJE NOVĘ / żółty krąg: przygotuj unik!');
@@ -3534,9 +3649,13 @@ function updateBossMechanics(e, dt) {
         queueCombatWarning(e, 'impact', xx, z - 1.7, 2.6, 1.25, 25);
       }
   }
-  e.specialTimer = run.mission === FINAL_MISSION ? (p === 3 ? 3.5 : p === 2 ? 4.6 : 5.6) : 6.2;
+  e.specialTimer = run.mission === FINAL_MISSION ? (p === 3 ? 3.5 : p === 2 ? 4.6 : 5.6) : 4.4;
 }
 function updateEnemySpecial(e, dt) {
+  if (e.type === 'pointer' || e.type === 'zero') {
+    updateNullBoss(e, dt);
+    return;
+  }
   if (e.type === 'boss') {
     updateBossMechanics(e, dt);
     return;
@@ -3665,13 +3784,35 @@ function mapSurface(id) {
   const c = document.createElement('canvas');
   c.width = c.height = 512;
   const a = c.getContext('2d'),
-    colors = ['#263e4a', '#393249', '#443c24', '#2e263e', '#102f3b', '#1e3b36', '#291c29'];
+    colors = [
+      '#263e4a',
+      '#393249',
+      '#443c24',
+      '#2e263e',
+      '#102f3b',
+      '#1e3b36',
+      '#291c29',
+      null,
+      '#29203d',
+      '#392d29',
+      '#163837',
+    ];
   a.fillStyle = id < 0 ? '#273847' : colors[id];
   a.fillRect(0, 0, 512, 512);
   a.lineWidth = 3;
-  a.strokeStyle = ['#526a72', '#72637e', '#7a6c3a', '#6d3c6d', '#258596', '#5b7e6e', '#993c4c'][
-    Math.max(0, id)
-  ];
+  a.strokeStyle = [
+    '#526a72',
+    '#72637e',
+    '#7a6c3a',
+    '#6d3c6d',
+    '#258596',
+    '#5b7e6e',
+    '#993c4c',
+    null,
+    '#765792',
+    '#8e6959',
+    '#386f70',
+  ][Math.max(0, id)];
   if (id === 1 || id === 5) {
     for (let y = 0; y < 512; y += 128)
       for (let x = 0; x < 512; x += 128) {
@@ -3737,6 +3878,10 @@ function addArenaIdentity(id) {
     id === 5 ? 0x3d7b66 : id === 4 ? 0x306177 : id === 6 ? 0x7b3349 : 0x1e546a,
   );
   if (id < 0) return;
+  if (id >= NULL_FIRST) {
+    buildNullArena(id);
+    return;
+  }
   if (id === EXCEL_MISSION) {
     decorateExcelArena();
     return;
@@ -3876,13 +4021,17 @@ function validProgress(p) {
       (k) => Number.isInteger(p.upgrades[k]) && p.upgrades[k] >= 0 && p.upgrades[k] <= 5,
     ) &&
     Array.isArray(p.completed) &&
-    p.completed.length <= MISSIONS.length &&
+    p.completed.length <= EXCEL_MISSION + 1 &&
     new Set(p.completed).size === p.completed.length &&
-    p.completed.every((k) => Number.isInteger(k) && k >= 0 && k < MISSIONS.length) &&
+    p.completed.every((k) => Number.isInteger(k) && k >= 0 && k <= EXCEL_MISSION) &&
     Array.isArray(p.crew) &&
     p.crew.length === 2 &&
     p.crew.every(validCrewState) &&
-    [null, 'Vael', 'Syra'].includes(p.partner) &&
+    ([null, 'Vael', 'Syra'].includes(p.partner) ||
+      Object.entries(NULL_CREW).some(
+        ([w, c]) => c.name === p.partner && p.nullStory?.[w]?.status === 'aboard',
+      )) &&
+    (p.nullStory === undefined || validNullStory(p.nullStory)) &&
     typeof p.excelFirstFormCleared === 'boolean' &&
     (!p.completed.includes(EXCEL_MISSION) || p.excelFirstFormCleared) &&
     typeof p.won === 'boolean' &&
@@ -4824,13 +4973,17 @@ function mapMenu() {
   if (pendingWave) {
     $('panel-body').innerHTML =
       '<p>Jesteś na statku między żniwami. Dokończ bieżącą operację, aby wybrać następną misję.</p>';
-    button('▶ ' + MISSIONS[run.mission].name + ' / żniwa ' + pendingWave, resumeHarvest, 'primary');
+    button(
+      '▶ ' + MISSIONS[run.mission].name + ' / żniwa ' + pendingWave,
+      resumeHarvest,
+      'primary',
+    );
   } else {
     $('panel-body').innerHTML =
       '<p>Siedem operacji prowadzi do <b>ósmego rozdziału: ostatniego pojedynku z Excelem.</b> Finał to jeden boss bez przerw na żniwa. Marc Benioff pojawi się z ratunkowym deploymentem. Wcześniejsze misje można powtarzać po kredyty na ulepszenia.</p>';
     if (progress.completed.includes(FINAL_MISSION) && !progress.completed.includes(EXCEL_MISSION))
       button('▶ NOWY FINAŁ: EXCEL / KONIEC ARKUSZA', excelBriefing, 'primary');
-    MISSIONS.forEach((m, i) => {
+    MISSIONS.slice(0, EXCEL_MISSION + 1).forEach((m, i) => {
       const unlocked = i === 0 || progress.completed.includes(i - 1);
       button(
         (progress.completed.includes(i) ? '✓ ' : '') +
@@ -4846,16 +4999,19 @@ function mapMenu() {
       );
     });
   }
+  if (nullAct(progress.nullStory))
+    button('Protokół NULL / dziennik i misje', () => nullJournal(base));
   button('Wróć na pokład', back);
 }
 function beginMission(i) {
   if (
     !Number.isInteger(i) ||
     i < 0 ||
-    i >= MISSIONS.length ||
+    i > EXCEL_MISSION ||
     (i > 0 && !progress.completed.includes(i - 1))
   )
     return;
+  if (progress.nullStory.incident) nullCloseEvent(progress, 'left');
   wipeCombat();
   run = { mission: i, wave: 1, spawned: 0, clock: 1.2, bossSpawned: false };
   pendingWave = 0;
@@ -4887,7 +5043,8 @@ function beginMission(i) {
 function returnToShip(completed = false) {
   if (!run) return;
   const id = run.mission,
-    m = MISSIONS[id];
+    m = MISSIONS[id],
+    firstClear = !progress.completed.includes(id);
   if (completed) {
     progress.credits += m.reward;
     if (!progress.completed.includes(id)) progress.completed.push(id);
@@ -4923,6 +5080,14 @@ function returnToShip(completed = false) {
             : 'Następna misja odblokowana. Załoga czeka — i pyta, czy jest backup.') +
         '</p>',
     );
+    if (firstClear && (id === 0 || id === 1) && !progress.nullStory.side) {
+      const lines = id === 0 ? NULL_LINES.arrival : NULL_LINES.accusation;
+      const div = document.createElement('div');
+      div.innerHTML = nullLinesHtml(lines);
+      $('panel-body').append(div);
+      nullSpeak(lines);
+      button('Otwórz dziennik NULL', () => nullJournal('hub'));
+    }
     if (harbinger) button('▶ Ostatni boss: Excel', excelBriefing, 'primary');
     button(
       'Wróć na pokład',
@@ -6209,6 +6374,7 @@ function validSaveSnapshot(d) {
     return false;
   if (d.active?.run.excel?.stage === 2 && !d.progress.excelFirstFormCleared) return false;
   return (
+    validNullRun(d.active, d.progress) &&
     validBetrayalSnapshot(d.progress, d.active, d.pendingWave) &&
     validExcelSnapshot(d.active, d.pendingWave)
   );
@@ -6362,7 +6528,7 @@ function excelBriefing() {
       (rage
         ? 'Pierwszy arkusz pokonany. Zapis pamięta ten sukces. Teraz pozostał <b>Wściekły Excel: 3200 HP</b>, kopiowane salwy i bardzo zły humor.'
         : 'Excel ma <b>2400 HP</b> i trzy dotychczasowe fazy. Po ich przejściu walka trwa dalej: <b>Wściekły Excel z 3200 HP</b> zasypie cię duplikatami danych.') +
-      '</p><p><b>Marc Benioff (hologram):</b> „Pierwszy import to był test. Ktoś włączył opcję INSERT zamiast UPSERT!”</p><p>Gdy Excel jest nietykalny, otacza go wyraźna energetyczna tarcza z napisem <b>NIETYKALNY</b>. Podejdź do niebieskiego hologramu Marca i naciśnij <b>E</b>, żeby otworzyć okno obrażeń. W drugiej formie okna są krótsze. Pomoc powraca, jeśli ją przegapisz.</p><p><b>C · ZIPsert</b>: daleki dash z dwoma odnawiającymi się ładunkami. <b>R</b>: zwykły unik. <b>Q</b>: efekt masy. Duplikowane salwy są opóźnionymi kopiami — unikaj także drugiej paczki! Pełne wyposażenie i korzystanie z apteczek są mocno zalecane.</p><p>Pierwsza pokonana forma zostaje zapamiętana: po ewakuacji możesz ponowić samą wściekłą formę. Bez żniw ani powrotu na statek między obiema formami.</p><p class="caption">Fikcyjna scena satyryczna · Salesforce kontra arkusz, który nie umie odpuścić.</p>',
+      '</p><p><b>Marc Benioff (hologram):</b> „Pierwszy import to był test. Ktoś włączył opcję INSERT zamiast UPSERT!”</p><p>Gdy Excel jest nietykalny, otacza go wyraźna energetyczna tarcza z napisem <b>NIETYKALNY</b>. Podejdź do niebieskiego hologramu Marca i naciśnij <b>E</b>, żeby otworzyć okno obrażeń. W drugiej formie okna są krótsze. Pomoc powraca, jeśli ją przegapisz.</p><p><b>C · ZIPsert</b>: daleki dash z dwoma odnawiającymi się ładunkami. <b>Spacja</b>: zwykły unik. <b>Q</b>: efekt masy. Duplikowane salwy są opóźnionymi kopiami — unikaj także drugiej paczki! Pełne wyposażenie i korzystanie z apteczek są mocno zalecane.</p><p>Pierwsza pokonana forma zostaje zapamiętana: po ewakuacji możesz ponowić samą wściekłą formę. Bez żniw ani powrotu na statek między obiema formami.</p><p class="caption">Fikcyjna scena satyryczna · Salesforce kontra arkusz, który nie umie odpuścić.</p>',
     back,
   );
   button(

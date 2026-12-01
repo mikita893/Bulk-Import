@@ -1,6 +1,6 @@
 # Czytelne źródła Bulk Import
 
-Ta gałąź, `dev/readable-source`, zawiera tę samą grę v29 co `feature/bulk-import-unified-v13`, z sformatowanymi własnymi źródłami i dodatkową dokumentacją. Wygenerowany plik HTML pozostaje samodzielny; większa liczba białych znaków nie zmienia mechanik. Biblioteka Three.js i historyczne HTML nie są formatowane.
+Ta gałąź, `dev/readable-source`, zawiera tę samą grę v30 co `feature/bulk-import-unified-v13`, z sformatowanymi własnymi źródłami i dodatkową dokumentacją. Wygenerowany plik HTML pozostaje samodzielny; większa liczba białych znaków nie zmienia mechanik. Biblioteka Three.js i historyczne HTML nie są formatowane.
 
 ## Pierwsze uruchomienie
 
@@ -12,7 +12,7 @@ npm run build:client
 npm start
 ```
 
-Otwórz http://localhost:3000. Sam `Bulk-Import-v29.html` można też otworzyć lokalnie z dysku. Wtedy multiplayer jest wyszarzony. Minigry otwiera się w kampanii przez terminal przy hologramie (E). Nie dodawaj osobnych wejść w menu głównym.
+Otwórz http://localhost:3000. Sam `Bulk-Import-v30.html` można też otworzyć lokalnie z dysku. Wtedy multiplayer jest wyszarzony. Minigry otwiera się w kampanii przez terminal przy hologramie (E). Nie dodawaj osobnych wejść w menu głównym.
 
 ## Mapa modułów
 
@@ -221,3 +221,11 @@ Testy: `tests/souls.test.cjs` sprawdza sukcesy, porażki, timing, kierunek, cool
 ## v29: Cellule Obscure
 
 `obscure-game.js/css` to samodzielna turowa wyprawa Canvas. Importic otwiera ją po wins > 0, zatrzymując RAF i wejście rodzica. Checkpoint stage 0–3 ma osobny klucz bulk-import-cellule-v1. `action`, `tick`, `ui` i `draw` rozdzielają wejście, zegar walki i prezentację. Parowanie jest jednorazowe w turze, działa w oknie 0,74–1,02 s. Zapisuj tylko ukończone starcia. Test: node tests/obscure-browser.cjs.
+
+## v30 — Protokół NULL
+
+Teksty i katalog nagrań pochodzą z `campaign/null-dialogues.js`. Reguły odblokowań, relacji i walidacja zapisu są w `null-state.js`. `null-ship.js` obsługuje dziennik, rozmowy i zegar spotkań. `null-world.js` tworzy portrety, postacie, dekoracje i znaczniki celów. `null-missions.js` używa walki, mapy, paneli i zapisu kampanii. Trzy misje mają indeksy 8–10. Ich stan jest w `run.nullOp`, a decyzje i ukończenia w `progress.nullStory`. Główne rozdziały nadal kończą się na indeksie 7. Brak rozszerzenia w starym zapisie inicjalizuje historię według ukończonych głównych misji.
+
+`omega-hazards.js` używa tych samych prostokątów osłon co ruch po mapie. Ściana ma zapamiętany kierunek i bada przecięcie odcinka między krokami symulacji. Runda Bird Game dysponuje dwunastoma CSV, także podczas kradzieży i odradzania botów.
+
+`npm test` sprawdza reguły i rozgałęzienia. `npm run test:null:browser` uruchamia z pojedynczego HTML dialogi, zdarzenie, trzy wyprawy, eksport stanu i odtworzenie w trakcie misji, zakończenia i powrót na statek. `npm run test:pages` sprawdza stronę statyczną i pobieranie pliku.

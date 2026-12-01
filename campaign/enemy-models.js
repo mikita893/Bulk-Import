@@ -49,6 +49,8 @@ function makeEnemy(e) {
     resetEnemyAnimation(reused, e);
     return reused;
   }
+  const storyModel = nullEnemyModel(e);
+  if (storyModel) return storyModel;
   if (e.type === 'excel') {
     const model = makeExcelModel(e);
     actors.add(model);

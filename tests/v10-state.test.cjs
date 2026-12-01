@@ -76,6 +76,8 @@ const cx = {
   BETRAYAL_STATES: ['none', 'pending', 'active', 'defeated'],
 };
 vm.createContext(cx);
+for (const file of ['null-dialogues', 'null-state'])
+  vm.runInContext(fs.readFileSync(require.resolve('../campaign/' + file + '.js'), 'utf8'), cx);
 for (const name of [
   'relationshipClamp',
   'createBetrayalDefaults',
