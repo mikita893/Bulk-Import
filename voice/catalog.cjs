@@ -10,6 +10,7 @@ function catalogue(){
  }
  CREW_SCENES.forEach((scenes,i)=>{const speaker=i===0?'vael':'syra';for(const scene of scenes){add(speaker,scene.line);for(const a of scene.answers){add(speaker,a[3]);add('hero',a[0]);}}for(const text of [...CREW_GREETINGS,...CREW_EXTRA_LINES[i],...CREW_SHARED_LINES])add(speaker,text);});
  for(const e of VOICE_EVENTS)add(e.speaker,e.text);for(const text of [...Object.values(HERO_LINES),...Object.values(HERO_BARKS).flat()])add('hero',text);
+ for(const [speaker,text] of require('../campaign/null-dialogues.js').nullVoiceLines())add(speaker,text);
  return [...rows.values()];
 }
 module.exports={catalogue,profileVersion};

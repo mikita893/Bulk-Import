@@ -13,6 +13,7 @@ function enemyWeapon(body,color,x,y,z,size=.9){
 function makeEnemy(e){
  const reused=enemyPools[e.type]?.pop();
  if(reused){actors.add(reused);reused.userData.retired=false;reused.position.set(e.x,0,e.z);reused.visible=true;resetEnemyAnimation(reused,e);return reused;}
+ const storyModel=nullEnemyModel(e);if(storyModel)return storyModel;
  if(e.type==='excel'){const model=makeExcelModel(e);actors.add(model);return model;}
  const traitor=makeBetrayerModel(e);if(traitor){actors.add(traitor);return traitor;}
  const special=makeNewEnemy(e);if(special){actors.add(special);return special;}

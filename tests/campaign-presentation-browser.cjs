@@ -61,7 +61,7 @@ const release=require('../release.cjs');
    wipeCombat();run.clock=999;run.spawned=0;indo=999;player.x=0;player.z=14;aim={x:0,z:-10};mouse.down=mouse.has=false;keys={};dodgeCooldown=0;inv=0;mode='combat';spawnEnemy('reaper',-20,-17).t=999;updateVisuals(1/60);
   });
   await frame.locator('#world').click({position:{x:500,y:300}});await frame.evaluate(()=>{mouse.down=false;aim={x:0,z:-10};});
-  await page.keyboard.down('KeyD');await page.keyboard.press('KeyR');
+  await page.keyboard.down('KeyD');await page.keyboard.press('Space');
   const dash=await frame.evaluate(()=>{
    const start=player.x;for(let i=0;i<6;i++){update(1/60);updateVisuals(1/60);}renderer.render(scene,camera);
    if(dashTime<=0||dodgeVisual.life<=0||heroPose.quaternion.angleTo(new THREE.Quaternion())<.1||dodgeTrailMesh.count===0||!hero.root.visible)throw Error('R has no visible roll/trail');
@@ -83,6 +83,6 @@ const release=require('../release.cjs');
   });
   assert.deepEqual(errors,[]);
   console.log('PASS armory: seven clickable cards, five segments, actual prices/costs, keyboard/touch, unaffordable/MAX, capacity-only healing and old save schema.');
-  console.log('PASS campaign poses: actual movement/idle, firing/recoil/muzzle, melee, pooled reset, pause, stable GPU geometry, bounded draws, real R roll/ribbon and cleanup.',JSON.stringify(result));
+  console.log('PASS campaign poses: actual movement/idle, firing/recoil/muzzle, melee, pooled reset, pause, stable GPU geometry, bounded draws, real Space roll/ribbon and cleanup.',JSON.stringify(result));
  }finally{await browser?.close();await app.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

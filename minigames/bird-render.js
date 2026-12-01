@@ -11,13 +11,20 @@ class BulkBirdRenderer {
   this.materials=new Map();this.textures=new Set();this.tmp=new THREE.Object3D();this.target=new THREE.Vector3();this.look=new THREE.Vector3();
   this.makeForest();this.perch=new THREE.Group();this.scene.add(this.perch);this.mesh(this.perch,this.geo.cylinder,this.mat('perch',0x9f7548),0,.8,0,.42,1.6,.42);this.mesh(this.perch,this.geo.cylinder,this.mat('perchTop',0xd0a76a),0,1.62,0,.44,.12,.44);
   this.players={};for(const id of Object.keys(BULK_BIRDS)){this.players[id]=this.makeBird(id);this.scene.add(this.players[id].root);}
-  this.enemies=['crow','owl','hummingbird'].map(id=>{const model=this.makeBird(id);this.scene.add(model.root);return model;});this.decoy=this.makeBird('pigeon');this.scene.add(this.decoy.root);
+  this.enemies=['crow','owl','hummingbird','crow'].map(id=>{const model=this.makeBird(id);this.scene.add(model.root);return model;});this.decoy=this.makeBird('pigeon');this.scene.add(this.decoy.root);
   this.pickups=new THREE.InstancedMesh(this.geo.plane,new THREE.MeshLambertMaterial({map:this.csvTexture(),transparent:true,alphaTest:.3,side:THREE.DoubleSide}),24);this.pickups.instanceMatrix.setUsage(THREE.DynamicDrawUsage);this.scene.add(this.pickups);
   this.rings=Array.from({length:24},()=>{const m=new THREE.Mesh(this.geo.ring,new THREE.MeshBasicMaterial({color:0x9fffee,transparent:true,opacity:.7,depthWrite:false}));m.rotation.x=-Math.PI/2;m.visible=false;this.scene.add(m);return m;});
   // A fixed sector shows the exact direction/range throughout the dodge window.
   const points=[];for(let i=0;i<24;i++){const a=-Math.PI/3+i*Math.PI*2/3/24,b=a+Math.PI*2/3/24;points.push(0,0,0,Math.sin(a),0,Math.cos(a),Math.sin(b),0,Math.cos(b));}
   this.geo.attack=new THREE.BufferGeometry();this.geo.attack.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
   this.attackCones=this.enemies.map(()=>{const m=new THREE.Mesh(this.geo.attack,new THREE.MeshBasicMaterial({color:0xff302f,transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false}));m.visible=false;this.scene.add(m);return m;});
+  const thief=this.enemies[3];thief.body.scale.setScalar(1.12);
+  this.mesh(thief.body,this.geo.sphere,this.mat('magpieBreast',0xf3efdf),0,.22,.38,.48,.46,.5);
+  this.mesh(thief.body,this.geo.sphere,this.mat('magpieTail',0x1e595e),0,.15,-1,.22,.12,.95);
+  const badge=this.label('SROKA / ZŁODZIEJKA');badge.position.y=2.7;badge.scale.set(3.2,.42,1);thief.root.add(badge);
+  this.playerCone=new THREE.Mesh(this.geo.attack,new THREE.MeshBasicMaterial({color:0x42fbe4,opacity:.54,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+  this.eggModel=this.mesh(this.scene,this.geo.sphere,this.mat('fallingEgg',0xffe7a5),0,0,0,.26,.36,.26);
+  this.scene.add(this.playerCone);
   const frostPoints=[];for(let i=0;i<24;i++){const a=-Math.PI*2/9+i*Math.PI*4/9/24,b=a+Math.PI*4/9/24;frostPoints.push(0,0,0,Math.sin(a),0,Math.cos(a),Math.sin(b),0,Math.cos(b));}
   this.geo.frost=new THREE.BufferGeometry();this.geo.frost.setAttribute('position',new THREE.Float32BufferAttribute(frostPoints,3));
   this.frostBreath=new THREE.Mesh(this.geo.frost,new THREE.MeshBasicMaterial({color:0xb8edff,transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false}));this.frostBreath.visible=false;this.scene.add(this.frostBreath);
@@ -139,6 +146,10 @@ class BulkBirdRenderer {
   this.decoy.root.visible=!preview&&!!game.decoy;if(this.decoy.root.visible){this.syncBird(this.decoy,{...game.player,...game.decoy,alive:true,cargo:0},time);this.decoy.root.visible=Math.sin(time*15)>.0;}
   let n=0;if(!preview)for(const item of game.pickups){if(item.wait>0||n>=24)continue;this.tmp.position.set(item.x,item.y+Math.sin(time*2+item.id)*.16,item.z);this.tmp.rotation.set(-.65,this.yaw+Math.sin(time*.6+item.id)*.1,0);this.tmp.scale.set(1.1,1.3,1.1);this.tmp.updateMatrix();this.pickups.setMatrixAt(n++,this.tmp.matrix);}this.pickups.count=n;this.pickups.instanceMatrix.needsUpdate=true;
   this.rings.forEach((ring,i)=>{const f=!preview&&game.fx[i];ring.visible=!!f;if(f){ring.position.set(f.x,.2,f.z);const size=(1-f.life/f.total)*3+.3;ring.scale.setScalar(size);ring.material.color.setHex(f.color);ring.material.opacity=f.life/f.total*.7;}});
+  this.playerCone.visible=!preview&&game.player.alive&&game.player.peck>0;
+  if(this.playerCone.visible){const p=game.player;this.playerCone.position.set(p.x,Math.max(.15,p.attackY-.65),p.z);this.playerCone.rotation.y=p.attackAngle;this.playerCone.scale.setScalar(p.attackRange);}
+  this.eggModel.visible=!preview&&!!game.egg;
+  if(this.eggModel.visible){const {x,y,z}=game.egg;this.eggModel.position.set(x,y,z);}
   this.renderFrost(game,time,preview);
   if(preview){this.target.set(-6,4.8,8);this.look.set(1.6,2.2,0);}else{const p=game.player;this.target.set(p.x+Math.sin(this.yaw)*14,p.y+8.5,p.z+Math.cos(this.yaw)*14);this.look.set(p.x-Math.sin(this.yaw)*2,p.y+.5,p.z-Math.cos(this.yaw)*2);}
   this.camera.position.lerp(this.target,1-Math.exp(-Math.max(.016,dt)*7));this.camera.lookAt(this.look);this.renderer.render(this.scene,this.camera);

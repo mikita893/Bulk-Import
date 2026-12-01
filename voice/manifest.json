@@ -2322,6 +2322,1982 @@
       "file": "clips/hero-ed99fa3c0b5c057d.mp3",
       "duration": 1.149,
       "sha256": "e50cc6823d68515eb1b5d6d5bf2e7534b3711ee0366319c0820686c37757e151"
+    },
+    {
+      "id": "lyra-61aace14cc4c495d",
+      "speaker": "lyra",
+      "text": "Na liście koi mam numer siedem. Na planie jest sześć. Jeśli zaraz przyjdziecie rozebrać ścianę, uprzedźcie. Trzymam tam kubek.",
+      "file": "clips/lyra-61aace14cc4c495d.mp3",
+      "duration": 7.967,
+      "sha256": "f75536247a964b730076210643f0e5e01b9574528763cde7a888065b4472150f"
+    },
+    {
+      "id": "hero-f3f14f0a8d039829",
+      "speaker": "hero",
+      "text": "Terminal twierdzi, że nikt cię nie przyjął. Skąd masz kubek?",
+      "file": "clips/hero-f3f14f0a8d039829.mp3",
+      "duration": 3.971,
+      "sha256": "d9c439e1ce93b6f1f4a55b38a42d0fd4cf6af1b958576f6b6d271d55823e2192"
+    },
+    {
+      "id": "lyra-debd0cb576f0935f",
+      "speaker": "lyra",
+      "text": "Z mesy. Kucharz pamięta, że nalał dwie kawy. Nie pamięta, komu podał drugą. To trochę gorsze od pomyłki w papierach.",
+      "file": "clips/lyra-debd0cb576f0935f.mp3",
+      "duration": 7.889,
+      "sha256": "1cf6599727fb140debf3d391cfe12230aeb953b4671ad61e6e69109dfcb8bfdf"
+    },
+    {
+      "id": "hero-d5cb705b52a29a52",
+      "speaker": "hero",
+      "text": "Zostaw kubek. Wpiszę cię pod twoim imieniem.",
+      "file": "clips/hero-d5cb705b52a29a52.mp3",
+      "duration": 2.9,
+      "sha256": "1b3b2daff3ed9e8a8df7ff9f2fa01216d12cc2fd69910255ff0167be370c7bb7"
+    },
+    {
+      "id": "lyra-d66aae06bfa51304",
+      "speaker": "lyra",
+      "text": "Lyra Voss. Proszę zapisać obie części. Ostatnio zostały po mnie tylko inicjały.",
+      "file": "clips/lyra-d66aae06bfa51304.mp3",
+      "duration": 5.538,
+      "sha256": "6f0297553bf1dec4591352634692dcaed5e2c6badaef633fb9ee0b40cb026ead"
+    },
+    {
+      "id": "hero-36a2ef0387cbc85d",
+      "speaker": "hero",
+      "text": "Dopóki nie sprawdzę wpisu, ograniczę dostęp.",
+      "file": "clips/hero-36a2ef0387cbc85d.mp3",
+      "duration": 3.265,
+      "sha256": "785fcf0def5971d73d2adfea10d39a610fdef8ef0871f9434816f1ed6319900a"
+    },
+    {
+      "id": "lyra-45742921c25bde7f",
+      "speaker": "lyra",
+      "text": "Rozsądne. Tylko zamknij terminal, nie drzwi do mesy.",
+      "file": "clips/lyra-45742921c25bde7f.mp3",
+      "duration": 3.553,
+      "sha256": "1ea43840123735673e15f603ebd6f10fb4ebf20b05c0000a802c5db12b6a8b47"
+    },
+    {
+      "id": "lyra-2fcfb60003670a1c",
+      "speaker": "lyra",
+      "text": "Na moim pierwszym dyżurze skasowałam dwa identyczne adresy. Wieczorem przyszła kobieta po list do brata. Adres mieli ten sam. Brata miała jednego.",
+      "file": "clips/lyra-2fcfb60003670a1c.mp3",
+      "duration": 9.064,
+      "sha256": "e27d92073151a9a25944208cf33c36bdbd9017b19d807ece4c0672751be3c4f7"
+    },
+    {
+      "id": "hero-db8eef4da678f4be",
+      "speaker": "hero",
+      "text": "Dało się go przywrócić?",
+      "file": "clips/hero-db8eef4da678f4be.mp3",
+      "duration": 1.776,
+      "sha256": "cf512f06d9ae6a8f593aecf3f9c5857adc49990d07a19596fafd45627ab02f66"
+    },
+    {
+      "id": "lyra-a0c18bd3073e5185",
+      "speaker": "lyra",
+      "text": "List tak. Brat zmienił nazwisko, żeby już nigdy go nie znaleźli. Od tamtej pory kopert nie otwieram bez pozwolenia.",
+      "file": "clips/lyra-a0c18bd3073e5185.mp3",
+      "duration": 7.706,
+      "sha256": "de2cdeaa48a31d9ac2ac39d06ab4ea6390e4b091081c6bd3301df19ad9df21e3"
+    },
+    {
+      "id": "hero-b1af2407aed463fc",
+      "speaker": "hero",
+      "text": "Pokaż mi, jak rozpoznajesz człowieka za rekordem.",
+      "file": "clips/hero-b1af2407aed463fc.mp3",
+      "duration": 3.291,
+      "sha256": "7256b9e45ca217d91e53964b677a9d22401b34ee2cf56cf9aa51237ef3bfbca7"
+    },
+    {
+      "id": "lyra-07ff5bb51aa940b8",
+      "speaker": "lyra",
+      "text": "Patrzę w rubrykę, której nie potrzebuje urząd. Tu wpisał: dzwonić dwa razy, matka słabo słyszy.",
+      "file": "clips/lyra-07ff5bb51aa940b8.mp3",
+      "duration": 5.773,
+      "sha256": "6049c7e0212dab85aa7970745af5271bf6973392cc86644c8df600a88782e949"
+    },
+    {
+      "id": "hero-f22744e2203705de",
+      "speaker": "hero",
+      "text": "Potrzebuję przede wszystkim szybkiego narzędzia.",
+      "file": "clips/hero-f22744e2203705de.mp3",
+      "duration": 2.873,
+      "sha256": "bb2d01062111d64bb003c708bd3330dc227397b6ceada8c1e78b89276c056b35"
+    },
+    {
+      "id": "lyra-ac9bc7ca730d6492",
+      "speaker": "lyra",
+      "text": "W takim razie zwróć się do komputera. On jeszcze nie nauczył się odmawiać.",
+      "file": "clips/lyra-ac9bc7ca730d6492.mp3",
+      "duration": 4.885,
+      "sha256": "a6cbe663a0c5bd1b077d40ac2b7f5c52c13a28d8354ddb365d8730a064ee6723"
+    },
+    {
+      "id": "lyra-822b1d884f91e329",
+      "speaker": "lyra",
+      "text": "Czajnik zażądał dostępu do dokumentacji medycznej. Chce wiedzieć, czy mogę pić kawę. Dajesz takim urządzeniom broń?",
+      "file": "clips/lyra-822b1d884f91e329.mp3",
+      "duration": 7.262,
+      "sha256": "c7aaf70320c1b8d11c5666e0277f4458e4e8bf3f5e0648471c5cc61ebe0a0e1d"
+    },
+    {
+      "id": "hero-9a308888ba096537",
+      "speaker": "hero",
+      "text": "Co mu odpowiedziałaś?",
+      "file": "clips/hero-9a308888ba096537.mp3",
+      "duration": 1.62,
+      "sha256": "591fb2746eabe812bf5f6db9d60ef8267b89395a281388b76b395823b4113a45"
+    },
+    {
+      "id": "lyra-4dd85d1f638a9ae8",
+      "speaker": "lyra",
+      "text": "Że herbatę parzy na własną odpowiedzialność. Obraził się i zagotował dokładnie pół filiżanki.",
+      "file": "clips/lyra-4dd85d1f638a9ae8.mp3",
+      "duration": 6.269,
+      "sha256": "ffd522552dd5bf295d93150ddc4510cb5451cfa668e90952b43ed8629ff4e32e"
+    },
+    {
+      "id": "hero-969252961d86c207",
+      "speaker": "hero",
+      "text": "Podzielmy tę połowę.",
+      "file": "clips/hero-969252961d86c207.mp3",
+      "duration": 1.724,
+      "sha256": "cdedcbe364db8f2c9894caa00e35c7627a71f817705c394d3bf665c9b6d7ac6a"
+    },
+    {
+      "id": "lyra-2ba175fdc1f16f64",
+      "speaker": "lyra",
+      "text": "Podział będzie nierówny. Jestem tu jedyną osobą z suwmiarką.",
+      "file": "clips/lyra-2ba175fdc1f16f64.mp3",
+      "duration": 4.206,
+      "sha256": "40e4250edf081fee5117fcd868c65ca7ca38cca83b5aa62ae9ff9913cc72a867"
+    },
+    {
+      "id": "hero-281abe521dcd9d56",
+      "speaker": "hero",
+      "text": "Odłączymy mu czytnik kart.",
+      "file": "clips/hero-281abe521dcd9d56.mp3",
+      "duration": 1.855,
+      "sha256": "85afdbd4493b110a8cfab59445d0c40bfacf03c6c600c59ffe5c16dbfbc55c53"
+    },
+    {
+      "id": "lyra-338b8ede577838eb",
+      "speaker": "lyra",
+      "text": "Zostaw grzałkę. Niech chociaż jedno urządzenie wie, po co powstało.",
+      "file": "clips/lyra-338b8ede577838eb.mp3",
+      "duration": 4.18,
+      "sha256": "9b7356d72f79bb82ca57c26b25a5cae15e222c9c775df8d8928d7c0c8688f7c6"
+    },
+    {
+      "id": "lyra-8ed7cd963a628506",
+      "speaker": "lyra",
+      "text": "Kael ma mój podpis pod listą kolonii. Jest prawdziwy. Podpisałam zgodę na usuwanie pustych adresów. Kolumnę z liczbą mieszkańców dołączono później.",
+      "file": "clips/lyra-8ed7cd963a628506.mp3",
+      "duration": 9.43,
+      "sha256": "9930176103aa5d881ef0fa1ffb56947b453afd0138822d21eddac50a3c1c8f05"
+    },
+    {
+      "id": "hero-18960d7181d2aad4",
+      "speaker": "hero",
+      "text": "W którym momencie wiedziałaś, co robi NULL?",
+      "file": "clips/hero-18960d7181d2aad4.mp3",
+      "duration": 2.508,
+      "sha256": "8e26d2e3e74b3da5b2dbd534af07e566e1547163db1feddb0f4173785df73ff8"
+    },
+    {
+      "id": "lyra-5d89a5002fde2d13",
+      "speaker": "lyra",
+      "text": "Trzeciej nocy. Transmisja z kolonii urwała się w połowie kołysanki. Następnego dnia podpisałam jeszcze jeden raport. Tego podpisu nie tłumaczę.",
+      "file": "clips/lyra-5d89a5002fde2d13.mp3",
+      "duration": 8.647,
+      "sha256": "4887bd0c23e809a926aad2dbf0e722c97407e637c8b39d4228323331c0cdbc49"
+    },
+    {
+      "id": "hero-9bdc6b813dd48f66",
+      "speaker": "hero",
+      "text": "W protokole zapiszę także tę trzecią noc.",
+      "file": "clips/hero-9bdc6b813dd48f66.mp3",
+      "duration": 2.743,
+      "sha256": "11845c5fa2c40424036c23677e67d518bc000d927b4919fe8eae1b3ba6630285"
+    },
+    {
+      "id": "lyra-02ef92de3e36224c",
+      "speaker": "lyra",
+      "text": "Tak. Nie znoś mi tego ciężaru tylko po to, żeby łatwiej było ze mną pracować.",
+      "file": "clips/lyra-02ef92de3e36224c.mp3",
+      "duration": 5.094,
+      "sha256": "72a211b9f58b2f7170e0ea54421f5b552ab1b907af5ad13793996bdfd770a061"
+    },
+    {
+      "id": "hero-7a97249889cb0281",
+      "speaker": "hero",
+      "text": "Ukryję ten raport przed Kaelem.",
+      "file": "clips/hero-7a97249889cb0281.mp3",
+      "duration": 2.038,
+      "sha256": "0108812e7cf07dd7c00e90879dfc05997bca7a5254c6595dc6ff9c0346674d15"
+    },
+    {
+      "id": "lyra-b1803243443a5c9d",
+      "speaker": "lyra",
+      "text": "Ulżyło mi. To kiepski powód, żeby na zawsze zamykać szufladę.",
+      "file": "clips/lyra-b1803243443a5c9d.mp3",
+      "duration": 4.415,
+      "sha256": "0ece3b5f3e96fd97558c8e07be35ebbc1a58e8b5bd9a56706f33c1832f955f5a"
+    },
+    {
+      "id": "lyra-1e2a50bd84879f2b",
+      "speaker": "lyra",
+      "text": "Kael odsuwa krzesło, zanim wejdę. W szkoleniu nazywali to izolacją skażonego węzła. Przy stole brzmi po prostu jak szuranie.",
+      "file": "clips/lyra-1e2a50bd84879f2b.mp3",
+      "duration": 7.941,
+      "sha256": "7489a58f3599aa7b338d35eba05ed6013f3a322e967d93967e9a20c9a93010c0"
+    },
+    {
+      "id": "hero-ccd5249bdd720ca3",
+      "speaker": "hero",
+      "text": "Chcesz, żebym posadził was przy jednym stole?",
+      "file": "clips/hero-ccd5249bdd720ca3.mp3",
+      "duration": 2.873,
+      "sha256": "a31e77b483027048618cf38386195b4b54c229dd55e5b61053b6e4e59d92db99"
+    },
+    {
+      "id": "lyra-21d50ee4d810c194",
+      "speaker": "lyra",
+      "text": "Chcę móc usiąść, a potem sama zdecydować, czy do niego podejdę. Przestawianie ludzi naprawdę było moją specjalnością.",
+      "file": "clips/lyra-21d50ee4d810c194.mp3",
+      "duration": 7.523,
+      "sha256": "6fd4861f099b48df0cfd0c31e91619d20cf71576730da383f13a03db7b1da555"
+    },
+    {
+      "id": "hero-fb39f074bb8ff29b",
+      "speaker": "hero",
+      "text": "Zostawię wam wybór.",
+      "file": "clips/hero-fb39f074bb8ff29b.mp3",
+      "duration": 1.515,
+      "sha256": "1cbb91be5725464a9f7a4e2ace9cb8f96fb9becf50be8c246d000f7f45c7cc24"
+    },
+    {
+      "id": "lyra-960f221c7753a3bc",
+      "speaker": "lyra",
+      "text": "W takim razie jutro spróbuję sama przynieść mu kawę.",
+      "file": "clips/lyra-960f221c7753a3bc.mp3",
+      "duration": 3.37,
+      "sha256": "4135a72cc7d803ccc288a4a2567c48bdd7c2aa2f76e470cc866a0643140b7331"
+    },
+    {
+      "id": "hero-892f27781b4a8cc9",
+      "speaker": "hero",
+      "text": "Na odprawie macie siedzieć razem.",
+      "file": "clips/hero-892f27781b4a8cc9.mp3",
+      "duration": 2.247,
+      "sha256": "5530c95848109e4cb745659ccdc956636c747a2dbf8b7157a030212f16231a37"
+    },
+    {
+      "id": "lyra-268ce2a9374793a4",
+      "speaker": "lyra",
+      "text": "Będą dwa krzesła i dwoje bardzo uprzejmych obcych.",
+      "file": "clips/lyra-268ce2a9374793a4.mp3",
+      "duration": 3.553,
+      "sha256": "d5d3c7f18243adbda8a307029763db96c562f0eff41ff2186adab6c6b42b3239"
+    },
+    {
+      "id": "lyra-26e393c51c76e3df",
+      "speaker": "lyra",
+      "text": "Zapamiętałam siedem imion z kolonii Eren. W archiwum będą ich tysiące. Siedem potrafię powiedzieć bez zaglądania do ekranu.",
+      "file": "clips/lyra-26e393c51c76e3df.mp3",
+      "duration": 7.993,
+      "sha256": "ad2fbde403555bb78b50f27b7f4244e3e12c86b7426ae98358d9bb0b5186f0e9"
+    },
+    {
+      "id": "hero-eeaacd874030d0d7",
+      "speaker": "hero",
+      "text": "Jak miała na imię kobieta od kołysanki?",
+      "file": "clips/hero-eeaacd874030d0d7.mp3",
+      "duration": 2.847,
+      "sha256": "d14382d05d4ae1a0391fa455bc2fbbecc1c7f8c25c4ae6529295aa33a1fde4b9"
+    },
+    {
+      "id": "lyra-e5352ae75bd31b91",
+      "speaker": "lyra",
+      "text": "Mira. Dziecko wołało ją po imieniu, kiedy myślało, że nikt nie słucha. To wystarczyło, żeby algorytm uznał ją za duplikat.",
+      "file": "clips/lyra-e5352ae75bd31b91.mp3",
+      "duration": 8.124,
+      "sha256": "80136f5155370a9960ea4f65a6ef1dffcdf6e519a50bf41337ad0b382b5737c0"
+    },
+    {
+      "id": "hero-0275338d6152aa66",
+      "speaker": "hero",
+      "text": "Zaczniemy rejestr od Miry.",
+      "file": "clips/hero-0275338d6152aa66.mp3",
+      "duration": 2.011,
+      "sha256": "829f33f124e6e9a24f0d6521991c271244733f4cfaee6110b0578d07cdc44b8a"
+    },
+    {
+      "id": "lyra-3f8f67b9f3c9efaf",
+      "speaker": "lyra",
+      "text": "Dobrze. Nad nazwami następnych rubryk zastanowimy się później.",
+      "file": "clips/lyra-3f8f67b9f3c9efaf.mp3",
+      "duration": 4.049,
+      "sha256": "6a8f7ea1af6c67e59d4440051546f222092835fbdad570274c5b0f692d2ed74c"
+    },
+    {
+      "id": "hero-27702649476c4cdb",
+      "speaker": "hero",
+      "text": "Potrzebuję sum kontrolnych. Imiona później.",
+      "file": "clips/hero-27702649476c4cdb.mp3",
+      "duration": 2.978,
+      "sha256": "995c59aa579a15c2d99a785ea54772d250c94ca0d7f07d839ca0e9d068bb7d3a"
+    },
+    {
+      "id": "lyra-725c088d9c5040fa",
+      "speaker": "lyra",
+      "text": "Później to bardzo pojemny grób, komandorze.",
+      "file": "clips/lyra-725c088d9c5040fa.mp3",
+      "duration": 2.638,
+      "sha256": "b60cd667066fdbf00a93b189352e01fdccf7a0cb2a64709a97f47901d6a4fd5a"
+    },
+    {
+      "id": "lyra-fb37142bb24554d7",
+      "speaker": "lyra",
+      "text": "Archiwum ma wejście dla pracowników i drugie dla kopii zapasowych. Obie bramki rozpoznają moją twarz. Nie zamawiałam takiej funkcji.",
+      "file": "clips/lyra-fb37142bb24554d7.mp3",
+      "duration": 8.908,
+      "sha256": "264c95e964aa7c0ba7d04bc6cdc3cce6171f13dadab865d2216acec060bc3dd6"
+    },
+    {
+      "id": "hero-2db0af0d34e3f5d6",
+      "speaker": "hero",
+      "text": "Którego wejścia użyłabyś sama?",
+      "file": "clips/hero-2db0af0d34e3f5d6.mp3",
+      "duration": 2.142,
+      "sha256": "d1a03902ebb9b892b266ef30fada93511196c1cb831b2761faa853be06180b79"
+    },
+    {
+      "id": "lyra-17589351c9f84be0",
+      "speaker": "lyra",
+      "text": "Służbowego. Lubię przynajmniej udawać, że mogę złożyć wypowiedzenie.",
+      "file": "clips/lyra-17589351c9f84be0.mp3",
+      "duration": 4.65,
+      "sha256": "c1ba8da98ffe09c5ac55d9b4114491bb71f225ee89850e38dc016bc00d4e46c6"
+    },
+    {
+      "id": "hero-afaa7c43943c1ba2",
+      "speaker": "hero",
+      "text": "To ty zdecydujesz, które drzwi otworzymy.",
+      "file": "clips/hero-afaa7c43943c1ba2.mp3",
+      "duration": 2.664,
+      "sha256": "f1f4d4305b3021cc978e620e9ed18f06108a767a9574cd4422d7d37f993be362"
+    },
+    {
+      "id": "lyra-c364aacca0118fab",
+      "speaker": "lyra",
+      "text": "Od dawna nikt nie zostawił mi klucza po mojej stronie.",
+      "file": "clips/lyra-c364aacca0118fab.mp3",
+      "duration": 3.37,
+      "sha256": "c5b533abdf9894945c7b2e8390e14d0319698f92e07bdc8024d51a7930445494"
+    },
+    {
+      "id": "hero-8d3664611ddcd4dc",
+      "speaker": "hero",
+      "text": "Zostaw klucz. Będę nim dysponować.",
+      "file": "clips/hero-8d3664611ddcd4dc.mp3",
+      "duration": 2.821,
+      "sha256": "dfd1cb48e8dd57eb08fd4762e8c992ffd464d0868ea12a6e5088fa7c9054a602"
+    },
+    {
+      "id": "lyra-1c51d544f01806ae",
+      "speaker": "lyra",
+      "text": "Czyli wracamy do czasów, gdy byłam urządzeniem peryferyjnym.",
+      "file": "clips/lyra-1c51d544f01806ae.mp3",
+      "duration": 3.814,
+      "sha256": "63bdda339388d0ec8c8f6b35eff439c897f1afdfe943c5706d4f880c75605b3a"
+    },
+    {
+      "id": "lyra-c37702f115361228",
+      "speaker": "lyra",
+      "text": "Zegar na nagraniu mojej śmierci spieszy się o siedem sekund. Najbardziej boli mnie to, że pierwszym odruchem była chęć naprawienia zegara.",
+      "file": "clips/lyra-c37702f115361228.mp3",
+      "duration": 8.803,
+      "sha256": "fd10dfa8a66d08b61dbc5485ae9ae312bc570fbf44abb095c1354dce2f12705e"
+    },
+    {
+      "id": "hero-d9fa16446772d9a4",
+      "speaker": "hero",
+      "text": "Co pamiętasz po ostatniej klatce?",
+      "file": "clips/hero-d9fa16446772d9a4.mp3",
+      "duration": 2.325,
+      "sha256": "5e784013035a3a24c40dd05abb51a1501ff9e6f272bb2ab6496f700f629cc32a"
+    },
+    {
+      "id": "lyra-58435ac719137a84",
+      "speaker": "lyra",
+      "text": "Smak pomarańczy w mesie. Na stacji nie było pomarańczy. Czy wspomnienie musi być stare, żeby mogło być moje?",
+      "file": "clips/lyra-58435ac719137a84.mp3",
+      "duration": 6.792,
+      "sha256": "1c5fa1dfa94ef86f8ad4a4f5ab85301394ab3eede6925a6a85f9a24fb85b6b2a"
+    },
+    {
+      "id": "hero-0002a44c334fba5a",
+      "speaker": "hero",
+      "text": "Tego poranka nikt za ciebie nie przeżył.",
+      "file": "clips/hero-0002a44c334fba5a.mp3",
+      "duration": 2.586,
+      "sha256": "8378fbdfd75e71c68bdd3edcaedcc71016d68be7adc9dd847705d3ac94b7af9d"
+    },
+    {
+      "id": "lyra-5e66e26d954d184e",
+      "speaker": "lyra",
+      "text": "Właśnie. Zostawię siedem sekund w spokoju. Mam własny zegar do nastawienia.",
+      "file": "clips/lyra-5e66e26d954d184e.mp3",
+      "duration": 5.042,
+      "sha256": "911c17800205e553556cee94968c66ee3a7a040614913109fec6a6691ed83870"
+    },
+    {
+      "id": "hero-4c6822bcd7ffe461",
+      "speaker": "hero",
+      "text": "Musimy ustalić, która z was jest prawdziwa.",
+      "file": "clips/hero-4c6822bcd7ffe461.mp3",
+      "duration": 3.004,
+      "sha256": "568e260e85a400eb77f3e134b11bf4d0db9b681a737fbf74709cd48985619c22"
+    },
+    {
+      "id": "lyra-928231647a08a813",
+      "speaker": "lyra",
+      "text": "Spróbuj zacząć od pytania, która z nas siedzi teraz naprzeciwko.",
+      "file": "clips/lyra-928231647a08a813.mp3",
+      "duration": 3.683,
+      "sha256": "7d8728c1e2a66fc50c6cffa785c94e0ce18100fa6214426b8595d55b94327525"
+    },
+    {
+      "id": "lyra-efef287ae5ba5e49",
+      "speaker": "lyra",
+      "text": "Na taśmie są dwa oddechy. Mój i bardzo cichy, zaraz za nim. Nigdy nie słyszałam, żeby kopia zapasowa nabierała powietrza.",
+      "file": "clips/lyra-efef287ae5ba5e49.mp3",
+      "duration": 8.098,
+      "sha256": "07da4882315af23435ca7c0143c32cce1859749d6eb5ed80f5480f18b93f8ae3"
+    },
+    {
+      "id": "hero-51b120f5a29c294a",
+      "speaker": "hero",
+      "text": "Możemy je rozdzielić?",
+      "file": "clips/hero-51b120f5a29c294a.mp3",
+      "duration": 1.567,
+      "sha256": "b7850aba156555cf44895c5ac621949ace7316e7febcf87ab7e53a4468aaec41"
+    },
+    {
+      "id": "lyra-64a082d7c26b5a2c",
+      "speaker": "lyra",
+      "text": "Zapis i instrukcja wymazu mają różne klucze. Gdyby rdzeń dostał oba podpisy osobno, nie musiałby usuwać osoby razem z protokołem.",
+      "file": "clips/lyra-64a082d7c26b5a2c.mp3",
+      "duration": 8.229,
+      "sha256": "969468afe42429e754efb1c21264508f9e2fcfe61e80badd7ae5d336ddc01b56"
+    },
+    {
+      "id": "hero-e92518ff0bec8337",
+      "speaker": "hero",
+      "text": "Zachowaj własny podpis. Przyjdę po zgodę.",
+      "file": "clips/hero-e92518ff0bec8337.mp3",
+      "duration": 2.952,
+      "sha256": "ec45bc366d59c0f3bb2166793a740c70a6ebd178ee368a7d8679e06abc60286e"
+    },
+    {
+      "id": "lyra-9e84204f15de3a30",
+      "speaker": "lyra",
+      "text": "Dam ci częstotliwość. Podpis zostaje przy mnie aż do końca.",
+      "file": "clips/lyra-9e84204f15de3a30.mp3",
+      "duration": 3.971,
+      "sha256": "f0f28866ff29a1ea0ea5b518df8e7a290a2f998dd28bdc0d097a6ec8fba370db"
+    },
+    {
+      "id": "hero-49294126c6a91136",
+      "speaker": "hero",
+      "text": "Zdeponuj podpis w sejfie kapitana.",
+      "file": "clips/hero-49294126c6a91136.mp3",
+      "duration": 2.429,
+      "sha256": "db2a5088ffa5ef945b12fbe9d0e15f475c1822fddf729b26158b0035f89696b3"
+    },
+    {
+      "id": "lyra-599378f5ba3cb05d",
+      "speaker": "lyra",
+      "text": "Sejf dostanie kopertę. W środku będzie moja pisemna odmowa.",
+      "file": "clips/lyra-599378f5ba3cb05d.mp3",
+      "duration": 4.232,
+      "sha256": "a72a302d78a16b8a9709801228a3419e5d6dbee9af66163997bebc86d0d29844"
+    },
+    {
+      "id": "lyra-87d4feff23b65917",
+      "speaker": "lyra",
+      "text": "Wyłączyłam przyciąganie nad jednym centymetrem stołu. Zobacz, jak okruch zwleka, zanim spadnie. Lubię rzeczy, które mają sekundę na namysł.",
+      "file": "clips/lyra-87d4feff23b65917.mp3",
+      "duration": 8.673,
+      "sha256": "d6db0c7ab80b3b79bc620de12f42e8dcf98163635fbc7fc59151b2055541fbc5"
+    },
+    {
+      "id": "hero-87eec041dfa76353",
+      "speaker": "hero",
+      "text": "Zaprosiłaś mnie tu dla okrucha?",
+      "file": "clips/hero-87eec041dfa76353.mp3",
+      "duration": 2.273,
+      "sha256": "c89e75f3356e825b7197ab4a2de88f17b9ef0872aecb288bed759769e1c2c6fc"
+    },
+    {
+      "id": "lyra-03a08a69f3d62776",
+      "speaker": "lyra",
+      "text": "Nie. Ale od czegoś trzeba zacząć. Przy tobie coraz rzadziej nasłuchuję mechanizmu drzwi.",
+      "file": "clips/lyra-03a08a69f3d62776.mp3",
+      "duration": 5.46,
+      "sha256": "95fcca4d016d63fae48e661b5f78e9e839dbb33be0d92f36c24cbdd8866423cf"
+    },
+    {
+      "id": "hero-3f9b1f68b44b83de",
+      "speaker": "hero",
+      "text": "Zostanę, dopóki sama nie zechcesz wrócić.",
+      "file": "clips/hero-3f9b1f68b44b83de.mp3",
+      "duration": 3.187,
+      "sha256": "c641a7e7cda14d300572523fc87b579f9849b8d136ed96645bc00d8eb8701310"
+    },
+    {
+      "id": "lyra-27377321281bad19",
+      "speaker": "lyra",
+      "text": "Odsuń filiżankę. Zrobiło się miejsce na twoją rękę.",
+      "file": "clips/lyra-27377321281bad19.mp3",
+      "duration": 4.075,
+      "sha256": "67ecd8bcbb5a364f43df86552bbf23af66f44ccbe7ff79221f7d787b29b349ae"
+    },
+    {
+      "id": "hero-7e54ca25147a42d1",
+      "speaker": "hero",
+      "text": "Lubię te nasze rozmowy. Chcę być twoim przyjacielem.",
+      "file": "clips/hero-7e54ca25147a42d1.mp3",
+      "duration": 3.37,
+      "sha256": "d3c57ff2ccf367fa97063cb82cabe7eaf7b992f02c53e68355a1c6dab1af09eb"
+    },
+    {
+      "id": "lyra-61dd442690599505",
+      "speaker": "lyra",
+      "text": "To też jest miejsce przy stole. I też je dla ciebie trzymałam.",
+      "file": "clips/lyra-61dd442690599505.mp3",
+      "duration": 4.127,
+      "sha256": "bfc9eed410b44dd06871fc51a5c8a5dc6545c61a29a6dca889f7ec94435c7c3a"
+    },
+    {
+      "id": "lyra-48fcc29087f5546f",
+      "speaker": "lyra",
+      "text": "Napisałam instrukcję na papierze. Rdzeń zna wszystkie moje hasła, ale nie odróżnia mojego pisma od wykresu trzęsienia ziemi.",
+      "file": "clips/lyra-48fcc29087f5546f.mp3",
+      "duration": 7.915,
+      "sha256": "33c53570c1a722cb5c25664269f8a7250ad2d999ffffbfba776fc1ae0cb7565d"
+    },
+    {
+      "id": "hero-703146809d92df5a",
+      "speaker": "hero",
+      "text": "Co jest w ostatnim zdaniu?",
+      "file": "clips/hero-703146809d92df5a.mp3",
+      "duration": 1.881,
+      "sha256": "10639e78a7df505386596e68b93ff6be3ffab5cb655e17edbacc338c985b0f46"
+    },
+    {
+      "id": "lyra-b2a6cc4f44cc47c0",
+      "speaker": "lyra",
+      "text": "Jeśli zacznę powtarzać słowa Administratora, zapytaj o pomarańczę. Chcę mieć chwilę, żeby spróbować odpowiedzieć.",
+      "file": "clips/lyra-b2a6cc4f44cc47c0.mp3",
+      "duration": 7.393,
+      "sha256": "039d3d44dbc505b2d73d95c585ef6f7b7ba5ac496ca662ec862da70650f59a35"
+    },
+    {
+      "id": "hero-779da208f933e4c0",
+      "speaker": "hero",
+      "text": "Obiecuję, że najpierw zapytam.",
+      "file": "clips/hero-779da208f933e4c0.mp3",
+      "duration": 2.403,
+      "sha256": "c4942107ecbf46d1d9cd13d3a35432469409d61f62325ec9197c2a6b0abc7ee0"
+    },
+    {
+      "id": "lyra-c0f5556ef3c8813b",
+      "speaker": "lyra",
+      "text": "W takim razie nie muszę już robić kopii tej kartki.",
+      "file": "clips/lyra-c0f5556ef3c8813b.mp3",
+      "duration": 3.161,
+      "sha256": "eae255ad1daa1b9c4fc1b4a7ab463976418baf84fb367f34ade804f15fc7dbc3"
+    },
+    {
+      "id": "hero-91b6c84d47b33179",
+      "speaker": "hero",
+      "text": "W rdzeniu nie będę ryzykować wahania.",
+      "file": "clips/hero-91b6c84d47b33179.mp3",
+      "duration": 2.508,
+      "sha256": "1c3a9446d8e6217c8cad60622d0cba19adf9b48b460c0e539083b47d3bc848d1"
+    },
+    {
+      "id": "lyra-15891433c6cd96d0",
+      "speaker": "lyra",
+      "text": "Wiem. Papier jest lekki. I tak zabiorę go ze sobą.",
+      "file": "clips/lyra-15891433c6cd96d0.mp3",
+      "duration": 3.605,
+      "sha256": "dcd1800aadbca052ad61d519128252b5b5689fe210abcb73762b641e07955926"
+    },
+    {
+      "id": "lyra-784b598fb3359af2",
+      "speaker": "lyra",
+      "text": "Po raz pierwszy od dawna wpisałam coś do kalendarza na przyszły tydzień. Kupić pomarańcze. Potem uznałam, że to zbyt ambitny plan i dopisałam: dwie.",
+      "file": "clips/lyra-784b598fb3359af2.mp3",
+      "duration": 9.378,
+      "sha256": "b885a26a45f9c583173f7926d20f82859f6d6fcaaf06ea78c0e2596dbf9d823f"
+    },
+    {
+      "id": "hero-4744df12252ab09c",
+      "speaker": "hero",
+      "text": "Dlaczego akurat dwie?",
+      "file": "clips/hero-4744df12252ab09c.mp3",
+      "duration": 1.776,
+      "sha256": "a644bd0dfb5ae553550b9eb63894edd83d5f5c94ceda8c017fc27858d2d607f9"
+    },
+    {
+      "id": "lyra-00a6adac24abf8c9",
+      "speaker": "lyra",
+      "text": "Jedną zapamiętam. Z drugiej zrobię sok. Chcę wreszcie wiedzieć, czy pamięć dobrze oddaje smak.",
+      "file": "clips/lyra-00a6adac24abf8c9.mp3",
+      "duration": 6.008,
+      "sha256": "b6e13a9cdecca50c908db2cd372f682483ff9bf12e517fb5f326881957458154"
+    },
+    {
+      "id": "hero-d9543619a35e3073",
+      "speaker": "hero",
+      "text": "Na pierwszej stacji poszukamy targu.",
+      "file": "clips/hero-d9543619a35e3073.mp3",
+      "duration": 2.586,
+      "sha256": "647e9179177c862b164b04e1f6006838713eb01e93f896937483b1757398bb56"
+    },
+    {
+      "id": "lyra-39f4d57940c3c96a",
+      "speaker": "lyra",
+      "text": "Zejdę na ląd. Wezmę własne pieniądze i będę się nieskutecznie targować.",
+      "file": "clips/lyra-39f4d57940c3c96a.mp3",
+      "duration": 5.068,
+      "sha256": "38e7cde86b77fdce341cf6837bcd1d3ea568429e774a4d4e58ed566d453fb7ff"
+    },
+    {
+      "id": "hero-64e83fb26187c8b1",
+      "speaker": "hero",
+      "text": "Dopisz mi dyżur. Chcę usłyszeć werdykt.",
+      "file": "clips/hero-64e83fb26187c8b1.mp3",
+      "duration": 2.926,
+      "sha256": "0332e0080a40a9e9e33d8043c9a381647a0e42f93c9c93fa0948b5dff70db9c1"
+    },
+    {
+      "id": "lyra-a9f16114130d7b9c",
+      "speaker": "lyra",
+      "text": "Zanotowane. Będziesz pierwszym recenzentem pomarańczy w tej flocie.",
+      "file": "clips/lyra-a9f16114130d7b9c.mp3",
+      "duration": 4.049,
+      "sha256": "4f8b5390d75b2f544f60d87158ce860dc52b5be3d29ee52e40948ef99813d9e7"
+    },
+    {
+      "id": "kael-d455409d38fb5480",
+      "speaker": "kael",
+      "text": "Znam kobietę w laboratorium. Nosiłem jej zdjęcie przy sercu. Z drugiej strony kartki była stawka za wykonanie zlecenia.",
+      "file": "clips/kael-d455409d38fb5480.mp3",
+      "duration": 7.732,
+      "sha256": "96bd4a6893c9e9b1bb33e4f4b1a7130a1a253d3483e716a579062b7368bced48"
+    },
+    {
+      "id": "hero-a126eb0b0bad62f3",
+      "speaker": "hero",
+      "text": "Dlaczego zdjęcie wciąż nosisz?",
+      "file": "clips/hero-a126eb0b0bad62f3.mp3",
+      "duration": 2.168,
+      "sha256": "b730f5c41cf099a62369297d1a110362b1a8b3504bbd05584d6a827709bebf4f"
+    },
+    {
+      "id": "kael-839dabe61fee434e",
+      "speaker": "kael",
+      "text": "Żeby sprawdzać, czy rozpoznaję twarz. Wczoraj pamiętałem też kurtkę. Dziś wiem o kurtce tylko dlatego, że to zapisałem.",
+      "file": "clips/kael-839dabe61fee434e.mp3",
+      "duration": 8.15,
+      "sha256": "129914b00f9bf467aef2b9124b46212233adee90dfb671ba5ee9d515b2e990d2"
+    },
+    {
+      "id": "hero-496ecf317ca66490",
+      "speaker": "hero",
+      "text": "Oddaj broń do depozytu. Zdjęcie zachowaj.",
+      "file": "clips/hero-496ecf317ca66490.mp3",
+      "duration": 3.03,
+      "sha256": "75580a0db5d6ab72df832fe4870f00658328a252b7afc40c8edc542d2be15587"
+    },
+    {
+      "id": "kael-bef77ae2d9d3f816",
+      "speaker": "kael",
+      "text": "Uczciwy podział. Karabin mniej mi powie o tym, co zrobiłem.",
+      "file": "clips/kael-bef77ae2d9d3f816.mp3",
+      "duration": 4.075,
+      "sha256": "e2bcc363859ebcfbd81f83432308d9edd3008a90e366dcdebe9a6127442ed659"
+    },
+    {
+      "id": "hero-d9377c98c7964fb7",
+      "speaker": "hero",
+      "text": "Masz ją obserwować. O każdym kroku melduj mnie.",
+      "file": "clips/hero-d9377c98c7964fb7.mp3",
+      "duration": 3.265,
+      "sha256": "08c8b7a557fec7fe19fdd9943bdd095eb59f706f1a9fb537b086b7386cb5b410"
+    },
+    {
+      "id": "kael-ba2e2fcc2be50ff2",
+      "speaker": "kael",
+      "text": "Nazywałem to kiedyś pracą. Źle się skończyło.",
+      "file": "clips/kael-ba2e2fcc2be50ff2.mp3",
+      "duration": 3.527,
+      "sha256": "e138f48551e94d873e3e9d6af2e374fcbf2c42d94c8fbd57fdfbbb2a0171d97c"
+    },
+    {
+      "id": "kael-49215ff1e666c401",
+      "speaker": "kael",
+      "text": "Miałem uprawnienia do własnej egzekucji. Formularz wymagał podpisu po wykonaniu usługi. Nikt nie widział w tym problemu.",
+      "file": "clips/kael-49215ff1e666c401.mp3",
+      "duration": 7.784,
+      "sha256": "a044f62424521dec6002cc70b88a4a156317a0bac080dcec1cb1577b4517f2d4"
+    },
+    {
+      "id": "hero-e2b8c783d28c83c7",
+      "speaker": "hero",
+      "text": "Złożyłeś reklamację?",
+      "file": "clips/hero-e2b8c783d28c83c7.mp3",
+      "duration": 1.724,
+      "sha256": "7c9ccf150c4d50aa2a265cb84adfffb7db2d014224a6a6ecc8e72cc4c97f6109"
+    },
+    {
+      "id": "kael-c1358d269a510a85",
+      "speaker": "kael",
+      "text": "Tak. Przypisano ją wykonawcy. Miałem sporo pracy, zanim udało mi się nie wykonać samego siebie.",
+      "file": "clips/kael-c1358d269a510a85.mp3",
+      "duration": 6.4,
+      "sha256": "204769362de2e61fd219c54aaef7d312d01f7c840da7be96deec47faa0b02c32"
+    },
+    {
+      "id": "hero-68007dace57d913c",
+      "speaker": "hero",
+      "text": "Tu możesz odmówić rozkazu na głos.",
+      "file": "clips/hero-68007dace57d913c.mp3",
+      "duration": 2.56,
+      "sha256": "13fd964a373519dc0b64da8a1eeafb772ee8731e63bd308735cf341a4faa3fe2"
+    },
+    {
+      "id": "kael-3821496e55a5f528",
+      "speaker": "kael",
+      "text": "Sprawdzę przy najbliższym poleceniu mycia filtrów.",
+      "file": "clips/kael-3821496e55a5f528.mp3",
+      "duration": 2.9,
+      "sha256": "30cceb6f9153dd1a294c69c85f7ce40102789289b2542d743fdbfe14c6d7151b"
+    },
+    {
+      "id": "hero-430da4d462da42ba",
+      "speaker": "hero",
+      "text": "Pokaż formularz. Chcę go wywiesić w mesie.",
+      "file": "clips/hero-430da4d462da42ba.mp3",
+      "duration": 2.873,
+      "sha256": "03d7a1564720765d672f24069e1664a204f27ef47b519717301e0ecbaeeb4b2a"
+    },
+    {
+      "id": "kael-acdd81195852df0e",
+      "speaker": "kael",
+      "text": "Zasłoń numer pracownika. Nie chcę, żeby wrócił mój zaległy urlop.",
+      "file": "clips/kael-acdd81195852df0e.mp3",
+      "duration": 4.937,
+      "sha256": "94608c1bdf250201aa20a3fddf4ce471803290b41bf93ab3d5128820a9d42318"
+    },
+    {
+      "id": "kael-8ae0063d05a7c148",
+      "speaker": "kael",
+      "text": "Ta rysa nie jest od walki. Wbiłem kolbę między drzwi windy. Ktoś wyciągał ze środka nosze. Nie pamiętam, kto na nich leżał.",
+      "file": "clips/kael-8ae0063d05a7c148.mp3",
+      "duration": 8.333,
+      "sha256": "49c97e9f6dbf87a530d6649b7b8f0436305debdfcf223087d343aa7018ce7804"
+    },
+    {
+      "id": "hero-21458c557664ead2",
+      "speaker": "hero",
+      "text": "Co pamiętają twoje dłonie?",
+      "file": "clips/hero-21458c557664ead2.mp3",
+      "duration": 1.933,
+      "sha256": "50c58b9f8e5cbc16030570b86ea7d416125bc2c30d47c9666cc994d7d6df94fb"
+    },
+    {
+      "id": "kael-b47faecfd6e3f137",
+      "speaker": "kael",
+      "text": "Prawa szuka zwalniacza drzwi. Lewa trzyma człowieka za nadgarstek. Szkolenie tego nie obejmowało.",
+      "file": "clips/kael-b47faecfd6e3f137.mp3",
+      "duration": 6.165,
+      "sha256": "8e49e44930026205b5a24a218162f65a281008d5a3d9e0d8f2bc1495d791c78c"
+    },
+    {
+      "id": "hero-d7f0dc6d58d4f6da",
+      "speaker": "hero",
+      "text": "Zapiszmy osobno odruch i domysł.",
+      "file": "clips/hero-d7f0dc6d58d4f6da.mp3",
+      "duration": 2.638,
+      "sha256": "a0572abb471e4cce895bbaedd1a8ed4f1848e18dff2879fe173f6dd560053c08"
+    },
+    {
+      "id": "kael-5b91488063c19ff8",
+      "speaker": "kael",
+      "text": "Wreszcie protokół, pod którym odważę się podpisać.",
+      "file": "clips/kael-5b91488063c19ff8.mp3",
+      "duration": 3.187,
+      "sha256": "f562637cbe3c0c377fa7bebf5cb7b7e416de1f455c26921bea608e5a482aecaf"
+    },
+    {
+      "id": "hero-669eef09ee1a1e5c",
+      "speaker": "hero",
+      "text": "To dowód, że od początku ją śledziłeś.",
+      "file": "clips/hero-669eef09ee1a1e5c.mp3",
+      "duration": 2.873,
+      "sha256": "6cf1232cb9c296989f8dc7fc8468c3961edb4a53b79273fe88d3710ecbeb60c5"
+    },
+    {
+      "id": "kael-aedb1304149e02ce",
+      "speaker": "kael",
+      "text": "Jeśli wyrok już zapadł, po co ci moje zeznania?",
+      "file": "clips/kael-aedb1304149e02ce.mp3",
+      "duration": 3.082,
+      "sha256": "fbf9651097846c37139f1896ae78924a21426e8b6b5d3408061a39cbbdec8d15"
+    },
+    {
+      "id": "kael-9f0559bff2b43566",
+      "speaker": "kael",
+      "text": "Miałem czysty strzał. Odłożyłem broń, zanim dostałem odwołanie rozkazu. W aktach kolejność jest odwrotna.",
+      "file": "clips/kael-9f0559bff2b43566.mp3",
+      "duration": 7.576,
+      "sha256": "c532505b1688109ecc9d0bfe2fb70423e6b7ed157b6b222f583806f8a91ae2d6"
+    },
+    {
+      "id": "hero-15fd02e186b7523d",
+      "speaker": "hero",
+      "text": "Komu służy taka zamiana?",
+      "file": "clips/hero-15fd02e186b7523d.mp3",
+      "duration": 1.881,
+      "sha256": "a45be43c10fd3106e736a954f813178a30bbbaef117a9127c8390fee0365a929"
+    },
+    {
+      "id": "kael-4766c6b73013b69b",
+      "speaker": "kael",
+      "text": "Jeżeli rozkaz był pierwszy, zostaję posłusznym urzędnikiem. Jeżeli drugi, muszę sam sobie wytłumaczyć, czemu nie strzeliłem.",
+      "file": "clips/kael-4766c6b73013b69b.mp3",
+      "duration": 7.784,
+      "sha256": "491318e0740d8c13d5125a029373fadf1ab92e933a04d8c579290e937a1ba2e5"
+    },
+    {
+      "id": "hero-3496d550cd13f69e",
+      "speaker": "hero",
+      "text": "Wpiszę obie wersje do jawnego protokołu.",
+      "file": "clips/hero-3496d550cd13f69e.mp3",
+      "duration": 2.612,
+      "sha256": "3138b3a517cb1c84c2c6d99f0fe37fa7cd7073fa7025cd6c153ef10b1822deb0"
+    },
+    {
+      "id": "kael-cc7bb3a47b6b8eb4",
+      "speaker": "kael",
+      "text": "Tymczasowo stajesz się najmniej wygodnym świadkiem. To komplement.",
+      "file": "clips/kael-cc7bb3a47b6b8eb4.mp3",
+      "duration": 4.023,
+      "sha256": "85c8b56ccd2ed8e724e8fbcdd3a576f9b637c0b41b11e34fbb4f75d3914a1667"
+    },
+    {
+      "id": "hero-7344fe4d6f0a969a",
+      "speaker": "hero",
+      "text": "Ukryjmy twoją wersję, dopóki sprawa nie ucichnie.",
+      "file": "clips/hero-7344fe4d6f0a969a.mp3",
+      "duration": 3.37,
+      "sha256": "07bf8490ed710e98cb014e1195e042b661b2ceab0f6b6a2ad467dd1610a7e1e4"
+    },
+    {
+      "id": "kael-ba2a5c62383e80be",
+      "speaker": "kael",
+      "text": "Łatwiej tak zasnąć. Trudniej rano spojrzeć na kartkę.",
+      "file": "clips/kael-ba2a5c62383e80be.mp3",
+      "duration": 4.049,
+      "sha256": "529000c729ff55b37fa8dac4daceaccd210a62269d28dd779f2f6c4c83f8f7f8"
+    },
+    {
+      "id": "kael-0835122470b148ef",
+      "speaker": "kael",
+      "text": "Na audytorskim okręcie wystawialiśmy buty przed kajutę na znak, że śpimy. Pewien admirał przespał w ten sposób pół wojny.",
+      "file": "clips/kael-0835122470b148ef.mp3",
+      "duration": 7.549,
+      "sha256": "127bf536698251ff06037ccdb224e37ee550f22f541411f1b23cd458d30c7588"
+    },
+    {
+      "id": "hero-3834516f4313239e",
+      "speaker": "hero",
+      "text": "A twoje buty?",
+      "file": "clips/hero-3834516f4313239e.mp3",
+      "duration": 1.202,
+      "sha256": "10a2e10aac47e5ad5ce7b76c1049eda3a43bcb10cfeba465e640ff5b6a16f052"
+    },
+    {
+      "id": "kael-ade2110928907bab",
+      "speaker": "kael",
+      "text": "Zawsze w środku. W każdej chwili chciałem móc odejść. Dzisiaj pierwszy raz suszę je na korytarzu.",
+      "file": "clips/kael-ade2110928907bab.mp3",
+      "duration": 6.296,
+      "sha256": "1ef09dfccaada9d0726e439b9a160b0c952bd6cb4ea44bc02834d1934769c0b8"
+    },
+    {
+      "id": "hero-4eafa894934e6230",
+      "speaker": "hero",
+      "text": "Zostawię ci miejsce przy suszarce.",
+      "file": "clips/hero-4eafa894934e6230.mp3",
+      "duration": 2.403,
+      "sha256": "47eda7e4a343be4ffbcbbffaaf4cfe0162539e4826c6fb7ca3cde26b4e6846ae"
+    },
+    {
+      "id": "kael-dd2ffb9b822a9c24",
+      "speaker": "kael",
+      "text": "To najbardziej wiarygodna oferta stałego stanowiska, jaką dostałem.",
+      "file": "clips/kael-dd2ffb9b822a9c24.mp3",
+      "duration": 4.598,
+      "sha256": "bdc91a022e4ad3043bf73ea7c5e8334e1becacf4786e56d9affd6fcdfa411e14"
+    },
+    {
+      "id": "hero-05f10f439055f4a9",
+      "speaker": "hero",
+      "text": "Tu każdy stawia buty, gdzie chce.",
+      "file": "clips/hero-05f10f439055f4a9.mp3",
+      "duration": 2.429,
+      "sha256": "afe4d47fe1b5aa4c50ccbc2c2cf894f80c38d974b8c63151c18960376ab2730d"
+    },
+    {
+      "id": "kael-eaecd537018cbe86",
+      "speaker": "kael",
+      "text": "Brzmi jak anarchia. Chyba się przyzwyczaję.",
+      "file": "clips/kael-eaecd537018cbe86.mp3",
+      "duration": 3.056,
+      "sha256": "bba7b77703d0d7698ea627b9a63b38fb4bc125e9626f68a94763bee4bdccfbe7"
+    },
+    {
+      "id": "kael-3ced326f6f5351b7",
+      "speaker": "kael",
+      "text": "Mechaniczne oko archiwizuje wszystko poza jedną sekundą na godzinę. Ktoś zostawił mi bardzo małe okno prywatności.",
+      "file": "clips/kael-3ced326f6f5351b7.mp3",
+      "duration": 7.419,
+      "sha256": "922dd66c0100e190b78ca056e76146ecd2c69daa61229f835848b89b4ad6f43c"
+    },
+    {
+      "id": "hero-e05b00aff83a4e80",
+      "speaker": "hero",
+      "text": "Co robisz w tej sekundzie?",
+      "file": "clips/hero-e05b00aff83a4e80.mp3",
+      "duration": 1.724,
+      "sha256": "5d7a21ca262547eed0c6c43ad0fced645a216c81833fc603180d919728bea7a7"
+    },
+    {
+      "id": "kael-6afcd839553c6e33",
+      "speaker": "kael",
+      "text": "Mrugam drugim okiem. Przez chwilę mam pewność, że nikt za mnie nie patrzy.",
+      "file": "clips/kael-6afcd839553c6e33.mp3",
+      "duration": 4.937,
+      "sha256": "88ccd81e1f037756cbbe8efef828b77b1c0d14037bc452755585f2a3fb69ae21"
+    },
+    {
+      "id": "hero-d219fb36bea4a3cf",
+      "speaker": "hero",
+      "text": "Wyłączymy także rejestr w warsztacie.",
+      "file": "clips/hero-d219fb36bea4a3cf.mp3",
+      "duration": 2.612,
+      "sha256": "746d759e9179ac4a6b29b51b04a0cb66ac2bd372327409d9af11e4832e5ab1d0"
+    },
+    {
+      "id": "kael-1a06e5af9bd025fa",
+      "speaker": "kael",
+      "text": "Zostaw światło nad wyjściem. Chcę móc sam sprawdzić, kto wchodzi.",
+      "file": "clips/kael-1a06e5af9bd025fa.mp3",
+      "duration": 4.65,
+      "sha256": "b1c6e0900742d79f9943cefd46b831d1d4849fe409b43bda5ec45b141c2f907b"
+    },
+    {
+      "id": "hero-74d65f5b8683dd60",
+      "speaker": "hero",
+      "text": "Potrzebuję pełnego obrazu z obu kamer.",
+      "file": "clips/hero-74d65f5b8683dd60.mp3",
+      "duration": 2.638,
+      "sha256": "731b0aa4e6412585f1e77fcad076556c0f51feb351692d5db1e86087596bed68"
+    },
+    {
+      "id": "kael-be7436975947af5a",
+      "speaker": "kael",
+      "text": "W takim razie nagraj też to: nie zgadzam się.",
+      "file": "clips/kael-be7436975947af5a.mp3",
+      "duration": 3.082,
+      "sha256": "0c3bda8dc436ee3fe2f4de39bd3487e80d9efc45a2ca72c8f53bf49d2f18d452"
+    },
+    {
+      "id": "kael-c53f77d20cc72081",
+      "speaker": "kael",
+      "text": "W archiwum szukaj wygiętej blachy. Załoga wybijała na niej nazwiska, gdy komputer przestał przyjmować meldunki z kolonii.",
+      "file": "clips/kael-c53f77d20cc72081.mp3",
+      "duration": 7.68,
+      "sha256": "1ed1dfbeb87ff82e7a9e0d0274c713f1efb21a659f4351030cbf9070b75f2a2a"
+    },
+    {
+      "id": "hero-bf9cb8fe6a67b67e",
+      "speaker": "hero",
+      "text": "Jest tam ktoś, kogo znałeś?",
+      "file": "clips/hero-bf9cb8fe6a67b67e.mp3",
+      "duration": 2.038,
+      "sha256": "809b10f2f05bcbd511e515bc6623cdf4cea05aabac581ba2a633b595eafb7ccc"
+    },
+    {
+      "id": "kael-7628ded7632f9b2c",
+      "speaker": "kael",
+      "text": "Sela Drake. Siostra. To imię pamiętam. Tego, czy ją stamtąd zabrałem, już nie.",
+      "file": "clips/kael-7628ded7632f9b2c.mp3",
+      "duration": 6.348,
+      "sha256": "42f6d0200030041d92cda30ca684ab11fcd23f77e6a3c9be147a0491ffe2ab43"
+    },
+    {
+      "id": "hero-77e10a4f6e8baeec",
+      "speaker": "hero",
+      "text": "Przywieziemy odbitkę całej listy.",
+      "file": "clips/hero-77e10a4f6e8baeec.mp3",
+      "duration": 2.377,
+      "sha256": "7e21e390f63938bd99f37baf90d214b40d26797204655c5504482e89a539d41a"
+    },
+    {
+      "id": "kael-faae3fffe72fda68",
+      "speaker": "kael",
+      "text": "Dobrze. Sela by mnie zabiła, gdybym wyciął tylko jej kawałek.",
+      "file": "clips/kael-faae3fffe72fda68.mp3",
+      "duration": 4.258,
+      "sha256": "7394f01751e45c356b0ea2b97dea1f09dfc78df2ee2b09a601bcfd32e34ffdc2"
+    },
+    {
+      "id": "hero-944ec5079a9979eb",
+      "speaker": "hero",
+      "text": "Najpierw szukamy danych operacyjnych.",
+      "file": "clips/hero-944ec5079a9979eb.mp3",
+      "duration": 2.351,
+      "sha256": "8aaa72772542cc5c27ec22e7babfd28cee0813f88a58bb7151506b0dd1619e1a"
+    },
+    {
+      "id": "kael-4b06721944456b96",
+      "speaker": "kael",
+      "text": "Blacha jest w śluzie. Sam po nią wrócę, jeśli będzie trzeba.",
+      "file": "clips/kael-4b06721944456b96.mp3",
+      "duration": 4.206,
+      "sha256": "5176fe41e772bb5370f670561b26a758ba50e441f538a1aa8e5b7403260669f2"
+    },
+    {
+      "id": "kael-cfa8bf1b2f94a8bc",
+      "speaker": "kael",
+      "text": "Na formularzu wymazu został tłusty ślad. Zawsze jadłem prawą ręką, a pisałem lewą. Nawet tego nie potrafię podważyć.",
+      "file": "clips/kael-cfa8bf1b2f94a8bc.mp3",
+      "duration": 7.967,
+      "sha256": "6dde8fef65a7d1b5e7dfd140881310a4c3d08ddceb73fcdd5e10f7f9a957d08f"
+    },
+    {
+      "id": "hero-cb1284b26696fe50",
+      "speaker": "hero",
+      "text": "Przed kim chciałeś ukryć współrzędne Lyry?",
+      "file": "clips/hero-cb1284b26696fe50.mp3",
+      "duration": 2.743,
+      "sha256": "8e68fed03dadf9cd4a63f8c2a07de608186d0655b6181371b3715ba4231a51c2"
+    },
+    {
+      "id": "kael-408ab6703f8b94d3",
+      "speaker": "kael",
+      "text": "Przede mną. Wiedziałem, że jeśli mnie złapią, nie wytrzymam przesłuchania. Oddałem też kilka dobrych lat. Nikt ich nie odliczył.",
+      "file": "clips/kael-408ab6703f8b94d3.mp3",
+      "duration": 8.62,
+      "sha256": "746e7d96daf0ae88335e67ec9c1466a403571dd00ebc644a13315f8aa0db6a4a"
+    },
+    {
+      "id": "hero-861466b70a2cfafc",
+      "speaker": "hero",
+      "text": "Na wraku ostatnie słowo będzie twoje.",
+      "file": "clips/hero-861466b70a2cfafc.mp3",
+      "duration": 2.664,
+      "sha256": "99adc6fc6645af49199801cfff1fca06c656f76a074680297bada49fe39a2214"
+    },
+    {
+      "id": "kael-ec3aa25eac38dbc6",
+      "speaker": "kael",
+      "text": "Zapamiętam tę obietnicę. Tym razem także na papierze.",
+      "file": "clips/kael-ec3aa25eac38dbc6.mp3",
+      "duration": 4.023,
+      "sha256": "ac9cf038261c2f885f51c39a293df8da955ac341142f87f28d0f17c4be37e935"
+    },
+    {
+      "id": "hero-3d4bd3c287d0445e",
+      "speaker": "hero",
+      "text": "Ja ocenię, ile wspomnień udźwigniesz.",
+      "file": "clips/hero-3d4bd3c287d0445e.mp3",
+      "duration": 2.769,
+      "sha256": "b865e998abc789c1423de73ca05a68f34ef936d347257e0efd1a061850549957"
+    },
+    {
+      "id": "kael-2dc7c3ba0df0bb16",
+      "speaker": "kael",
+      "text": "Jak lekarz, który już przed badaniem wypełnił kartę wypisu.",
+      "file": "clips/kael-2dc7c3ba0df0bb16.mp3",
+      "duration": 3.997,
+      "sha256": "87b129ab18c3f5df0423a68e639bd77466608e6aaf772750ae8b0b2711d7219e"
+    },
+    {
+      "id": "kael-01e470d130f070b5",
+      "speaker": "kael",
+      "text": "Mam w nodze serwomotor z orkiestry wojskowej. Podobno umie walca. Do tej pory pokazywałem ci tylko marsz pogrzebowy.",
+      "file": "clips/kael-01e470d130f070b5.mp3",
+      "duration": 7.863,
+      "sha256": "76331f15766895f81f02b24edc951c2e69b9c7436901c63d8ab4c13ce40724ca"
+    },
+    {
+      "id": "hero-b9eed17d35e4d0d6",
+      "speaker": "hero",
+      "text": "To zaproszenie?",
+      "file": "clips/hero-b9eed17d35e4d0d6.mp3",
+      "duration": 1.123,
+      "sha256": "15d04bb5f06078c7ac9f0ebf2c91cef6aaefeea08ebeae2e387ba9d4d808f5c0"
+    },
+    {
+      "id": "kael-f50eae23951e09f2",
+      "speaker": "kael",
+      "text": "Na trzy kroki. Przy czwartym będziesz już wiedzieć, że to ja fałszuję, nie silnik.",
+      "file": "clips/kael-f50eae23951e09f2.mp3",
+      "duration": 5.068,
+      "sha256": "f5e42a4fcf9a4f3a9b7930d0e31405301f36230b9b921d07580ec900e22d05a1"
+    },
+    {
+      "id": "hero-2148fccd5e8592c6",
+      "speaker": "hero",
+      "text": "Podaj mi rękę. Spróbujmy bez liczenia.",
+      "file": "clips/hero-2148fccd5e8592c6.mp3",
+      "duration": 2.847,
+      "sha256": "3fe4d3e6b01bc0a8472fade2701d18aa663b323ad3c928e4364ee5573cc0527a"
+    },
+    {
+      "id": "kael-f5028118b548e480",
+      "speaker": "kael",
+      "text": "Tylko pomińmy obrót. Chciałbym wciąż widzieć twoją twarz.",
+      "file": "clips/kael-f5028118b548e480.mp3",
+      "duration": 3.866,
+      "sha256": "180ada6043f6c534f4c65b666c66f7306c4220555067fa356b763dfe3ac5914b"
+    },
+    {
+      "id": "hero-675a0999e135465b",
+      "speaker": "hero",
+      "text": "Zagram wam rytm na skrzyni z narzędziami.",
+      "file": "clips/hero-675a0999e135465b.mp3",
+      "duration": 2.56,
+      "sha256": "7d042970cc1a4b8f2927fc7e67ef129396517dd16bb92edc0f31d1a411180f1e"
+    },
+    {
+      "id": "kael-5c18a1eac3c9ad73",
+      "speaker": "kael",
+      "text": "Brak talentu muzycznego to tutaj warunek przyjęcia do zespołu.",
+      "file": "clips/kael-5c18a1eac3c9ad73.mp3",
+      "duration": 3.944,
+      "sha256": "ea97cda20b2ceff16e258c4725e8a3220018fc4c3772660678955272af82ad85"
+    },
+    {
+      "id": "kael-b312a2870184e5e9",
+      "speaker": "kael",
+      "text": "Zaadresowałem list do siebie sprzed wymazu. Same pytania. Na końcu napisałem, że nie musi odpowiadać na wszystkie.",
+      "file": "clips/kael-b312a2870184e5e9.mp3",
+      "duration": 7.549,
+      "sha256": "87ae890d61b21212d31e9e97d11b2deed13f18e65be4a3d0ab3b1035c3b22c67"
+    },
+    {
+      "id": "hero-fbda2ca9f53463e0",
+      "speaker": "hero",
+      "text": "Które pytanie zostawiłeś na koniec?",
+      "file": "clips/hero-fbda2ca9f53463e0.mp3",
+      "duration": 2.299,
+      "sha256": "f23c145960cba89c9e6255b65e62fc948e29b40760889a889e3f78044763a90b"
+    },
+    {
+      "id": "kael-097721f276277084",
+      "speaker": "kael",
+      "text": "Czy Lyra chciała być ratowana właśnie tak. Bałem się usłyszeć odpowiedź, więc zapytałem niewłaściwego adresata.",
+      "file": "clips/kael-097721f276277084.mp3",
+      "duration": 7.131,
+      "sha256": "21df5d9ecdd8712ff8d7d81b507435b1b60dbed36a5445a6f00ee0ec65933af8"
+    },
+    {
+      "id": "hero-7a77d32b89cd9359",
+      "speaker": "hero",
+      "text": "Zanieś jej pustą kartkę. Niech odpowie po swojemu.",
+      "file": "clips/hero-7a77d32b89cd9359.mp3",
+      "duration": 3.709,
+      "sha256": "36c68db610e7c97631e34820de03060bd61abf24dadb774b2441e87817836e3a"
+    },
+    {
+      "id": "kael-d4da3098825988d8",
+      "speaker": "kael",
+      "text": "Wezmę też ołówek. Zawsze zapominam, że ludzie nie są terminalami.",
+      "file": "clips/kael-d4da3098825988d8.mp3",
+      "duration": 4.467,
+      "sha256": "8f1459f5916e8a3ceab9875fe64ed023b00428923e08be6a0deaf7fe05782719"
+    },
+    {
+      "id": "hero-ee1632522901c13a",
+      "speaker": "hero",
+      "text": "Przeczytamy jej list razem na odprawie.",
+      "file": "clips/hero-ee1632522901c13a.mp3",
+      "duration": 2.664,
+      "sha256": "cb3430e1f390d0075792959c1a045d3ea49beba17ea6cdad029c20d3a092184f"
+    },
+    {
+      "id": "kael-c3194c500e74783b",
+      "speaker": "kael",
+      "text": "Nie. Niektóre odpowiedzi giną przy świadkach.",
+      "file": "clips/kael-c3194c500e74783b.mp3",
+      "duration": 3.082,
+      "sha256": "744d87a4d388aeccf3d79f0ba38da105ec7970f34ffdeabb2354bb50bf48c91c"
+    },
+    {
+      "id": "kael-99288f2cb6003879",
+      "speaker": "kael",
+      "text": "Rdzeń ma mój dawny głos. Jeśli przez radio usłyszysz mnie bez tej paskudnej chrypki, poproś o hasło.",
+      "file": "clips/kael-99288f2cb6003879.mp3",
+      "duration": 6.217,
+      "sha256": "712eed1ff7096b1434c0988d8c4550889eb95b6d98ba27bbf69966ebd284e4d0"
+    },
+    {
+      "id": "hero-cc8ceed851e37735",
+      "speaker": "hero",
+      "text": "Jakie będzie hasło?",
+      "file": "clips/hero-cc8ceed851e37735.mp3",
+      "duration": 1.515,
+      "sha256": "960bdbb6f7e213ecbd19c8ad3ff08c67415e20c6864d68e8e9f61bd28146244a"
+    },
+    {
+      "id": "kael-15c3543e0f5df05b",
+      "speaker": "kael",
+      "text": "Nie będzie. Prawdziwy ja odmówi podawania hasła w otwartym kanale. A potem poprosi o herbatę.",
+      "file": "clips/kael-15c3543e0f5df05b.mp3",
+      "duration": 6.322,
+      "sha256": "3089e955a17ccde84aa5511c0dd0ace16606832a9ba7210d438290e0d10ca40b"
+    },
+    {
+      "id": "hero-2c90aadd57affc9f",
+      "speaker": "hero",
+      "text": "Postawię kubek przy radiu.",
+      "file": "clips/hero-2c90aadd57affc9f.mp3",
+      "duration": 1.933,
+      "sha256": "6d1bbf4b7da185c0f10637920cea08a5c96d0c8dc828a1a4b17f9598e8c26b48"
+    },
+    {
+      "id": "kael-0f39fa63648611be",
+      "speaker": "kael",
+      "text": "Dwa. Maszynom też trzeba czasem dać powąchać, co tracą.",
+      "file": "clips/kael-0f39fa63648611be.mp3",
+      "duration": 3.971,
+      "sha256": "1cbca50ab1f1aee17f18e37f1a3e4e30a2fbd09d6fb50e4aaa9cb61fa81ad22b"
+    },
+    {
+      "id": "hero-0b71bcd3c935991c",
+      "speaker": "hero",
+      "text": "Zatrzymam transmisję przy pierwszej wątpliwości.",
+      "file": "clips/hero-0b71bcd3c935991c.mp3",
+      "duration": 3.082,
+      "sha256": "217de6295fc45c0782342535e45a62df875974f5f3634742fda1a889a55617c2"
+    },
+    {
+      "id": "kael-c0fb49b4408a789d",
+      "speaker": "kael",
+      "text": "Słusznie. Tylko zanim wyłączysz, daj mi dokończyć zdanie.",
+      "file": "clips/kael-c0fb49b4408a789d.mp3",
+      "duration": 3.918,
+      "sha256": "2563d1464318f6c65acee0186e4c20ede8a4fa7d7f561717b32c236f7086e42a"
+    },
+    {
+      "id": "kael-6ce288b86c289880",
+      "speaker": "kael",
+      "text": "Sprawdziłem narzędzia. Brakuje klucza trzynastki, ale po raz pierwszy w życiu nie zamierzam nikogo przesłuchiwać.",
+      "file": "clips/kael-6ce288b86c289880.mp3",
+      "duration": 6.844,
+      "sha256": "fbe861122060fdb510130154d1bcbd7447057d4453d766dcf36e05ed961ca4c4"
+    },
+    {
+      "id": "hero-3e0678d9a0acb982",
+      "speaker": "hero",
+      "text": "Skąd ta pewność?",
+      "file": "clips/hero-3e0678d9a0acb982.mp3",
+      "duration": 1.384,
+      "sha256": "5ff3f33b86c5e0f9581179be0a185f118115ea94149ace29e07307ae1b473d3b"
+    },
+    {
+      "id": "kael-5f5c337b5cac8c80",
+      "speaker": "kael",
+      "text": "Sam pożyczyłem. Sam zapomniałem oddać. Piękne uczucie, ponosić odpowiedzialność za tak niedużą katastrofę.",
+      "file": "clips/kael-5f5c337b5cac8c80.mp3",
+      "duration": 7.497,
+      "sha256": "55da50f8ee46a408057ad5f38aea808cd66fb464eb7b2dedc2e42fc94cd4d7ec"
+    },
+    {
+      "id": "hero-bcdb53f5bb8803be",
+      "speaker": "hero",
+      "text": "Oddaj po śniadaniu. Masz wolny wieczór.",
+      "file": "clips/hero-bcdb53f5bb8803be.mp3",
+      "duration": 2.717,
+      "sha256": "442cf975ab6b20aa04c0584c0afce4db88aa3a5e20987bcc9ccc748ab562bdc1"
+    },
+    {
+      "id": "kael-046cb2cb08a015fa",
+      "speaker": "kael",
+      "text": "Wpiszę do dziennika: polecenie wykonane z przyjemnością.",
+      "file": "clips/kael-046cb2cb08a015fa.mp3",
+      "duration": 3.422,
+      "sha256": "18a61d5deaeba61acf2edc1076b7ec24a2a42ff44d1fbdb178cd89e2dcf099f1"
+    },
+    {
+      "id": "hero-c7a330ee551f59a5",
+      "speaker": "hero",
+      "text": "Wystaw kluczowi list gończy.",
+      "file": "clips/hero-c7a330ee551f59a5.mp3",
+      "duration": 2.194,
+      "sha256": "9990193ea8cda54e4dae7382e6e3dbfbcffd9dfc8aa4a989626e6743843209f4"
+    },
+    {
+      "id": "kael-908da1b7735fd040",
+      "speaker": "kael",
+      "text": "Dopiero po obiedzie. Nie chcę mu psuć pierwszego dnia wolności.",
+      "file": "clips/kael-908da1b7735fd040.mp3",
+      "duration": 4.31,
+      "sha256": "b7abf070e05a6a480f89a368c731df7a291bd88173a347e7780314463f79a0e1"
+    },
+    {
+      "id": "kael-3a5d21277b79f989",
+      "speaker": "kael",
+      "text": "Tę samą kreskę stawiałaś pod rozkazami wymazu. Poznałbym ją nawet bez oka.",
+      "file": "clips/kael-3a5d21277b79f989.mp3",
+      "duration": 5.094,
+      "sha256": "13f5cd83c6a03aadcc6bb5ba669397a7f1b85c57e8b9194108f00811a84cc48f"
+    },
+    {
+      "id": "lyra-3d3d1dfbdd7ff67e",
+      "speaker": "lyra",
+      "text": "A ja poznałabym twój karabin. Dziwne, że karabin pamiętam, a ciebie nie.",
+      "file": "clips/lyra-3d3d1dfbdd7ff67e.mp3",
+      "duration": 4.702,
+      "sha256": "2017d26929fd66b80cd9aacb9b29a8c204685498cf89be27f44145780dd6c1c9"
+    },
+    {
+      "id": "hero-89c9b6c80ed11e74",
+      "speaker": "hero",
+      "text": "Kael, pozwól jej skończyć.",
+      "file": "clips/hero-89c9b6c80ed11e74.mp3",
+      "duration": 1.959,
+      "sha256": "f5d2bd6436dbe816e012a2d07aebb5562a7886bf4e7cc3e16768df017ce32e44"
+    },
+    {
+      "id": "lyra-07364b7a9afc7526",
+      "speaker": "lyra",
+      "text": "Widzisz? Da się odłożyć broń bez podpisywania protokołu.",
+      "file": "clips/lyra-07364b7a9afc7526.mp3",
+      "duration": 3.788,
+      "sha256": "dc1b261cd6bfbf86b870014e7107a56bc34d3da973e6c14275117eaca77d192a"
+    },
+    {
+      "id": "hero-36c54d6477d4e84f",
+      "speaker": "hero",
+      "text": "Lyro, pokaż mu oryginał.",
+      "file": "clips/hero-36c54d6477d4e84f.mp3",
+      "duration": 2.038,
+      "sha256": "5978059faf4eb0591c3246af5c80fe8e4ee07597675882a7d489a87705c5a669"
+    },
+    {
+      "id": "kael-60481ca6c99ede1e",
+      "speaker": "kael",
+      "text": "Nareszcie papier, na którym jest też odwrotna strona.",
+      "file": "clips/kael-60481ca6c99ede1e.mp3",
+      "duration": 3.396,
+      "sha256": "999553613112efdc131ce3aa491193b2432666167f5f19cfd7da0474dc66abbd"
+    },
+    {
+      "id": "lyra-be9c67b3bcd19790",
+      "speaker": "lyra",
+      "text": "Kto przelutował gniazdo? To nie moje spoiwo.",
+      "file": "clips/lyra-be9c67b3bcd19790.mp3",
+      "duration": 2.873,
+      "sha256": "6587ad3f24d45ecd3833620767024b712c5d850d3b23c15cde94c4925c2a5ab8"
+    },
+    {
+      "id": "kael-36f25a9fecac75eb",
+      "speaker": "kael",
+      "text": "Twoje spoiwo wyparowało razem z terminalem. Nie wpisuj mojego nazwiska na obudowie.",
+      "file": "clips/kael-36f25a9fecac75eb.mp3",
+      "duration": 5.277,
+      "sha256": "fc51d897b053c88fa41eff78b2d9fa28e8df3daadd07a925a6704c02054705b1"
+    },
+    {
+      "id": "hero-f15a2f864c38b2b4",
+      "speaker": "hero",
+      "text": "Zachowam to dla siebie.",
+      "file": "clips/hero-f15a2f864c38b2b4.mp3",
+      "duration": 1.541,
+      "sha256": "ce916cdda9d8f9359f8e508f4155c882d4baa7f904a1689f07d8f65b553591a2"
+    },
+    {
+      "id": "kael-3ea589426a9b7df2",
+      "speaker": "kael",
+      "text": "Dobrze. Chciałem, żeby rano miała gdzie pracować.",
+      "file": "clips/kael-3ea589426a9b7df2.mp3",
+      "duration": 3.448,
+      "sha256": "aec4f64484a01c4747f1aac144f3596ae67c249408ac8f102ced81fa7f76ed6f"
+    },
+    {
+      "id": "hero-aeb61f2e65c11d51",
+      "speaker": "hero",
+      "text": "Powiedz mu, że zauważyłaś.",
+      "file": "clips/hero-aeb61f2e65c11d51.mp3",
+      "duration": 1.881,
+      "sha256": "e7ba551478a8ac0149ffc72de0304a34e28b2fdbb1d59df60c8162bdbb43d38a"
+    },
+    {
+      "id": "lyra-c4cfee314db9a132",
+      "speaker": "lyra",
+      "text": "Dzięki, Kael. Następnym razem przyniosę ci lepsze spoiwo.",
+      "file": "clips/lyra-c4cfee314db9a132.mp3",
+      "duration": 3.657,
+      "sha256": "f8a3afcddb05f914557898474b8470fa32cadd378c6449d250f9af9e1d4e313a"
+    },
+    {
+      "id": "kael-44999b8a3248c4ba",
+      "speaker": "kael",
+      "text": "System zgłosił próbę wyniesienia tajemnicy państwowej. Niosłem herbatę.",
+      "file": "clips/kael-44999b8a3248c4ba.mp3",
+      "duration": 4.859,
+      "sha256": "7dcbfba7fee1731f3e239a50053c32f838858867531af1aa5906a6629260d5cf"
+    },
+    {
+      "id": "lyra-10961130425e0357",
+      "speaker": "lyra",
+      "text": "Oznaczyłeś kubek jako ściśle parzony. Spójrz na etykietę.",
+      "file": "clips/lyra-10961130425e0357.mp3",
+      "duration": 3.971,
+      "sha256": "71a4c390554fd65e2577c6ef9ee4f885870a90694128b1387e607e71f08ed938"
+    },
+    {
+      "id": "kael-8cc3451f4162b2aa",
+      "speaker": "kael",
+      "text": "W takim razie mleko musi mieć certyfikat dostępu.",
+      "file": "clips/kael-8cc3451f4162b2aa.mp3",
+      "duration": 3.344,
+      "sha256": "08fd7336ef3609c39eaf39f1b0c65729e7e1c612d6aad04485a9d7ec5d6c6dd5"
+    },
+    {
+      "id": "hero-857ffd5f3516b752",
+      "speaker": "hero",
+      "text": "Postawcie trzeci kubek.",
+      "file": "clips/hero-857ffd5f3516b752.mp3",
+      "duration": 1.75,
+      "sha256": "559dbed4fb15cfae70b5a3c27ac3b5417c56a49fc264a61a311854ebb8c7ef6e"
+    },
+    {
+      "id": "lyra-d17c9341ac02ff91",
+      "speaker": "lyra",
+      "text": "Masz dopuszczenie do cukru. Jedna łyżeczka na audyt.",
+      "file": "clips/lyra-d17c9341ac02ff91.mp3",
+      "duration": 3.396,
+      "sha256": "6b5cb5430fa4dc7e87a77125a41eea1d52ca09f6eac697db19d8d89acc9a1421"
+    },
+    {
+      "id": "lyra-3f3216a9a1cac83a",
+      "speaker": "lyra",
+      "text": "To nagranie kończy się, kiedy zamykam oczy. Dlaczego operator nie odkłada kamery?",
+      "file": "clips/lyra-3f3216a9a1cac83a.mp3",
+      "duration": 5.251,
+      "sha256": "5357de7c2752921ef9331e66e3eb3357efd378d395a022883d448626bb5621ea"
+    },
+    {
+      "id": "kael-aa3b5b749678cbc6",
+      "speaker": "kael",
+      "text": "Bo operator trzyma cię za rękę. Kamera jest w jego oku.",
+      "file": "clips/kael-aa3b5b749678cbc6.mp3",
+      "duration": 4.232,
+      "sha256": "b70178b29045bee65fcb60f08b9a4b6a9021cc1e1328d1cdb3c65aede83c87d5"
+    },
+    {
+      "id": "hero-430c9b0bfe10fe55",
+      "speaker": "hero",
+      "text": "Wyłącz projekcję, kiedy zechcesz.",
+      "file": "clips/hero-430c9b0bfe10fe55.mp3",
+      "duration": 2.403,
+      "sha256": "08e4b5c618e3e94806f90cd59c60f19249551af64627928f3d13a935f1db119d"
+    },
+    {
+      "id": "lyra-a839ce119916cc3d",
+      "speaker": "lyra",
+      "text": "Już. Chcę przez chwilę popatrzeć na własne dłonie.",
+      "file": "clips/lyra-a839ce119916cc3d.mp3",
+      "duration": 3.265,
+      "sha256": "3ccb70163c6a8f74153b1b92ca3f540c2ba5909bfcc7ab26d18e0fbdddf5971b"
+    },
+    {
+      "id": "hero-563eabe46658e276",
+      "speaker": "hero",
+      "text": "Oznacz klatkę w dzienniku.",
+      "file": "clips/hero-563eabe46658e276.mp3",
+      "duration": 1.829,
+      "sha256": "a99f54504bd49057d92acc23d6b71fb00cd8f6857a1e4069d054e6d8166379e1"
+    },
+    {
+      "id": "kael-3450dcc529095200",
+      "speaker": "kael",
+      "text": "Zrobię odbitkę. Taśmę zostawiam jej.",
+      "file": "clips/kael-3450dcc529095200.mp3",
+      "duration": 2.769,
+      "sha256": "dd269dad53041db83b9a651de8c1f071f686afacdff67a331ebb2926eeae9e66"
+    },
+    {
+      "id": "kael-c3bf2d566c5e058b",
+      "speaker": "kael",
+      "text": "Zostawiła kartkę: Nie szukaj mnie. Tym razem to ja muszę znaleźć oryginał.",
+      "file": "clips/kael-c3bf2d566c5e058b.mp3",
+      "duration": 5.016,
+      "sha256": "1588da1c5586ed2fe60c0ff3993fe2dbeca212453d1bbaf0a55c5b51b8d172db"
+    },
+    {
+      "id": "lyra-aba7bf5f11fcaf69",
+      "speaker": "lyra",
+      "text": "Słyszę cię z ambulatorium. Przyszłam porównać blizny. Daj mi jeszcze chwilę.",
+      "file": "clips/lyra-aba7bf5f11fcaf69.mp3",
+      "duration": 4.859,
+      "sha256": "0999318e4952ae1b2b83895508322f4fc7d7e3edb1a7c7a08cd00ad7344da049"
+    },
+    {
+      "id": "hero-65d8fb177c6d846f",
+      "speaker": "hero",
+      "text": "Poczekamy na korytarzu.",
+      "file": "clips/hero-65d8fb177c6d846f.mp3",
+      "duration": 1.62,
+      "sha256": "f7f5c66391d901a57fc993888a035af3d870a831de16122e84fa4635d1839df7"
+    },
+    {
+      "id": "lyra-4ac1211f9c4e06c9",
+      "speaker": "lyra",
+      "text": "Dobrze jest wyjść i wiedzieć, że ktoś siedzi po drugiej stronie.",
+      "file": "clips/lyra-4ac1211f9c4e06c9.mp3",
+      "duration": 3.788,
+      "sha256": "ee2c720ba653db108f7c108656ec2efe5f2f95f1c95b62fc9676f8014f242a37"
+    },
+    {
+      "id": "hero-004016eed32db718",
+      "speaker": "hero",
+      "text": "Zamelduj tylko, czy jest bezpieczna.",
+      "file": "clips/hero-004016eed32db718.mp3",
+      "duration": 2.612,
+      "sha256": "24e38277070f86c4dd33f0e4f8ba08cf0e03bb7ac1bb28ebbfd21554108d4cc1"
+    },
+    {
+      "id": "kael-e8ab3ac1e656281b",
+      "speaker": "kael",
+      "text": "Odpowiada przez ścianę. Tyle wystarczy.",
+      "file": "clips/kael-e8ab3ac1e656281b.mp3",
+      "duration": 3.082,
+      "sha256": "84e13994a0c580bad61d95ace20572dba89249347597b168bd56a9a72d056837"
+    },
+    {
+      "id": "kael-d7ccd4c1f114eec9",
+      "speaker": "kael",
+      "text": "Stój. Nie znam tego munduru. Na którym jesteśmy okręcie?",
+      "file": "clips/kael-d7ccd4c1f114eec9.mp3",
+      "duration": 3.997,
+      "sha256": "68564c5932ea3fc5669a3e22ccdeed88da3803d62d293a3b119402dbaeb1b5bd"
+    },
+    {
+      "id": "lyra-1b45b1e5cd0bfdf4",
+      "speaker": "lyra",
+      "text": "Na naszym. Odłóż klucz. Ściskasz go tak mocno, jakby miał spust.",
+      "file": "clips/lyra-1b45b1e5cd0bfdf4.mp3",
+      "duration": 4.389,
+      "sha256": "902ad6d62eb93fe163a9d93bf84e08503c2504693c38282bca54c82fde131b91"
+    },
+    {
+      "id": "hero-a2e98f13cdc97444",
+      "speaker": "hero",
+      "text": "Jestem obok. Policzmy narzędzia.",
+      "file": "clips/hero-a2e98f13cdc97444.mp3",
+      "duration": 2.325,
+      "sha256": "56a0cdb7b3b487c2451548d4b42f2e931d91a68c5855496c411b17ebdabca988"
+    },
+    {
+      "id": "kael-69d40aa26e3e5c0d",
+      "speaker": "kael",
+      "text": "Osiem. Dziewięć, jeśli liczyć moją głowę. Już wiem, gdzie jestem.",
+      "file": "clips/kael-69d40aa26e3e5c0d.mp3",
+      "duration": 5.407,
+      "sha256": "d8bb3b48ad2fd74f1e637a572740f768d30ce448b8924d0e85a3ab58c9248f6b"
+    },
+    {
+      "id": "hero-39c1b6e5f247bb14",
+      "speaker": "hero",
+      "text": "Pokaż mu numer okrętu na grodzi.",
+      "file": "clips/hero-39c1b6e5f247bb14.mp3",
+      "duration": 2.168,
+      "sha256": "6e428400a4666f17f19757c5104c8ad0966271e0c269ab46172a8dee1ded8a9c"
+    },
+    {
+      "id": "lyra-16e788146e640a07",
+      "speaker": "lyra",
+      "text": "Niech go sam odczyta. Własny głos pomaga bardziej niż mój.",
+      "file": "clips/lyra-16e788146e640a07.mp3",
+      "duration": 3.814,
+      "sha256": "6c41a736fb4805a4eeb1b9961c126e15e5004dd12794afc2bacc108d07117497"
+    },
+    {
+      "id": "lyra-61ff319c4f283aec",
+      "speaker": "lyra",
+      "text": "Przesunąłeś krzesło. Tym razem w moją stronę.",
+      "file": "clips/lyra-61ff319c4f283aec.mp3",
+      "duration": 3.239,
+      "sha256": "723e0a1ebd14624a846923b7ab07e4b93ca58684fe9cf66a87e77381d8a636c9"
+    },
+    {
+      "id": "kael-63daf89e96df122e",
+      "speaker": "kael",
+      "text": "Przeciąg. Bardzo precyzyjny, miejscowy przeciąg.",
+      "file": "clips/kael-63daf89e96df122e.mp3",
+      "duration": 3.527,
+      "sha256": "74f2bffb154707c09a54bbd60e4261320d567763cca5e9d90f6e8c9e9c98cd12"
+    },
+    {
+      "id": "hero-465ee71a43ace3c9",
+      "speaker": "hero",
+      "text": "Zostawię wam stół.",
+      "file": "clips/hero-465ee71a43ace3c9.mp3",
+      "duration": 1.541,
+      "sha256": "ff975a1e9aacea1722c685cfea69a5a4e7f6315b659d35b69331b1ca39ce060a"
+    },
+    {
+      "id": "lyra-5dc60e8ddfe14182",
+      "speaker": "lyra",
+      "text": "Dziękuję. Chyba właśnie uczymy się siedzieć w ciszy.",
+      "file": "clips/lyra-5dc60e8ddfe14182.mp3",
+      "duration": 3.448,
+      "sha256": "c5dad342e05eb3c48a5b7488c9b74fae1d0793237c4b3629fdb99f501105d15f"
+    },
+    {
+      "id": "kael-c5b837af54c8d37e",
+      "speaker": "kael",
+      "text": "Jeśli jedno z nas nie wróci, drugie odda kubki do mesy.",
+      "file": "clips/kael-c5b837af54c8d37e.mp3",
+      "duration": 4.023,
+      "sha256": "ad66fc6d99da294dbf09ba93649593f5f306aaacc303bd5ef72a5066aa8e194d"
+    },
+    {
+      "id": "lyra-2538f76622f23ff1",
+      "speaker": "lyra",
+      "text": "Nie podpiszę takiej umowy. Zostawimy je na stole i najwyżej herbata wystygnie.",
+      "file": "clips/lyra-2538f76622f23ff1.mp3",
+      "duration": 5.094,
+      "sha256": "3991c56b6d540018a16dfd109d049a1eee1d3eca10e50abed23bbc43632b28b1"
+    },
+    {
+      "id": "hero-7717d019309d44dd",
+      "speaker": "hero",
+      "text": "Po powrocie sam zaparzę świeżą.",
+      "file": "clips/hero-7717d019309d44dd.mp3",
+      "duration": 2.351,
+      "sha256": "fcaf3519f509b7d48a6f53e716df68271c205667f612bff976fc6a9f11c05367"
+    },
+    {
+      "id": "kael-c1772486609d8ac3",
+      "speaker": "kael",
+      "text": "Słyszałaś? Mamy świadka i człowieka od zmywania.",
+      "file": "clips/kael-c1772486609d8ac3.mp3",
+      "duration": 3.553,
+      "sha256": "a43bd42e0d4e6fec3d501d54ba9a99caecdd75964aba2902a165203d9ab4ae3b"
+    },
+    {
+      "id": "hero-55c5a01be481cd50",
+      "speaker": "hero",
+      "text": "Czego potrzebujecie ode mnie w rdzeniu?",
+      "file": "clips/hero-55c5a01be481cd50.mp3",
+      "duration": 2.403,
+      "sha256": "46f31345cf2989d70fbcc409b9563b4e406acfc2a48ba2bb649da246eab3338a"
+    },
+    {
+      "id": "lyra-d3cf4be9112fe533",
+      "speaker": "lyra",
+      "text": "Wysłuchaj nas osobno, nawet jeśli usłyszysz jeden głos.",
+      "file": "clips/lyra-d3cf4be9112fe533.mp3",
+      "duration": 3.944,
+      "sha256": "17c45c4f3dcdb87264be32ebf13a7f750b79992ad6c8d9390d45617247221e1d"
+    },
+    {
+      "id": "ship-ba66140926fa8747",
+      "speaker": "ship",
+      "text": "Wykryto dodatkowego członka załogi. Rekord istnieje, ale nigdy go nie utworzono.",
+      "file": "clips/ship-ba66140926fa8747.mp3",
+      "duration": 5.094,
+      "sha256": "c01074c76a3ed407024ee334ce587fdb56f8fb9f8be5af38678be22cf3acda5c"
+    },
+    {
+      "id": "lyra-56e87e92831d420c",
+      "speaker": "lyra",
+      "text": "To akurat bardzo typowe dla waszej infrastruktury. Pokażesz mi laboratorium?",
+      "file": "clips/lyra-56e87e92831d420c.mp3",
+      "duration": 4.885,
+      "sha256": "1a1c317a60c1ba7d06c8b8a7f13ad8f83d44b69b755528f1b8c52af069f982e2"
+    },
+    {
+      "id": "kael-2c8d9f2767502301",
+      "speaker": "kael",
+      "text": "Widzę architektkę Żniwiarzy. Zlecenie kazało ją zabić. Kto je odwołał?",
+      "file": "clips/kael-2c8d9f2767502301.mp3",
+      "duration": 5.433,
+      "sha256": "0655101b3a7fffc57884305dc56f95c388c766ff2b7fc85e6c5adcd2b0bacef7"
+    },
+    {
+      "id": "lyra-e1a571a7cca5f598",
+      "speaker": "lyra",
+      "text": "W twoim oku widzę odbicie mojej twarzy. W swojej pamięci nie widzę twojej. Sprawdźmy choć raz obie wersje.",
+      "file": "clips/lyra-e1a571a7cca5f598.mp3",
+      "duration": 6.635,
+      "sha256": "bee6790cf55f889fa8c1a8b7e294e86c46eb48d0adb9efa80daaedc6cc0392a5"
+    },
+    {
+      "id": "lyra-6fb3250fe381f997",
+      "speaker": "lyra",
+      "text": "Słyszysz dwa oddechy? Obraz na taśmie umiera. Ja wciąż mówię do ciebie. Zostaw tę różnicę w raporcie.",
+      "file": "clips/lyra-6fb3250fe381f997.mp3",
+      "duration": 6.609,
+      "sha256": "372cb076ce2473bcf785fe6fe223523e9fb2a1add3ff121a37724fc4144b4064"
+    },
+    {
+      "id": "kael-4412c6ab123dde86",
+      "speaker": "kael",
+      "text": "To ja podpisałem zgodę. Wyrwałem sobie adres Lyry z pamięci, zanim oni zdążyli go ze mnie wydobyć.",
+      "file": "clips/kael-4412c6ab123dde86.mp3",
+      "duration": 6.269,
+      "sha256": "ae4f59adf88724587e2af09e6c9e00306a9d1e97f03a1a73ce7627ea5247b3cf"
+    },
+    {
+      "id": "ship-4f75abc60f6e742a",
+      "speaker": "ship",
+      "text": "Administrator Zero skreślił ostatni błąd składni. Teraz skreśla mieszkańców. Rdzeń żąda jednego podpisu pod dwoma wyrokami.",
+      "file": "clips/ship-4f75abc60f6e742a.mp3",
+      "duration": 7.967,
+      "sha256": "ee8d5b492b093c085640c9ad56b732a9b1ae418310d75c8622121d85a845bd25"
+    },
+    {
+      "id": "lyra-3d064ce88d3ec78c",
+      "speaker": "lyra",
+      "text": "Mira wróciła do spisu. Przy jej nazwisku jest teraz miejsce na odpowiedź.",
+      "file": "clips/lyra-3d064ce88d3ec78c.mp3",
+      "duration": 4.467,
+      "sha256": "29e7a3ffefc56cf642e8380d6e3dd486b01d9112a51599f19402bdf73d8bad97"
+    },
+    {
+      "id": "kael-0f2a160436d9829f",
+      "speaker": "kael",
+      "text": "Dwa krzesła przy jednym stole. Zostaję do śniadania.",
+      "file": "clips/kael-0f2a160436d9829f.mp3",
+      "duration": 3.709,
+      "sha256": "94aeb1d1ccfce9f3938326a022cfd2371276261e410f263b6c0eb089b4e2d472"
+    },
+    {
+      "id": "ship-4962cb92890fc38d",
+      "speaker": "ship",
+      "text": "Ostatni sygnał zatrzymał wymaz. W mesie zostało jedno puste krzesło. Na pulpicie czeka niedokończony list.",
+      "file": "clips/ship-4962cb92890fc38d.mp3",
+      "duration": 6.609,
+      "sha256": "661f916285bde634be6284ac1defc39500ac1f0587bab3c0df69ae881c907c7f"
+    },
+    {
+      "id": "ship-c068a4dcad7dd32f",
+      "speaker": "ship",
+      "text": "Ktoś odpiął nadajnik załogi i podał Zeru dawny klucz. Kolonie ocalały, ale za śluzą ucichł znajomy głos.",
+      "file": "clips/ship-c068a4dcad7dd32f.mp3",
+      "duration": 7.262,
+      "sha256": "18949c57b47b0b7b66c0f7cfa8a41049a7bd0c7f31c3d3b776764fa2ef39b5b0"
+    },
+    {
+      "id": "lyra-5f653f0167e1b651",
+      "speaker": "lyra",
+      "text": "Rdzeń oddał mi moje imię. Polecenie wymazu zostało na taśmie. Tym razem mogę ją po prostu wyłączyć.",
+      "file": "clips/lyra-5f653f0167e1b651.mp3",
+      "duration": 7.027,
+      "sha256": "1e065fe26ef2c15f09b88cfa9d31a3b9ad5418de8fc6af883bf6b97b4b23c2e0"
+    },
+    {
+      "id": "kael-bfb630ce03deb4eb",
+      "speaker": "kael",
+      "text": "Nie proszę o czystą kartę. Wystarczy, że na tej, którą mam, mogę sam napisać następne zdanie.",
+      "file": "clips/kael-bfb630ce03deb4eb.mp3",
+      "duration": 6.452,
+      "sha256": "4621095d2240ae44f23b4089eefb981d587b1b21392bbdd97a2c777638a226b4"
+    },
+    {
+      "id": "lyra-7540fcf9843cb53c",
+      "speaker": "lyra",
+      "text": "Klucz Kaela wciąż leży w laboratorium. Nauczył mnie go używać lewą ręką. Dziś spróbowałam po raz pierwszy bez niego.",
+      "file": "clips/lyra-7540fcf9843cb53c.mp3",
+      "duration": 7.654,
+      "sha256": "a821ac533397b25f51f10a6eb14ba9be197f523931396755dc3eda7ee5d6d7c7"
+    },
+    {
+      "id": "lyra-312fb4f7bd79c1ba",
+      "speaker": "lyra",
+      "text": "Nie usuwaj jego krzesła. Chcę pamiętać również to, że pozwoliliśmy mu stąd odejść tak samotnie.",
+      "file": "clips/lyra-312fb4f7bd79c1ba.mp3",
+      "duration": 6.165,
+      "sha256": "222cfbaf2eab2c305b63104f16f1f4265bd13c8f12a822e3db68cfd6996c14ab"
+    },
+    {
+      "id": "lyra-ec507f651d6fa98d",
+      "speaker": "lyra",
+      "text": "Kael przeczytał całą taśmę. Bałam się tej chwili. Teraz przynajmniej wiem, na co naprawdę odpowiadam.",
+      "file": "clips/lyra-ec507f651d6fa98d.mp3",
+      "duration": 6.896,
+      "sha256": "744915fb393e44ea87a144cb63c20b95e9e8781055f5f7cfa46ee2f96e8a5ea8"
+    },
+    {
+      "id": "lyra-4c425cddf9fdcd9d",
+      "speaker": "lyra",
+      "text": "Obiecałeś schować raport. Kael zauważył lukę. Milczenie też zostawia ślad.",
+      "file": "clips/lyra-4c425cddf9fdcd9d.mp3",
+      "duration": 5.016,
+      "sha256": "05e826ecb524c6af3f95a9945b79ba45d3e76ac7c6ffa0ec26fd19dd3722d6af"
+    },
+    {
+      "id": "lyra-0cfd24bfe8f3d6bd",
+      "speaker": "lyra",
+      "text": "Słyszałam, za kim się opowiedziano. Podpiszę własne zeznanie, nawet jeśli będę tu jedynym świadkiem.",
+      "file": "clips/lyra-0cfd24bfe8f3d6bd.mp3",
+      "duration": 6.557,
+      "sha256": "0a8a6bcee3dfd43fba9e054d304047a0a33a06a950b277bbbbe5f32c92087e08"
+    },
+    {
+      "id": "lyra-5ff2c80304e03ad8",
+      "speaker": "lyra",
+      "text": "Pamiętam, kto zostawił klucz po mojej stronie. Dlatego nadal przychodzę do laboratorium.",
+      "file": "clips/lyra-5ff2c80304e03ad8.mp3",
+      "duration": 5.277,
+      "sha256": "47f5da006f7fac90fe0da5466d0d747ee409eaffc684dd07a9ebbb47e59ca534"
+    },
+    {
+      "id": "lyra-6ad32b953f84e300",
+      "speaker": "lyra",
+      "text": "Zostaw wiadomość na pulpicie. Zanim odpowiem, zrobię sobie kopię.",
+      "file": "clips/lyra-6ad32b953f84e300.mp3",
+      "duration": 4.415,
+      "sha256": "8e353a090e6c9fec34a5e8447573b4a5084b7e19f662bae4b5245ec485f1c9e8"
+    },
+    {
+      "id": "lyra-7f93bda3e4cff44d",
+      "speaker": "lyra",
+      "text": "Przesunęłam drugi stołek bliżej lampy. Wygodniej będzie czytać we dwoje.",
+      "file": "clips/lyra-7f93bda3e4cff44d.mp3",
+      "duration": 4.702,
+      "sha256": "07dc39b51a33250ab353d4d1ad054c4091505241072df124c4e32f0ebb63f942"
+    },
+    {
+      "id": "kael-02791a0a8426612a",
+      "speaker": "kael",
+      "text": "Lyra zostawiła mi przepis na kawę. Dwie strony obliczeń i jedno słowo na dole: spróbuj. Zrobiłem tak, jak chciała.",
+      "file": "clips/kael-02791a0a8426612a.mp3",
+      "duration": 7.732,
+      "sha256": "1d48c57258c398254e2dfba349ec8308035a5c1c6d13318cbabf090f11fbae5b"
+    },
+    {
+      "id": "kael-9453d41cecb9180e",
+      "speaker": "kael",
+      "text": "Umiałem śledzić ją po całej galaktyce. Nie zauważyłem chwili, w której przestała uważać ten statek za dom.",
+      "file": "clips/kael-9453d41cecb9180e.mp3",
+      "duration": 6.792,
+      "sha256": "4dd32b182470393b6e42695b50ca11c190172f8c8603492e4873ad325d0e97e6"
+    },
+    {
+      "id": "kael-e53d5c83f6f2c813",
+      "speaker": "kael",
+      "text": "Na wraku obiecałeś oddać mi wybór. Wiem, że chciałeś mnie chronić. Pamiętam też, że sam nie mogłem odpowiedzieć.",
+      "file": "clips/kael-e53d5c83f6f2c813.mp3",
+      "duration": 7.915,
+      "sha256": "b25a56fa7dde57d6319c91f562376bcd8bf7b6d7bb7d08f546c3cc5d962091f1"
+    },
+    {
+      "id": "kael-e0da9fde2b56580a",
+      "speaker": "kael",
+      "text": "Wiesz, czyją wersję poparłeś. Daj mi najpierw powiedzieć swoją do końca.",
+      "file": "clips/kael-e0da9fde2b56580a.mp3",
+      "duration": 4.754,
+      "sha256": "4360daeed389a8085f6387e19d7137e7b97ee8a464ab9851916b6d9641150b3b"
+    },
+    {
+      "id": "kael-330cd60845cccad5",
+      "speaker": "kael",
+      "text": "Odzyskałem wszystkie nazwiska. Czytam po jednym przed snem. Na więcej na razie mnie nie stać.",
+      "file": "clips/kael-330cd60845cccad5.mp3",
+      "duration": 5.956,
+      "sha256": "c34b182d443f591222b5c612ec450a5debdd8688b8103606d937de9be17b310f"
+    },
+    {
+      "id": "kael-db0366716d2da121",
+      "speaker": "kael",
+      "text": "Została zamknięta szuflada. Słyszę ją za każdym razem, gdy szukam jakiegoś imienia.",
+      "file": "clips/kael-db0366716d2da121.mp3",
+      "duration": 5.616,
+      "sha256": "f44136c2947e649d1a8a1873648c33c6270273fb10922b39b730004ddf8f60f7"
+    },
+    {
+      "id": "kael-099519a8654bbfef",
+      "speaker": "kael",
+      "text": "Sam wybrałem taśmę do odtworzenia. Pierwszy raz luka w pamięci ma moje własne granice.",
+      "file": "clips/kael-099519a8654bbfef.mp3",
+      "duration": 5.669,
+      "sha256": "51068f9da657931b10d96419aeae2a57f95fc702988119eebc097a6ef693c148"
+    },
+    {
+      "id": "kael-0737e3f217ee8d3f",
+      "speaker": "kael",
+      "text": "Porozmawiam stąd. Przy drzwiach lepiej słyszę własne myśli.",
+      "file": "clips/kael-0737e3f217ee8d3f.mp3",
+      "duration": 3.944,
+      "sha256": "35d3a8e17910fc3056f32ac5cf40517d8ee2ef2ca9a45633bdcf97c1e63da300"
+    },
+    {
+      "id": "kael-7641d86511bcedb5",
+      "speaker": "kael",
+      "text": "Zostawiłem drugi kubek. W razie gdyby twoja wachta skończyła się wcześniej.",
+      "file": "clips/kael-7641d86511bcedb5.mp3",
+      "duration": 4.859,
+      "sha256": "e1ecc390d6f80fb5c9f253da0d95ab7c7623f49eeab537b3b854a5c5080681ad"
+    },
+    {
+      "id": "lyra-e559b3ffbdca5565",
+      "speaker": "lyra",
+      "text": "Tym razem oboje możemy zdecydować. Chcę spróbować.",
+      "file": "clips/lyra-e559b3ffbdca5565.mp3",
+      "duration": 3.37,
+      "sha256": "b6ad8efabba3a82434abe8f2efc0ff227b898d23c25a70409061bf2a0ab0e0f8"
+    },
+    {
+      "id": "lyra-22aa19555badd214",
+      "speaker": "lyra",
+      "text": "Lubię rozmawiać na własnych warunkach. Na to dzisiaj nie jestem gotowa.",
+      "file": "clips/lyra-22aa19555badd214.mp3",
+      "duration": 4.258,
+      "sha256": "70771228fee538b1f33ef9619e4a5029538f08bf5b840f5bd9670a83a83bac1f"
+    },
+    {
+      "id": "kael-3e2d4cc0708d9008",
+      "speaker": "kael",
+      "text": "Tak. Zostań po wachcie. Dzisiaj za drzwiami zostawię oba buty.",
+      "file": "clips/kael-3e2d4cc0708d9008.mp3",
+      "duration": 4.362,
+      "sha256": "be2333fc26b9726869d3b9b10353136c557320eaac41ab7565f93637dcc68f90"
+    },
+    {
+      "id": "kael-c36b03a1ac1d5657",
+      "speaker": "kael",
+      "text": "Nie chcę składać obietnicy, zanim będę wiedział, które wspomnienia należą do mnie.",
+      "file": "clips/kael-c36b03a1ac1d5657.mp3",
+      "duration": 4.963,
+      "sha256": "ff09d52e8a2d0b743bd15c76b720c18c7050375d172005454d45ce77452bd791"
     }
   ]
 }

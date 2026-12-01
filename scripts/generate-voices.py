@@ -18,6 +18,8 @@ import sherpa_onnx
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = {
+    "lyra": ("gosia", .99, "highpass=f=105,equalizer=f=2400:t=q:w=1:g=1"),
+    "kael": ("darkman", .96, "asetrate=22050*0.94,aresample=22050,atempo=1.064,highpass=f=75"),
     "hero": ("darkman", 1.03, "highpass=f=100,equalizer=f=1300:t=q:w=1:g=1"),
     "vael": ("darkman", .97, "asetrate=22050*0.92,aresample=22050,atempo=1.087,highpass=f=85,equalizer=f=220:t=q:w=1:g=2"),
     "syra": ("gosia", 1.04, "highpass=f=90"),
@@ -54,6 +56,10 @@ def main():
     parser.add_argument("--model-root", type=Path, required=True)
     args = parser.parse_args()
     catalog = json.loads(subprocess.check_output(["node", "voice/catalog.cjs"], cwd=ROOT))
+    # New, speech-only story lines use a mono bitrate suitable for the single-file download.
+    story_lines = set(map(tuple, json.loads(subprocess.check_output(
+        ["node", "-e", "process.stdout.write(JSON.stringify(require('./campaign/null-dialogues.js').nullVoiceLines()))"],
+        cwd=ROOT))))
     manifest = {"schema": 1, "profileVersion": catalog["profileVersion"], "engine": "sherpa-onnx 1.12.26 / Piper Polish int8", "clips": []}
     engines = {}
     for index, row in enumerate(catalog["clips"]):
@@ -68,6 +74,7 @@ def main():
             engines[voice] = sherpa_onnx.OfflineTts(config)
         relative = "clips/" + row["id"] + ".mp3"
         output = ROOT / "voice" / relative
+        bitrate = "24k" if (row["speaker"], row["text"]) in story_lines else "48k"
         if not output.exists():
             audio = engines[voice].generate(pronounce(row["text"]), sid=0, speed=speed)
             if audio.sample_rate <= 0 or len(audio.samples) < 100:
@@ -77,7 +84,7 @@ def main():
                 with wave.open(str(wav), "wb") as writer:
                     writer.setparams((1, 2, audio.sample_rate, 0, "NONE", "not compressed"))
                     writer.writeframes(array.array("h", (max(-32767, min(32767, int(x * 32767))) for x in audio.samples)).tobytes())
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", filters + ",loudnorm=I=-18:TP=-2:LRA=7,apad=pad_dur=0.08", "-ar", "22050", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k", "-map_metadata", "-1", str(output)], check=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", filters + ",loudnorm=I=-18:TP=-2:LRA=7,apad=pad_dur=0.08", "-ar", "22050", "-ac", "1", "-c:a", "libmp3lame", "-b:a", bitrate, "-map_metadata", "-1", str(output)], check=True)
         duration = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(output)]))
         manifest["clips"].append({**row, "file": relative, "duration": round(duration, 3), "sha256": hashlib.sha256(output.read_bytes()).hexdigest()})
         print(f"{index+1}/{len(catalog['clips'])} {row['id']} {duration:.1f}s", flush=True)

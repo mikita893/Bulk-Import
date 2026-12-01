@@ -74,7 +74,7 @@ function syncHeroAnimation(dt,live){
   for(const mark of dodgeTrail)mark.life=Math.max(0,mark.life-dt);
   if(dodgeVisual.life>0){
    const progress=1-dodgeVisual.life/dodgeVisual.total,angle=Math.atan2(dodgeVisual.x,dodgeVisual.z)-hero.root.rotation.y;
-   dodgeAxis.set(Math.cos(angle),0,-Math.sin(angle));heroPose.quaternion.setFromAxisAngle(dodgeAxis,-Math.PI*2*progress);
+   dodgeAxis.set(Math.cos(angle),0,-Math.sin(angle));heroPose.quaternion.setFromAxisAngle(dodgeAxis,Math.PI*2*progress);
    heroPose.position.y=1.35+Math.sin(progress*Math.PI)*.32;
    dodgeVisual.sample+=dt;
    if(dashTime>0&&dodgeVisual.sample>=.025){
