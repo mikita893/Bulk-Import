@@ -4,6 +4,7 @@ class BulkSudokuGame {
     this.host = host;
     this.storage = options.storage;
     this.onExit = options.onExit;
+    this.exitLabel = options.exitLabel || 'Wróć do CSV Double';
     this.onComplete = options.onComplete;
     this.suspended = false;
     this.completionTimer = null;
@@ -255,7 +256,7 @@ class BulkSudokuGame {
       )
       .join(
         '',
-      )}</select></label><button class="primary" data-sudoku-action="new" ${this.paused ? 'disabled' : ''}>Nowa plansza</button><p class="sdk-save">${this.storageOK ? 'Postęp Sudoku zapisuje się automatycznie w tej przeglądarce.' : 'Pamięć zablokowana — postęp tylko w tej sesji.'}</p><p class="sdk-joke">„Excel proponuje scalić komórki. Sudoku odrzuca pull request.”</p><p class="sdk-keys">1–9: cyfra · strzałki: wybór · N: notatki · Delete: wymaż · P / Esc: pauza</p></section></div><p id="sudoku-message" class="sdk-message" role="status">${this.message}</p>${g.solved ? `<section class="sdk-win" role="status"><div aria-hidden="true">✦</div><h2>Import 81 rekordów zakończony!</h2><p>Zero duplikatów. ${this.timeLabel()} · podpowiedzi: ${g.hints}. Excel nadal szuka scalonych komórek.</p><p>Odblokowano Metro Import 3D. Za chwilę ruszamy na tory!</p><button class="primary" data-sudoku-action="runner">▶ METRO IMPORT 3D</button><button data-sudoku-action="exit">Wróć do CSV Double</button></section>` : ''}${this.paused ? '<div class="sdk-cover"><div><div class="eyebrow">PAUZA / ZEGAR ZATRZYMANY</div><h2>Arkusz zaczeka.</h2><p>Wznów, gdy znów masz Permission Set na skupienie.</p><button class="primary" data-sudoku-action="pause">▶ Wznów Sudoku</button><button data-sudoku-action="exit">Wróć do CSV Double</button></div></div>' : ''}</div>`;
+      )}</select></label><button class="primary" data-sudoku-action="new" ${this.paused ? 'disabled' : ''}>Nowa plansza</button><p class="sdk-save">${this.storageOK ? 'Postęp Sudoku zapisuje się automatycznie w tej przeglądarce.' : 'Pamięć zablokowana — postęp tylko w tej sesji.'}</p><p class="sdk-joke">„Excel proponuje scalić komórki. Sudoku odrzuca pull request.”</p><p class="sdk-keys">1–9: cyfra · strzałki: wybór · N: notatki · Delete: wymaż · P / Esc: pauza</p></section></div><p id="sudoku-message" class="sdk-message" role="status">${this.message}</p>${g.solved ? `<section class="sdk-win" role="status"><div aria-hidden="true">✦</div><h2>Import 81 rekordów zakończony!</h2><p>Zero duplikatów. ${this.timeLabel()} · podpowiedzi: ${g.hints}. Excel nadal szuka scalonych komórek.</p><p>Odblokowano Metro Import 3D. Za chwilę ruszamy na tory!</p><button class="primary" data-sudoku-action="runner">▶ METRO IMPORT 3D</button><button data-sudoku-action="exit">${this.exitLabel}</button></section>` : ''}${this.paused ? '<div class="sdk-cover"><div><div class="eyebrow">PAUZA / ZEGAR ZATRZYMANY</div><h2>Arkusz zaczeka.</h2><p>Wznów, gdy znów masz Permission Set na skupienie.</p><button class="primary" data-sudoku-action="pause">▶ Wznów Sudoku</button><button data-sudoku-action="exit">${this.exitLabel}</button></div></div>' : ''}</div>`;
     if (focus)
       this.host
         .querySelector('[data-sudoku-cell="' + g.selected + '"]')

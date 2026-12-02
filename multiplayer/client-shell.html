@@ -133,6 +133,16 @@
               </div>
               <p id="network-note" class="micro"></p>
             </details>
+            <button
+              type="button"
+              class="console-open"
+              id="open-console"
+              disabled
+              aria-haspopup="dialog"
+              title="Konsola (klawisz pod Esc)"
+            >
+              Konsola
+            </button>
             <p class="home-foot">
               Excel: „Zrobię z was tabelę przestawną”. Salesforce: „Najpierw pokaż Permission Set”.
             </p>
@@ -265,6 +275,33 @@
         >
       </aside>
     </main>
+    <dialog id="arcade-console" aria-labelledby="console-title">
+      <div class="console-heading">
+        <h2 id="console-title">Konsola</h2>
+        <button id="close-console" type="button" aria-label="Zamknij konsolę">Zamknij</button>
+      </div>
+      <form id="console-login" autocomplete="off">
+        <label class="field" for="console-password">Tajne hasło</label>
+        <div class="console-prompt">
+          <input
+            id="console-password"
+            type="password"
+            maxlength="64"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-describedby="console-error"
+            required
+          /><button class="primary" type="submit">Odblokuj</button>
+        </div>
+        <p id="console-error" role="status"></p>
+      </form>
+      <section id="console-catalogue" aria-label="Wybór gry" hidden>
+        <p>Wybierz grę</p>
+        <div id="console-games"></div>
+        <p id="console-network-note">Kooperacja i VS wymagają połączenia z serwerem gry.</p>
+      </section>
+    </dialog>
     <section id="unified-stage" hidden>
       <div class="unified-toolbar">
         <button id="unified-back">← Menu główne</button
@@ -279,6 +316,7 @@
       <div id="souls-host" hidden></div>
       <div id="city-host" hidden></div>
       <div id="colony-host" hidden></div>
+      <div id="obscure-host" hidden></div>
     </section>
     <!--THREE_BUNDLE-->
     <script>

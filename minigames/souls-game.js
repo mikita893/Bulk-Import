@@ -1,9 +1,19 @@
 'use strict';
 class BulkSoulsGame {
-  constructor(host, { storage, onExit, onComplete, soundEnabled = () => true } = {}) {
+  constructor(
+    host,
+    {
+      storage,
+      onExit,
+      onComplete,
+      exitLabel = 'Wróć do Metro Import',
+      soundEnabled = () => true,
+    } = {},
+  ) {
     this.host = host;
     this.storage = storage;
     this.onExit = onExit;
+    this.exitLabel = exitLabel;
     this.onComplete = onComplete;
     this.suspended = false;
     this.completionTimer = null;
@@ -31,7 +41,9 @@ class BulkSoulsGame {
       this.$('souls-cover').innerHTML =
         '<div><h2>Potrzebny WebGL</h2><p>Włącz akcelerację sprzętową.</p>' +
         this.cityButton() +
-        '<button data-souls-action="exit">Wróć do Metro</button></div>';
+        '<button data-souls-action="exit">' +
+        this.exitLabel +
+        '</button></div>';
     }
     this.onClick = (e) => {
       const b = e.target.closest('[data-souls-action]');
@@ -306,7 +318,9 @@ class BulkSoulsGame {
         (g.area > 0 ? 'KONTYNUUJ WYPRAWĘ' : 'ROZPOCZNIJ WYPRAWĘ') +
         '</button>' +
         this.cityButton() +
-        '<button data-souls-action="exit">Wróć do Metro Import</button><small>J / LPM: cios · K: mocny cios · spacja: unik · F: blok · V: parowanie · C: cios krytyczny · R: flakon · Q: namierz · E: ognisko/brama · P: pauza</small></div>';
+        '<button data-souls-action="exit">' +
+        this.exitLabel +
+        '</button><small>J / LPM: cios · K: mocny cios · spacja: unik · F: blok · V: parowanie · C: cios krytyczny · R: flakon · Q: namierz · E: ognisko/brama · P: pauza</small></div>';
       return;
     }
     if (state === 'rest') {
@@ -323,7 +337,9 @@ class BulkSoulsGame {
         (g.progress.level >= 8 ? 'MAX' : g.levelCost + ' run ID') +
         '</button><button data-souls-action="leaveRest">Odejdź od ogniska</button>' +
         this.cityButton() +
-        '<button data-souls-action="exit">Wróć do Metro</button></div>';
+        '<button data-souls-action="exit">' +
+        this.exitLabel +
+        '</button></div>';
       return;
     }
     const dead = state === 'dead',
@@ -357,7 +373,9 @@ class BulkSoulsGame {
       (dead ? 'retry' : won ? 'new' : 'pause') +
       '">' +
       (dead ? '↻ POWRÓT DO OGNISKA' : won ? '⚔ NOWA PODRÓŻ' : '▶ WZNÓW') +
-      '</button><button data-souls-action="exit">Wróć do Metro Import</button></div>';
+      '</button><button data-souls-action="exit">' +
+      this.exitLabel +
+      '</button></div>';
   }
   canEnterCity() {
     return this.game.progress.wins > 0;

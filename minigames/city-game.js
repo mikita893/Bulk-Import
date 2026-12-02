@@ -1,9 +1,19 @@
 'use strict';
 class BulkCityGame {
-  constructor(host, { storage, onExit, onOpenColony, soundEnabled = () => true } = {}) {
+  constructor(
+    host,
+    {
+      storage,
+      onExit,
+      onOpenColony,
+      exitLabel = 'Wróć do Apex Souls',
+      soundEnabled = () => true,
+    } = {},
+  ) {
     this.host = host;
     this.storage = storage;
     this.onExit = onExit;
+    this.exitLabel = exitLabel;
     this.onOpenColony = onOpenColony;
     this.suspended = false;
     this.dead = false;
@@ -32,7 +42,9 @@ class BulkCityGame {
     } catch (e) {
       this.renderError = true;
       this.$('city-cover').innerHTML =
-        '<div><h2>Potrzebny WebGL</h2><p>Włącz akcelerację sprzętową, aby zwiedzić Vice Import.</p><button data-city-action="colony">⚔ IMPORTIC · KOLONIA LEGACY</button><button data-city-action="exit">Wróć do Apex Souls</button></div>';
+        '<div><h2>Potrzebny WebGL</h2><p>Włącz akcelerację sprzętową, aby zwiedzić Vice Import.</p><button data-city-action="colony">⚔ IMPORTIC · KOLONIA LEGACY</button><button data-city-action="exit">' +
+        this.exitLabel +
+        '</button></div>';
     }
     this.onClick = (e) => {
       const b = e.target.closest('[data-city-action]');
@@ -268,7 +280,9 @@ class BulkCityGame {
           : 'WASD: ruch / gaz i kierownica · E: wsiądź / wysiądź · spacja: hamulec · Shift: Bulk Boost · F: klakson · P: pauza.') +
         '</p><button class="primary" data-city-action="start">' +
         (air ? '▶ NA LĄDOWISKO' : '▶ WITAJ W VICE IMPORT') +
-        '</button><button data-city-action="colony">⚔ IMPORTIC · KOLONIA LEGACY</button><button data-city-action="exit">Wróć do Apex Souls</button><small>Własne miasto i modele 3D · pełna gra w jednym HTML · zapis checkpointów w tej przeglądarce</small></div>';
+        '</button><button data-city-action="colony">⚔ IMPORTIC · KOLONIA LEGACY</button><button data-city-action="exit">' +
+        this.exitLabel +
+        '</button><small>Własne miasto i modele 3D · pełna gra w jednym HTML · zapis checkpointów w tej przeglądarce</small></div>';
       return;
     }
     const failed = state === 'failed',
@@ -298,7 +312,9 @@ class BulkCityGame {
       (failed ? '↻ KONTYNUUJ OD CHECKPOINTU' : won ? '🚗 SWOBODNA JAZDA' : '▶ WZNÓW') +
       '</button>' +
       (won ? '<button data-city-action="new">Nowa historia od pierwszej misji</button>' : '') +
-      '<button data-city-action="colony">⚔ IMPORTIC · KOLONIA LEGACY</button><button data-city-action="exit">Wróć do Apex Souls</button></div>';
+      '<button data-city-action="colony">⚔ IMPORTIC · KOLONIA LEGACY</button><button data-city-action="exit">' +
+      this.exitLabel +
+      '</button></div>';
   }
   hud() {
     const g = this.game,

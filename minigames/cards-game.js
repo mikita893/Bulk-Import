@@ -1,10 +1,11 @@
 'use strict';
 
-// The campaign owns cards and rewards. This screen only owns the current duel.
+// The table owns the collection and rewards. This screen runs the current duel.
 class BulkCardGame {
-  constructor(host, campaign) {
+  constructor(host, table, collectionHint = 'Zakupy zrobisz w zbrojowni na statku.') {
     this.host = host;
-    this.campaign = campaign;
+    this.table = table;
+    this.collectionHint = collectionHint;
     this.rules = window.BulkCards;
     this.dead = false;
     this.match = null;
@@ -15,7 +16,7 @@ class BulkCardGame {
     this.renderLobby();
   }
   refreshCollection() {
-    this.collection = this.campaign.getCardCollection();
+    this.collection = this.table.getCardCollection();
     this.draft = [...this.collection.deck];
   }
   card(instance, options = {}) {
@@ -75,7 +76,7 @@ class BulkCardGame {
         ${message || 'Załoga rozłożyła karty. Tym razem „relacja many-to-many” to nie romans.'}
       </div>
       <div class="gw-opponents">
-        ${this.campaign
+        ${this.table
           .availableCardOpponents()
           .map((id) => {
             const o = R.CARD_OPPONENTS[id];
@@ -100,7 +101,7 @@ class BulkCardGame {
         </summary>
         <p>
           Klikaj karty, aby dodać je do talii lub usunąć. Złota obwódka oznacza wybraną kartę.
-          Zakupy zrobisz w zbrojowni na statku.
+          ${this.collectionHint}
         </p>
         <div class="gw-collection">
           ${this.collection.owned.map((id) => this.card(id, { selected: this.draft.includes(id), attrs: `data-deck="${id}" aria-pressed="${this.draft.includes(id)}"` })).join('')}
@@ -126,15 +127,15 @@ class BulkCardGame {
         this.renderLobby('Edycja talii. Pojedynek używa ostatnio zapisanej talii.');
       };
     this.host.querySelector('#gw-save-deck').onclick = () => {
-      if (this.campaign.saveCardDeck(this.draft)) {
+      if (this.table.saveCardDeck(this.draft)) {
         this.refreshCollection();
-        this.renderLobby('Talia zapisana razem z kampanią.');
+        this.renderLobby('Talia zapisana.');
       }
     };
   }
   start(opponent) {
     if (this.dead) return;
-    const token = this.campaign.beginCardDuel(opponent);
+    const token = this.table.beginCardDuel(opponent);
     if (token === null) return;
     this.token = token;
     this.match = this.rules.newCardMatch(this.collection.deck, opponent, Date.now());
@@ -193,7 +194,7 @@ class BulkCardGame {
       s = this.match,
       o = R.CARD_OPPONENTS[s.opponent];
     if (s.phase === 'finished' && this.token !== null) {
-      this.result = this.campaign.finishCardDuel(this.token, s.winner);
+      this.result = this.table.finishCardDuel(this.token, s.winner);
       this.token = null;
     }
     const legal = this.actions(),
@@ -318,7 +319,7 @@ class BulkCardGame {
       this.renderMatch();
     };
     this.host.querySelector('#gw-lobby').onclick = () => {
-      this.campaign.cancelCardDuel();
+      this.table.cancelCardDuel();
       this.token = null;
       this.match = null;
       clearTimeout(this.timer);
@@ -335,7 +336,7 @@ class BulkCardGame {
   destroy() {
     this.dead = true;
     clearTimeout(this.timer);
-    this.campaign.cancelCardDuel();
+    this.table.cancelCardDuel();
     this.host.replaceChildren();
   }
 }

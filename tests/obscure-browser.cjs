@@ -1,80 +1,84 @@
-const { chromium } = require('playwright'),
-  fs = require('fs'),
-  assert = require('assert/strict');
+'use strict';
+
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+
 (async () => {
-  const b = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({
+    executablePath: process.env.BULK_CHROMIUM || '/usr/bin/chromium',
+    args: ['--no-sandbox', '--enable-unsafe-swiftshader'],
+  });
   try {
-    let p = await b.newPage();
-    await p.setContent('<div id="host"></div>');
-    await p.addScriptTag({ content: fs.readFileSync('minigames/obscure-game.js', 'utf8') });
-    await p.evaluate(() => {
-      window.store = new Map();
-      window.g = new BulkObscureGame(
-        document.querySelector('#host'),
-        { getItem: (k) => store.get(k), setItem: (k, v) => store.set(k, v) },
-        () => {},
-        { play() {}, stop() {} },
-      );
-      cancelAnimationFrame(g.raf);
+    const page = await browser.newPage();
+    await page.setContent(fs.readFileSync(require('../release.cjs').filename, 'utf8'));
+    await page.locator('#open-console').click();
+    await page.locator('#console-password').fill('aboba');
+    await page.locator('#console-password').press('Enter');
+    await page.locator('[data-game="colony"]').click();
+    assert.equal(await page.evaluate(() => BulkUnified.openObscure()), false);
+    await page.evaluate(() => {
+      const colony = BulkUnified.colony;
+      colony.game.progress.wins = 1;
+      colony.game.state = 'victory';
+      colony.cover();
     });
+    await page.locator('[data-col-action="obscure"]').click();
     assert(
-      await p.evaluate(() => {
-        g.action('attack');
-        g.tick(0.8);
-        g.action('parry');
-        g.tick(0.4);
-        return g.hp === 150 && g.ap === 6;
-      }),
+      await page.evaluate(() => BulkUnified.colony.suspended && BulkUnified.screen === 'obscure'),
     );
-    assert(
-      await p.evaluate(() => {
-        g.action('attack');
-        g.action('pause');
-        const t = g.time;
-        g.tick(2);
-        g.action('pause');
-        return t === g.time;
-      }),
-    );
-    await p.evaluate(() => {
-      g.tick(2);
-      for (let n = 0; n < 100 && g.phase !== 'won'; n++) {
-        if (g.phase === 'clear') g.action('next');
-        if (g.phase === 'player') g.action(g.ap >= 3 ? 'skill' : 'attack');
-        if (g.phase === 'enemy') {
-          g.tick(0.8);
-          g.action('parry');
-          g.tick(0.4);
+    const snapshot = await page.evaluate(() => {
+      const game = BulkUnified.obscure;
+      cancelAnimationFrame(game.raf);
+      // A file-less test page has no localStorage origin. Use the same storage contract in memory.
+      const saved = new Map();
+      game.storage = { setItem: (key, value) => saved.set(key, value) };
+      game.action('attack');
+      game.tick(0.8);
+      game.action('parry');
+      game.tick(0.4);
+      const parry = game.hp === 150 && game.ap === 6;
+      game.action('attack');
+      game.action('pause');
+      const time = game.time;
+      game.tick(2);
+      const paused = game.time === time;
+      game.action('pause');
+      game.tick(2);
+      for (let turn = 0; turn < 100 && game.phase !== 'won'; turn++) {
+        if (game.phase === 'clear') game.action('next');
+        if (game.phase === 'player') game.action(game.ap >= 3 ? 'skill' : 'attack');
+        if (game.phase === 'enemy') {
+          game.tick(0.8);
+          game.action('parry');
+          game.tick(0.4);
         }
       }
+      return {
+        parry,
+        paused,
+        stage: game.stage,
+        saved: JSON.parse(saved.get('bulk-import-cellule-v1')).stage,
+      };
     });
-    assert.equal(await p.evaluate(() => g.stage), 3);
-    assert.equal(await p.evaluate(() => JSON.parse(store.get('bulk-import-cellule-v1')).stage), 3);
-    await p.screenshot({ path: '/tmp/cellule-v29.png' });
-    await p.evaluate(() => g.destroy());
-    await p.close();
-    p = await b.newPage();
-    await p.setContent(fs.readFileSync(require('../release.cjs').filename, 'utf8'));
-    await p.evaluate(() => {
-      const h = document.createElement('div');
-      h.style.cssText = 'position:fixed;inset:0;z-index:999';
-      document.body.append(h);
-      window.parentGame = new BulkColonyGame(h, {
-        storage: { getItem: () => null, setItem() {} },
-        soundEnabled: () => false,
-      });
-      parentGame.game.progress.wins = 1;
-      parentGame.game.state = 'victory';
-      parentGame.cover();
-    });
-    await p.locator('[data-col-action="obscure"]').click();
-    assert(await p.evaluate(() => !!parentGame.obscure));
-    await p.screenshot({ path: '/tmp/cellule-v29-integrated.png' });
-    await p.locator('[data-ob="exit"]').click();
-    assert(await p.evaluate(() => !parentGame.obscure && parentGame.game.state === 'victory'));
-    await p.evaluate(() => parentGame.destroy());
-    console.log('PASS parry, pause, all encounters, victory, checkpoint and cleanup');
+    assert.deepEqual(snapshot, { parry: true, paused: true, stage: 3, saved: 3 });
+    await page.locator('[data-ob="exit"]').click();
+    assert(
+      await page.evaluate(
+        () =>
+          !BulkUnified.obscure &&
+          !BulkUnified.colony.suspended &&
+          BulkUnified.colony.game.state === 'victory',
+      ),
+    );
+    await page.locator('#unified-back').click();
+    console.log(
+      'PASS parry, pause, all encounters, victory, checkpoint, return to Importic and cleanup.',
+    );
   } finally {
-    await b.close();
+    await browser.close();
   }
-})();
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

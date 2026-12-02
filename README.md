@@ -1,8 +1,14 @@
-# Bulk Import: Wspólna Galaktyka — v30
+# Bulk Import: Wspólna Galaktyka — v31
 
 Historia zmian: [CHANGELOG.md](CHANGELOG.md) — aktualizowana przy każdym nowym wydaniu, począwszy od v16.
 
-**Jedna gra, jeden plik, dwa sposoby uruchomienia:** [Bulk-Import-v30.html](Bulk-Import-v30.html). Nowa wspólna gałąź: [`feature/bulk-import-unified-v13`](https://github.com/mikita893/Bulk-Import/tree/feature/bulk-import-unified-v13). Zawiera pełną kampanię 3D, kooperację, Salesforce kontra Excel i minigry **Bird Game 3**, **Gwintforce: Wojna rekordów**, **CSV Double**, **Sudoku**, **Metro Import 3D**, **Apex Souls 3D**, **Grand Theft CSV: Vice Import** i **Importic: Kolonia Legacy**. Wcześniejsze wydania HTML i gałęzie pozostają zachowane.
+**Jedna gra, jeden plik, dwa sposoby uruchomienia:** [Bulk-Import-v31.html](Bulk-Import-v31.html). Nowa wspólna gałąź: [`feature/bulk-import-unified-v13`](https://github.com/mikita893/Bulk-Import/tree/feature/bulk-import-unified-v13). Zawiera pełną kampanię 3D, kooperację, Salesforce kontra Excel i minigry **Bird Game 3**, **Gwintforce: Wojna rekordów**, **CSV Double**, **Sudoku**, **Metro Import 3D**, **Apex Souls 3D**, **Grand Theft CSV: Vice Import**, **Importic: Kolonia Legacy** i **Cellule Obscure**. Wcześniejsze wydania HTML i gałęzie pozostają zachowane.
+
+## Konsola gier
+
+W menu głównym wybierz **Konsola** lub naciśnij klawisz pod **Esc**. Wpisz tajne hasło i zatwierdź Enterem. Możesz od razu wybrać kampanię albo dowolną z dziewięciu minigier. **Wróć do konsoli** otwiera ponownie listę. Po odświeżeniu strony konsola znowu poprosi o hasło.
+
+Minigry korzystają ze swoich zapisów. Gwintforce w konsoli ma osobną talię i kolekcję nagród. Sam wybór gry pozostawia postęp jej poprzedniczek bez zmian. Na serwerze z aktywnym multiplayerem konsola umożliwia również utworzenie pokoju kooperacji lub VS.
 
 ## Protokół NULL
 
@@ -12,7 +18,7 @@ Archiwum Usuniętych, Rollback Sumienia i FINAL_FINAL_REAL_v7 mają własne mapy
 
 ## Pobierz HTML i graj lokalnie
 
-Pobierz **Bulk-Import-v30.html** i otwórz go w przeglądarce z WebGL. Wystarcza ten jeden plik: kampania, Three.js, grafika, dźwięki, Bird Game 3, Gwintforce, CSV Double, Sudoku, Metro Import, Apex Souls, Vice Import i Importic są osadzone. Nie potrzebujesz serwera, połączenia z Internetem ani pozostałych plików repozytorium.
+Pobierz **Bulk-Import-v31.html** i otwórz go w przeglądarce z WebGL. Wystarcza ten jeden plik: kampania, Three.js, grafika, dźwięki, Bird Game 3, Gwintforce, CSV Double, Sudoku, Metro Import, Apex Souls, Vice Import, Importic i Cellule Obscure są osadzone. Nie potrzebujesz serwera, połączenia z Internetem ani pozostałych plików repozytorium.
 
 Menu automatycznie rozpoznaje uruchomienie z pliku. **Kampania solo działa offline; Bird Game 3 i Gwintforce uruchomisz w terminalu na statku; CSV Double otworzysz wewnątrz Bird Game 3, a Sudoku wewnątrz CSV Double. Kooperacja, VS oraz dołączanie do pokoju są wyszarzone.** Tryb lokalny nie otwiera WebSocketów i nie pobiera konfiguracji. Rekord minigry i kampania zapisują się w localStorage, jeżeli przeglądarka na to pozwala. Różne pliki mogą mieć odrębną pamięć: przed zmianą wydania wyeksportuj kampanię do JSON, a następnie ją zaimportuj.
 
@@ -60,7 +66,7 @@ Otwórz `http://localhost:3000`. Serwer udostępnia ten sam HTML; po udanym poł
 
 - **Sudoku — walidacja cyfr:** otwierane przyciskiem **Sudoku** wewnątrz CSV Double. Trzy poziomy plansz z jednym rozwiązaniem, cyfry 1–9, notatki, cofanie, sprawdzanie i podpowiedzi. Mysz, dotyk i klawiatura; czas zatrzymuje się przy pauzie i po ukończeniu planszy. Postęp Sudoku zapisuje się osobno w localStorage. Powrót przywraca ten sam ekran CSV Double, a rozpoczęta partia czeka na ręczne wznowienie. W aktywnym pokoju online przycisk Sudoku jest wyłączony. Szczegóły: [DESIGN-v20.md](DESIGN-v20.md).
 
-Bird Game 3 jest częścią kampanii, dostępną wyłącznie w **głównym terminalu na statku**. Rozpocznij lub kontynuuj kampanię, podejdź do niebieskiego hologramu pośrodku statku, naciśnij **E** i wybierz **Rekreacja: Bird Game 3** albo **Rekreacja: Gwintforce / wojna rekordów**. Nie ma osobnego kafelka minigry ani skrótów na paskach. Kampania zamraża się na czas rekreacji, a **Wróć do terminala** przywraca tę samą konsolę i pozycję postaci. Terminal zawiera także mapę misji, zbrojownię i zapis. Podczas walki jest niedostępny. Wyjście z kampanii do menu zapisuje postęp. Aktywny pokój multiplayer trzeba najpierw opuścić, aby zmienić tryb.
+Na zwykłej ścieżce kampanii Bird Game 3 jest dostępna w **głównym terminalu na statku**. Rozpocznij lub kontynuuj kampanię, podejdź do niebieskiego hologramu pośrodku statku, naciśnij **E** i wybierz **Rekreacja: Bird Game 3** albo **Rekreacja: Gwintforce / wojna rekordów**. Kampania zamraża się na czas rekreacji, a **Wróć do terminala** przywraca tę samą konsolę i pozycję postaci. Terminal zawiera także mapę misji, zbrojownię i zapis. Podczas walki jest niedostępny. Wyjście z kampanii do menu zapisuje postęp. Aktywny pokój multiplayer trzeba najpierw opuścić, aby zmienić tryb.
 
 ## Sterowanie i zapis
 

@@ -427,23 +427,22 @@ Object.assign(cx, {
   cardShopOpen: true,
   mode: 'panel',
   terminalPanelOpen: true,
-  cardDuelToken: null,
-  cardDuelSequence: 0,
   nearShipTerminal: () => true,
   save: () => {},
   hud: () => {},
   notify: () => {},
 });
-for (const name of [
-  'buyCampaignCard',
-  'canPlayCards',
-  'availableCardOpponents',
-  'crewAvailable',
-  'saveCardDeck',
-  'beginCardDuel',
-  'finishCardDuel',
-])
+for (const name of ['buyCampaignCard', 'canPlayCards', 'availableCardOpponents', 'crewAvailable'])
   vm.runInContext(declaration(name), cx);
+Object.assign(
+  cx,
+  cx.CardSystem.createCardTable({
+    collection: () => cx.progress.cards,
+    availableCardOpponents: cx.availableCardOpponents,
+    canPlay: cx.canPlayCards,
+    save: cx.save,
+  }),
+);
 cx.progress = clone(p);
 cx.progress.credits = 1000;
 assert(cx.buyCampaignCard('sf-bulk3'));

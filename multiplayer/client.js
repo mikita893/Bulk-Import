@@ -556,6 +556,7 @@
     const room = app.room,
       phase = app.state?.phase || room?.phase;
     const hasRoom = !!room;
+    if (hasRoom && $('arcade-console').open) $('arcade-console').close();
     $('home').hidden = hasRoom;
     $('lobby').hidden = !hasRoom || !(phase === 'lobby' || app.manualLobby);
     $('between').hidden =

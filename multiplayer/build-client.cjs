@@ -131,6 +131,6 @@ console.log(
     release.filename +
     ' (' +
     Buffer.byteLength(output) +
-    ' bytes): standalone campaign + multiplayer + Bird Game 3 + Gwintforce + CSV Double + Sudoku + Metro Import 3D + Apex Souls + Grand Theft CSV + Importic',
+    ' bytes): standalone campaign + multiplayer + Bird Game 3 + Gwintforce + CSV Double + Sudoku + Metro Import 3D + Apex Souls + Grand Theft CSV + Importic + Cellule Obscure',
 );
 console.log('GitHub Pages: ' + require('../deploy/pages/build.cjs').buildPages());

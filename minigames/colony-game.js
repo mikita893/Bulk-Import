@@ -1,9 +1,21 @@
 'use strict';
 class BulkColonyGame {
-  constructor(host, { storage, onExit, soundEnabled = () => true } = {}) {
+  constructor(
+    host,
+    {
+      storage,
+      onExit,
+      onOpenObscure,
+      exitLabel = 'Wróć do Vice Import',
+      soundEnabled = () => true,
+    } = {},
+  ) {
     this.host = host;
     this.storage = storage;
     this.onExit = onExit;
+    this.onOpenObscure = onOpenObscure;
+    this.suspended = false;
+    this.exitLabel = exitLabel;
     this.dead = false;
     this.keys = {};
     this.pointers = new Map();
@@ -30,7 +42,9 @@ class BulkColonyGame {
     } catch (e) {
       this.renderError = true;
       this.$('col-cover').innerHTML =
-        '<div><h2>Potrzebny WebGL</h2><p>Włącz akcelerację sprzętową.</p><button data-col-action="exit">Wróć do Vice Import</button></div>';
+        '<div><h2>Potrzebny WebGL</h2><p>Włącz akcelerację sprzętową.</p><button data-col-action="exit">' +
+        this.exitLabel +
+        '</button></div>';
     }
     this.ray = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
@@ -48,7 +62,7 @@ class BulkColonyGame {
     this.onKey = (e) => {
       if (
         this.dead ||
-        this.obscure ||
+        this.suspended ||
         e.ctrlKey ||
         e.metaKey ||
         e.altKey ||
@@ -94,7 +108,7 @@ class BulkColonyGame {
       if (document.hidden) this.pause();
     };
     this.onResize = () => {
-      if (!this.obscure) this.view?.resize();
+      if (!this.suspended) this.view?.resize();
     };
     this.onDown = (e) => {
       const b = e.target.closest('[data-col-hold]');
@@ -147,6 +161,20 @@ class BulkColonyGame {
   $(id) {
     return this.host.querySelector('#' + id);
   }
+  suspendForMinigame() {
+    this.suspended = true;
+    this.game.pause();
+    this.clear();
+    this.effects.stop();
+    cancelAnimationFrame(this.raf);
+  }
+  resumeFromMinigame() {
+    this.suspended = false;
+    this.last = performance.now();
+    this.view?.resize();
+    this.cover();
+    this.raf = requestAnimationFrame(this.frame);
+  }
   clear() {
     this.keys = {};
     this.pointers.clear();
@@ -184,30 +212,11 @@ class BulkColonyGame {
     };
   }
   action(kind) {
-    if (this.obscure) return;
-    if (kind === 'obscure' && this.game.progress.wins > 0) {
-      this.game.pause();
-      this.clear();
-      this.effects.stop();
-      cancelAnimationFrame(this.raf);
-      const child = document.createElement('div');
-      this.host.append(child);
-      this.obscure = new BulkObscureGame(
-        child,
-        this.storage,
-        () => {
-          this.obscure.destroy();
-          this.obscure = null;
-          this.last = performance.now();
-          this.cover();
-          this.raf = requestAnimationFrame(this.frame);
-        },
-        this.effects,
-      );
+    if (this.dead || this.suspended) return;
+    if (kind === 'obscure') {
+      if (this.game.progress.wins > 0) this.onOpenObscure?.();
       return;
     }
-
-    if (this.dead) return;
     if (kind === 'exit') {
       this.onExit?.();
       return;
@@ -474,7 +483,9 @@ class BulkColonyGame {
       box.innerHTML =
         '<div><small class="col-eyebrow">RPG 3D / KOLONIA PO DRUGIEJ STRONIE IMPORTU</small><h2>IMPORTIC</h2><h3>Kolonia Legacy</h3><p>Trafiasz pod magiczną barierę. Strażnik chce rudy, kowalka klientów, a nauczyciel punktów nauki. Wybierz jedną z trzech frakcji, odzyskaj pieczęć w ruinach i pokonaj nadzorcę kopalni.</p><p>Każdy cios kosztuje wytrzymałość. Wrogowie zapowiadają ataki czerwonym sektorem. Ruda służy do zakupów; doświadczenie daje PN do nauki siły i żywotności.</p><p class="col-tip">E: rozmowa / ruda · J: miecz · K: mocny cios · F: blok · spacja: odskok · R: mikstura · Q: zdolność frakcji · T: namierz · I: dziennik</p><button class="primary" data-col-action="start">' +
         (p.started ? '▶ KONTYNUUJ WYPRAWĘ' : '▶ WEJDŹ DO KOLONII') +
-        '</button><button data-col-action="exit">Wróć do Vice Import</button><small>Postęp zapisuje się osobno. Powrót do miasta zachowuje jego misję i pojazd.</small></div>';
+        '</button><button data-col-action="exit">' +
+        this.exitLabel +
+        '</button><small>Postęp zapisuje się osobno. Powrót do miasta zachowuje jego misję i pojazd.</small></div>';
       return;
     }
     const dead = state === 'dead',
@@ -507,7 +518,9 @@ class BulkColonyGame {
       (p.wins > 0
         ? '<button data-col-action="obscure">Cellule Obscure: Expédition #REF!</button>'
         : '') +
-      '<button data-col-action="exit">Wróć do Vice Import</button></div>';
+      '<button data-col-action="exit">' +
+      this.exitLabel +
+      '</button></div>';
   }
   hud() {
     const g = this.game,
@@ -581,7 +594,7 @@ class BulkColonyGame {
     p.restore();
   }
   frame(now) {
-    if (this.dead || this.obscure) return;
+    if (this.dead || this.suspended) return;
     this.raf = requestAnimationFrame(this.frame);
     const dt = Math.min(0.1, Math.max(0, (now - this.last) / 1000));
     this.last = now;
@@ -626,7 +639,6 @@ class BulkColonyGame {
   }
   destroy() {
     if (this.dead) return;
-    this.obscure?.destroy();
     this.persist();
     this.dead = true;
     cancelAnimationFrame(this.raf);

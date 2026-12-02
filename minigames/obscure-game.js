@@ -1,11 +1,14 @@
 'use strict';
 // A self-contained turn-based expedition; only cleared encounters are persisted.
 class BulkObscureGame {
-  constructor(host, storage, onExit, effects) {
+  constructor(
+    host,
+    { storage, onExit, soundEnabled = () => true, exitLabel = 'Wróć do Importic' } = {},
+  ) {
     this.host = host;
     this.storage = storage;
     this.onExit = onExit;
-    this.effects = effects;
+    this.effects = new BulkEffects.Effects({ enabled: soundEnabled });
     this.stage = 0;
     this.dead = false;
     this.paused = false;
@@ -20,7 +23,9 @@ class BulkObscureGame {
       'Malarka Formuł · Madame #REF!',
     ];
     host.innerHTML =
-      '<section class="obscure"><header><small>POZA BARIERĄ LEGACY</small><h1>Cellule Obscure</h1><h2>Expédition #REF!</h2><p>Każdej nocy Malarka usuwa jeden wiersz świata. Wasza ekspedycja nie ma zamiaru zostać pustą komórką.</p></header><canvas width="1000" height="420" aria-label="Ekspedycja przed monolitem pośród złotych ruin"></canvas><div class="ob-status" role="status"></div><div class="ob-timing"><i></i><b></b></div><nav></nav><footer><button data-ob="pause">Pauza / wznów</button><button data-ob="exit">Wróć do Importic</button></footer></section>';
+      '<section class="obscure"><header><small>POZA BARIERĄ LEGACY</small><h1>Cellule Obscure</h1><h2>Expédition #REF!</h2><p>Każdej nocy Malarka usuwa jeden wiersz świata. Wasza ekspedycja nie ma zamiaru zostać pustą komórką.</p></header><canvas width="1000" height="420" aria-label="Ekspedycja przed monolitem pośród złotych ruin"></canvas><div class="ob-status" role="status"></div><div class="ob-timing"><i></i><b></b></div><nav></nav><footer><button data-ob="pause">Pauza / wznów</button><button data-ob="exit">' +
+      exitLabel +
+      '</button></footer></section>';
     this.canvas = host.querySelector('canvas');
     this.ctx = this.canvas.getContext('2d');
     this.status = host.querySelector('.ob-status');
@@ -287,14 +292,15 @@ class BulkObscureGame {
     this.raf = requestAnimationFrame(this.frame);
   }
   destroy() {
+    if (this.dead) return;
     this.dead = true;
     cancelAnimationFrame(this.raf);
-    this.effects.stop();
+    this.effects.destroy();
     this.host.removeEventListener('click', this.click);
     window.removeEventListener('keydown', this.key);
     window.removeEventListener('blur', this.blur);
     document.removeEventListener('visibilitychange', this.hidden);
-    this.host.remove();
+    this.host.replaceChildren();
   }
 }
 if (typeof window !== 'undefined') window.BulkObscureGame = BulkObscureGame;

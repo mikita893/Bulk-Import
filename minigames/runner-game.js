@@ -1,9 +1,13 @@
 'use strict';
 class BulkRunnerGame {
-  constructor(host, { storage, onExit, onComplete, soundEnabled = () => true } = {}) {
+  constructor(
+    host,
+    { storage, onExit, onComplete, exitLabel = 'Wróć do Sudoku', soundEnabled = () => true } = {},
+  ) {
     this.host = host;
     this.storage = storage;
     this.onExit = onExit;
+    this.exitLabel = exitLabel;
     this.onComplete = onComplete;
     this.suspended = false;
     this.completionTimer = null;
@@ -25,7 +29,9 @@ class BulkRunnerGame {
       this.view = new BulkRunnerRenderer(host.querySelector('#runner-world'));
     } catch (e) {
       host.querySelector('#runner-cover').innerHTML =
-        '<div><h2>Potrzebny WebGL</h2><p>Włącz akcelerację sprzętową w przeglądarce.</p><button data-run-action="exit">Wróć do Sudoku</button></div>';
+        '<div><h2>Potrzebny WebGL</h2><p>Włącz akcelerację sprzętową w przeglądarce.</p><button data-run-action="exit">' +
+        this.exitLabel +
+        '</button></div>';
       this.renderError = true;
     }
     this.onClick = (e) => {
@@ -225,7 +231,9 @@ class BulkRunnerGame {
         ? '<button data-run-action="souls">⚔ APEX SOULS · ODBLOKOWANE</button>'
         : '') +
       (won || checkpoint > 0 ? '<button data-run-action="fresh">Nowy bieg od 0 m</button>' : '') +
-      '<button data-run-action="exit">Wróć do ukończonego Sudoku</button><small>Checkpointy co 5000 m odnawiają życie. Rekord i odblokowanie zapisują się w tej przeglądarce.</small></div>';
+      '<button data-run-action="exit">' +
+      this.exitLabel +
+      '</button><small>Checkpointy co 5000 m odnawiają życie. Rekord i odblokowanie zapisują się w tej przeglądarce.</small></div>';
   }
   suspendForMinigame() {
     if (this.dead || this.suspended) return;

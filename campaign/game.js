@@ -3,9 +3,7 @@ const campaignStorage = window.parent.BulkUnified?.storage || localStorage;
 const CardSystem = window.parent.BulkCards;
 let shellSuspended = false,
   terminalPanelOpen = false,
-  cardShopOpen = false,
-  cardDuelToken = null,
-  cardDuelSequence = 0;
+  cardShopOpen = false;
 const SHIP_TERMINAL = Object.freeze({ x: 0, z: -8, radius: 3.6 });
 const $ = (id) => document.getElementById(id),
   SAVE_KEY = 'bulk-import-omega-3d-v10',
@@ -884,7 +882,7 @@ function restore(d) {
   progress = d.progress;
   progress.nullStory ??= freshNullStory();
   progress.cards = CardSystem.normalizeCardCollection(progress.cards);
-  cardDuelToken = null;
+  cardTable.cancelCardDuel();
   pendingWave = 0;
   run = d.active
     ? { ...d.active.run, ...(d.active.run.excel ? { excel: { ...d.active.run.excel } } : {}) }
@@ -4525,48 +4523,12 @@ function canPlayCards() {
 function availableCardOpponents() {
   return [...(crewAvailable(0) ? ['vael'] : []), ...(crewAvailable(1) ? ['syra'] : []), 'excel'];
 }
-function saveCardDeck(deck) {
-  if (
-    !canPlayCards() ||
-    cardDuelToken !== null ||
-    !CardSystem.validCardDeck(deck, progress.cards.owned)
-  )
-    return false;
-  progress.cards.deck = [...deck];
-  save();
-  return true;
-}
-function beginCardDuel(opponent) {
-  if (!canPlayCards() || cardDuelToken !== null || !availableCardOpponents().includes(opponent))
-    return null;
-  const token = ++cardDuelSequence;
-  cardDuelToken = { token, opponent };
-  return token;
-}
-function finishCardDuel(token, winner) {
-  if (
-    !cardDuelToken ||
-    cardDuelToken.token !== token ||
-    !canPlayCards() ||
-    !['player', 'ai', 'draw'].includes(winner)
-  )
-    return null;
-  const { opponent } = cardDuelToken;
-  cardDuelToken = null;
-  let reward = null;
-  if (winner === 'player') {
-    const cards = progress.cards;
-    cards.wins[opponent] = Math.min(999999, cards.wins[opponent] + 1);
-    if (!cards.claimed.includes(opponent)) {
-      cards.claimed.push(opponent);
-      const id = CardSystem.CARD_OPPONENTS[opponent].prize;
-      if (!cards.owned.includes(id)) cards.owned.push(id);
-      reward = CardSystem.CARD_CATALOG[id].name;
-    }
-  }
-  save();
-  return { winner, reward };
-}
+const cardTable = CardSystem.createCardTable({
+  collection: () => progress.cards,
+  availableCardOpponents,
+  canPlay: canPlayCards,
+  save,
+});
 
 // v8: permanent crew departure and a single, persistent named enemy encounter.
 // Insert before final bootstrap, then call installBetrayalTypes() once.
@@ -4973,11 +4935,7 @@ function mapMenu() {
   if (pendingWave) {
     $('panel-body').innerHTML =
       '<p>Jesteś na statku między żniwami. Dokończ bieżącą operację, aby wybrać następną misję.</p>';
-    button(
-      '▶ ' + MISSIONS[run.mission].name + ' / żniwa ' + pendingWave,
-      resumeHarvest,
-      'primary',
-    );
+    button('▶ ' + MISSIONS[run.mission].name + ' / żniwa ' + pendingWave, resumeHarvest, 'primary');
   } else {
     $('panel-body').innerHTML =
       '<p>Siedem operacji prowadzi do <b>ósmego rozdziału: ostatniego pojedynku z Excelem.</b> Finał to jeden boss bez przerw na żniwa. Marc Benioff pojawi się z ratunkowym deploymentem. Wcześniejsze misje można powtarzać po kredyty na ulepszenia.</p>';
@@ -6617,16 +6575,7 @@ window.BulkCampaign = Object.freeze({
   },
   save,
   canPlayCards,
-  availableCardOpponents,
-  saveCardDeck,
-  beginCardDuel,
-  finishCardDuel,
-  getCardCollection() {
-    return CardSystem.normalizeCardCollection(progress.cards);
-  },
-  cancelCardDuel() {
-    cardDuelToken = null;
-  },
+  ...cardTable,
   canPlayBird() {
     return active && terminalPanelOpen && mode === 'panel' && nearShipTerminal();
   },

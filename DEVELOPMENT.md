@@ -1,6 +1,6 @@
 # Czytelne źródła Bulk Import
 
-Ta gałąź, `dev/readable-source`, zawiera tę samą grę v30 co `feature/bulk-import-unified-v13`, z sformatowanymi własnymi źródłami i dodatkową dokumentacją. Wygenerowany plik HTML pozostaje samodzielny; większa liczba białych znaków nie zmienia mechanik. Biblioteka Three.js i historyczne HTML nie są formatowane.
+Ta gałąź, `dev/readable-source`, zawiera tę samą grę v31 co `feature/bulk-import-unified-v13`, z sformatowanymi własnymi źródłami i dodatkową dokumentacją. Wygenerowany plik HTML pozostaje samodzielny; większa liczba białych znaków nie zmienia mechanik. Biblioteka Three.js i historyczne HTML nie są formatowane.
 
 ## Pierwsze uruchomienie
 
@@ -12,7 +12,7 @@ npm run build:client
 npm start
 ```
 
-Otwórz http://localhost:3000. Sam `Bulk-Import-v30.html` można też otworzyć lokalnie z dysku. Wtedy multiplayer jest wyszarzony. Minigry otwiera się w kampanii przez terminal przy hologramie (E). Nie dodawaj osobnych wejść w menu głównym.
+Otwórz http://localhost:3000. Sam `Bulk-Import-v31.html` można też otworzyć lokalnie z dysku. Wtedy multiplayer jest wyszarzony. Minigry otwiera się w kampanii przez terminal przy hologramie (E). Bezpośredni wybór gier obsługuje konsola chroniona hasłem w menu głównym.
 
 ## Mapa modułów
 
@@ -229,3 +229,9 @@ Teksty i katalog nagrań pochodzą z `campaign/null-dialogues.js`. Reguły odblo
 `omega-hazards.js` używa tych samych prostokątów osłon co ruch po mapie. Ściana ma zapamiętany kierunek i bada przecięcie odcinka między krokami symulacji. Runda Bird Game dysponuje dwunastoma CSV, także podczas kradzieży i odradzania botów.
 
 `npm test` sprawdza reguły i rozgałęzienia. `npm run test:null:browser` uruchamia z pojedynczego HTML dialogi, zdarzenie, trzy wyprawy, eksport stanu i odtworzenie w trakcie misji, zakończenia i powrót na statek. `npm run test:pages` sprawdza stronę statyczną i pobieranie pliku.
+
+## v31 — Konsola gier
+
+Katalog w `multiplayer/unified.js` wiąże tytuł gry, jej zwykłego rodzica, warunek wejścia i konstruktor ekranu. Kampania i konsola korzystają z tych samych konstruktorów. Stos otwartych gier wyznacza cel powrotu oraz odpowiada za pauzę, wznowienie i zwolnienie zasobów. Obie drogi do Gwintforce używają `BulkCards.createCardTable`. Kolekcja konsoli ma klucz `bulk-import-aboba-cards-v1`.
+
+`node tests/console-browser.cjs` sprawdza hasło, wszystkie pozycje, zagnieżdżanie gier, pobrany HTML, publiczny tryb solo oraz pokoje kooperacji i VS.

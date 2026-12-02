@@ -1,5 +1,6 @@
 # Bulk Import: zasady wspólnego wydania
 
+- W v31 konsola w menu głównym udostępnia bezpośredni wybór gier po wpisaniu hasła. Poniższe reguły zagnieżdżania dotyczą zwykłej ścieżki kampanii. Nowe gry rejestruj też w katalogu konsoli w `multiplayer/unified.js`.
 - Rozwijaj jedną grę ze wspólnym menu kampanii solo, kooperacji i VS; minigry umieszczaj wewnątrz kampanii.
 - Bird Game 3 jest minigrą w głównym terminalu na statku kampanii, otwieranym z bliska klawiszem E. Nie dodawaj jej jako osobnego trybu, kafelka ani skrótu w menu startowym lub na paskach narzędzi.
 - Po każdej zmianie gry zwiększ główny numer wersji w `package.json` i wygeneruj przez `npm run build:client` nowy `Bulk-Import-vN.html`. Zachowuj wcześniejsze pliki wydań.
