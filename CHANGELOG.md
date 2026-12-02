@@ -2,6 +2,14 @@
 
 Historia zmian gry. Każde nowe wydanie otrzymuje osobny wpis na początku tego pliku, z datą, nazwą HTML, nowymi funkcjami, poprawkami i informacją o zgodności zapisów.
 
+## v31.0.0 — 2026-12-02
+
+[Bulk-Import-v31.html](Bulk-Import-v31.html) · [Graj na GitHub Pages](https://mikita893.github.io/Bulk-Import/)
+
+- Konsola w menu głównym po wpisaniu tajnego hasła otwiera kampanię i każdą z dziewięciu minigier. Na serwerze pozwala też utworzyć pokój kooperacji lub VS.
+- Wyjście z gry uruchomionej bezpośrednio prowadzi do listy gier. W minigrach otwartych po drodze można wrócić do poprzedniej rozgrywki.
+- Dotychczasowe zapisy i rekordy są zgodne. Wejście skrótem nie zalicza wcześniejszych gier. Gwintforce w konsoli zapisuje osobną kolekcję kart.
+
 ## v30.0.0 — 2026-12-01
 
 [Bulk-Import-v30.html](Bulk-Import-v30.html) · [Graj na GitHub Pages](https://mikita893.github.io/Bulk-Import/)

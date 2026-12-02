@@ -1,10 +1,11 @@
 'use strict';
 
-// The campaign owns cards and rewards. This screen only owns the current duel.
+// The table owns the collection and rewards. This screen runs the current duel.
 class BulkCardGame {
-  constructor(host, campaign) {
+  constructor(host, table, collectionHint = 'Zakupy zrobisz w zbrojowni na statku.') {
     this.host = host;
-    this.campaign = campaign;
+    this.table = table;
+    this.collectionHint = collectionHint;
     this.rules = window.BulkCards;
     this.dead = false;
     this.match = null;
@@ -15,7 +16,7 @@ class BulkCardGame {
     this.renderLobby();
   }
   refreshCollection() {
-    this.collection = this.campaign.getCardCollection();
+    this.collection = this.table.getCardCollection();
     this.draft = [...this.collection.deck];
   }
   card(instance, options = {}) {
@@ -34,14 +35,14 @@ class BulkCardGame {
   renderLobby(message = '') {
     if(this.dead)return;
     const R=this.rules, valid=R.validCardDeck(this.draft,this.collection.owned);
-    this.host.innerHTML=/* HTML */ `<section class="gw-page">${this.header()}<div class="gw-message" role="status">${message || 'Załoga rozłożyła karty. Tym razem „relacja many-to-many” to nie romans.'}</div><div class="gw-opponents">${this.campaign.availableCardOpponents().map(id=>{const o=R.CARD_OPPONENTS[id];return /* HTML */ `<article>${BulkCardArt.markup(id==='vael'?'prize-vael':id==='syra'?'prize-syra':'xl-hero','gw-avatar')}<h2>${o.name}</h2><small>${o.title} · ${['','Rekrut','Taktyk','Ekspert'][o.level]}</small><p>„${o.quote}”</p><p>Wygrane: ${this.collection.wins[id]} · ${this.collection.claimed.includes(id)?'Nagroda odebrana': 'Pierwsza wygrana: '+R.CARD_CATALOG[o.prize].name}</p><button data-rival="${id}" class="primary">Rozdaj karty</button></article>`;}).join('')}</div><details class="gw-builder" ${message?'open':''}><summary>Moja kolekcja i talia · ${this.collection.owned.length} kart · ${this.draft.length}/24 w talii</summary><p>Klikaj karty, aby dodać je do talii lub usunąć. Złota obwódka oznacza wybraną kartę. Zakupy zrobisz w zbrojowni na statku.</p><div class="gw-collection">${this.collection.owned.map(id=>this.card(id,{selected:this.draft.includes(id),attrs:`data-deck="${id}" aria-pressed="${this.draft.includes(id)}"`})).join('')}</div><div class="gw-builder-actions"><button id="gw-save-deck" class="primary" ${valid?'':'disabled'}>Zapisz talię (${this.draft.length} kart)</button><span>${valid?'Talia poprawna. Zapisz zmiany przed pojedynkiem.':'Wymagane 16–24 kart, w tym minimum 12 jednostek.'}</span></div></details>${this.rulesHTML()}</section>`;
+    this.host.innerHTML=/* HTML */ `<section class="gw-page">${this.header()}<div class="gw-message" role="status">${message || 'Załoga rozłożyła karty. Tym razem „relacja many-to-many” to nie romans.'}</div><div class="gw-opponents">${this.table.availableCardOpponents().map(id=>{const o=R.CARD_OPPONENTS[id];return /* HTML */ `<article>${BulkCardArt.markup(id==='vael'?'prize-vael':id==='syra'?'prize-syra':'xl-hero','gw-avatar')}<h2>${o.name}</h2><small>${o.title} · ${['','Rekrut','Taktyk','Ekspert'][o.level]}</small><p>„${o.quote}”</p><p>Wygrane: ${this.collection.wins[id]} · ${this.collection.claimed.includes(id)?'Nagroda odebrana': 'Pierwsza wygrana: '+R.CARD_CATALOG[o.prize].name}</p><button data-rival="${id}" class="primary">Rozdaj karty</button></article>`;}).join('')}</div><details class="gw-builder" ${message?'open':''}><summary>Moja kolekcja i talia · ${this.collection.owned.length} kart · ${this.draft.length}/24 w talii</summary><p>Klikaj karty, aby dodać je do talii lub usunąć. Złota obwódka oznacza wybraną kartę. ${this.collectionHint}</p><div class="gw-collection">${this.collection.owned.map(id=>this.card(id,{selected:this.draft.includes(id),attrs:`data-deck="${id}" aria-pressed="${this.draft.includes(id)}"`})).join('')}</div><div class="gw-builder-actions"><button id="gw-save-deck" class="primary" ${valid?'':'disabled'}>Zapisz talię (${this.draft.length} kart)</button><span>${valid?'Talia poprawna. Zapisz zmiany przed pojedynkiem.':'Wymagane 16–24 kart, w tym minimum 12 jednostek.'}</span></div></details>${this.rulesHTML()}</section>`;
     for(const b of this.host.querySelectorAll('[data-rival]'))b.onclick=()=>this.start(b.dataset.rival);
     for(const b of this.host.querySelectorAll('[data-deck]'))b.onclick=()=>{const id=b.dataset.deck;this.draft=this.draft.includes(id)?this.draft.filter(x=>x!==id):[...this.draft,id];this.renderLobby('Edycja talii. Pojedynek używa ostatnio zapisanej talii.');};
-    this.host.querySelector('#gw-save-deck').onclick=()=>{if(this.campaign.saveCardDeck(this.draft)){this.refreshCollection();this.renderLobby('Talia zapisana razem z kampanią.');}};
+    this.host.querySelector('#gw-save-deck').onclick=()=>{if(this.table.saveCardDeck(this.draft)){this.refreshCollection();this.renderLobby('Talia zapisana.');}};
   }
   start(opponent) {
     if(this.dead)return;
-    const token=this.campaign.beginCardDuel(opponent);
+    const token=this.table.beginCardDuel(opponent);
     if(token===null)return;
     this.token=token;
     this.match=this.rules.newCardMatch(this.collection.deck,opponent,Date.now());
@@ -66,7 +67,7 @@ class BulkCardGame {
     if(this.dead)return;
     clearTimeout(this.timer);this.timer=null;
     const R=this.rules,s=this.match,o=R.CARD_OPPONENTS[s.opponent];
-    if(s.phase==='finished'&&this.token!==null){this.result=this.campaign.finishCardDuel(this.token,s.winner);this.token=null;}
+    if(s.phase==='finished'&&this.token!==null){this.result=this.table.finishCardDuel(this.token,s.winner);this.token=null;}
     const legal=this.actions(), selected=s.hands.player.find(u=>u.uid===this.selected),c=selected&&R.CARD_CATALOG[selected.card];
     const medicTargets=c?.ability==='medic'?legal.filter(a=>a.target!==undefined):[];
     let prompt=s.phase==='playing'?(s.turn==='ai'?o.name+' analizuje arkusz…':s.passed.ai?'Przeciwnik spasował. Możesz grać dalej lub zakończyć rundę.':'Twój ruch: wybierz kartę albo spasuj.'):s.phase==='round-end'?'Koniec rundy. Nie marnuj kart — przechodzą do kolejnej.':s.winner==='player'?'Wygrywasz! Arkusz nie przewidział takiej formuły.':s.winner==='draw'?'Remis. Obie strony zgłosiły ten sam External ID.':'Przegrywasz partię. To dobry moment na backup strategii.';
@@ -79,9 +80,9 @@ class BulkCardGame {
     const special=this.host.querySelector('#gw-special');if(special)special.onclick=()=>this.play(legal.find(a=>a.row===null));
     this.host.querySelector('#gw-pass').onclick=()=>this.play({type:'pass'});
     this.host.querySelector('#gw-next').onclick=()=>{R.nextCardRound(s);this.selected=null;this.renderMatch();};
-    this.host.querySelector('#gw-lobby').onclick=()=>{this.campaign.cancelCardDuel();this.token=null;this.match=null;clearTimeout(this.timer);this.refreshCollection();this.renderLobby();};
+    this.host.querySelector('#gw-lobby').onclick=()=>{this.table.cancelCardDuel();this.token=null;this.match=null;clearTimeout(this.timer);this.refreshCollection();this.renderLobby();};
     if(s.phase==='playing'&&s.turn==='ai')this.timer=setTimeout(()=>{if(this.dead)return;R.applyCardMove(s,'ai',R.chooseCardAI(s));this.renderMatch();},650);
   }
-  destroy() { this.dead=true;clearTimeout(this.timer);this.campaign.cancelCardDuel();this.host.replaceChildren(); }
+  destroy() { this.dead=true;clearTimeout(this.timer);this.table.cancelCardDuel();this.host.replaceChildren(); }
 }
 if(typeof window!=='undefined')window.BulkCardGame=BulkCardGame;

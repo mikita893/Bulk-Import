@@ -1,11 +1,11 @@
 'use strict';
 // A self-contained turn-based expedition; only cleared encounters are persisted.
 class BulkObscureGame {
- constructor(host,storage,onExit,effects){
-  this.host=host;this.storage=storage;this.onExit=onExit;this.effects=effects;this.stage=0;this.dead=false;this.paused=false;
+ constructor(host,{storage,onExit,soundEnabled=()=>true,exitLabel='Wróć do Importic'}={}){
+  this.host=host;this.storage=storage;this.onExit=onExit;this.effects=new BulkEffects.Effects({enabled:soundEnabled});this.stage=0;this.dead=false;this.paused=false;
   try{const p=JSON.parse(storage.getItem('bulk-import-cellule-v1'));if(p?.version===1&&Number.isInteger(p.stage)&&p.stage>=0&&p.stage<=3)this.stage=p.stage;}catch(e){}
   this.names=['Strażnik Pustej Komórki','Duplikat w Złotej Masce','Malarka Formuł · Madame #REF!'];
-  host.innerHTML='<section class="obscure"><header><small>POZA BARIERĄ LEGACY</small><h1>Cellule Obscure</h1><h2>Expédition #REF!</h2><p>Każdej nocy Malarka usuwa jeden wiersz świata. Wasza ekspedycja nie ma zamiaru zostać pustą komórką.</p></header><canvas width="1000" height="420" aria-label="Ekspedycja przed monolitem pośród złotych ruin"></canvas><div class="ob-status" role="status"></div><div class="ob-timing"><i></i><b></b></div><nav></nav><footer><button data-ob="pause">Pauza / wznów</button><button data-ob="exit">Wróć do Importic</button></footer></section>';
+  host.innerHTML='<section class="obscure"><header><small>POZA BARIERĄ LEGACY</small><h1>Cellule Obscure</h1><h2>Expédition #REF!</h2><p>Każdej nocy Malarka usuwa jeden wiersz świata. Wasza ekspedycja nie ma zamiaru zostać pustą komórką.</p></header><canvas width="1000" height="420" aria-label="Ekspedycja przed monolitem pośród złotych ruin"></canvas><div class="ob-status" role="status"></div><div class="ob-timing"><i></i><b></b></div><nav></nav><footer><button data-ob="pause">Pauza / wznów</button><button data-ob="exit">'+exitLabel+'</button></footer></section>';
   this.canvas=host.querySelector('canvas');this.ctx=this.canvas.getContext('2d');this.status=host.querySelector('.ob-status');this.nav=host.querySelector('nav');this.bar=host.querySelector('.ob-timing');
   this.click=e=>{const b=e.target.closest('[data-ob]');if(b)this.action(b.dataset.ob);};host.addEventListener('click',this.click);
   this.key=e=>{if(e.repeat)return;if(e.code==='Space'){e.preventDefault();this.action('parry');}if(e.code==='KeyP')this.action('pause');};window.addEventListener('keydown',this.key);
@@ -51,6 +51,6 @@ class BulkObscureGame {
   this.bar.hidden=this.phase!=='enemy';this.bar.querySelector('i').style.left=Math.min(100,this.time/1.2*100)+'%';
  }
  frame(now){if(this.dead)return;this.tick(Math.min(.05,(now-this.last)/1000));this.last=now;this.draw();this.raf=requestAnimationFrame(this.frame);}
- destroy(){this.dead=true;cancelAnimationFrame(this.raf);this.effects.stop();this.host.removeEventListener('click',this.click);window.removeEventListener('keydown',this.key);window.removeEventListener('blur',this.blur);document.removeEventListener('visibilitychange',this.hidden);this.host.remove();}
+ destroy(){if(this.dead)return;this.dead=true;cancelAnimationFrame(this.raf);this.effects.destroy();this.host.removeEventListener('click',this.click);window.removeEventListener('keydown',this.key);window.removeEventListener('blur',this.blur);document.removeEventListener('visibilitychange',this.hidden);this.host.replaceChildren();}
 }
 if(typeof window!=='undefined')window.BulkObscureGame=BulkObscureGame;

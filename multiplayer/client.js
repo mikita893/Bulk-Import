@@ -75,6 +75,7 @@ function handleMessage(data){
 }
 function processEvents(events){if(!Array.isArray(events))return;for(const event of events){if(typeof event.id==='number'&&event.id<=app.lastEventId)continue;if(typeof event.id==='number')app.lastEventId=event.id;if(typeof event.text==='string'){text('radio',event.text);notice(event.text);if(/MARC|ZWIASTUN|EXCEL|ZWYCIĘ|WYGR|DUPLICATE|URATOW|POKON/i.test(event.text)){toast(event.text.length>105?event.text.slice(0,102)+'…':event.text);sound(620,.1,'triangle',.015)}}}}
 function showPanels(){const room=app.room,phase=app.state?.phase||room?.phase;const hasRoom=!!room;
+ if(hasRoom&&$('arcade-console').open)$('arcade-console').close();
  $('home').hidden=hasRoom;$('lobby').hidden=!hasRoom||!(phase==='lobby'||app.manualLobby);$('between').hidden=!hasRoom||app.manualLobby||!['intermission','finished'].includes(phase);$('help').hidden=!app.help;$('live-actions').hidden=!hasRoom;$('room-menu').hidden=!hasRoom;
  if(hasRoom&&['intermission','finished'].includes(phase))renderBetween();
 }

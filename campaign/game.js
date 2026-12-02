@@ -4,7 +4,7 @@
 'use strict';
 const campaignStorage=window.parent.BulkUnified?.storage||localStorage;
 const CardSystem=window.parent.BulkCards;
-let shellSuspended=false,terminalPanelOpen=false,cardShopOpen=false,cardDuelToken=null,cardDuelSequence=0;
+let shellSuspended=false,terminalPanelOpen=false,cardShopOpen=false;
 const SHIP_TERMINAL=Object.freeze({x:0,z:-8,radius:3.6});
 const $=id=>document.getElementById(id),SAVE_KEY='bulk-import-omega-3d-v10',VERSION=10;
 const JOKES=['„W kosmosie nikt nie usłyszy twojego INVALID_FIELD.”','Żniwiarz: „Mam licencję Enterprise. Ty masz tylko życie.”','Syra: „To nie romans. To relacja many-to-one. Za twoją zgodą.”','Vael: „Naszą cywilizację zgubił import z wyłączonym backupem.”','„Włącz reguły duplikatów. Jeden Zwiastun w zupełności wystarczy.”','Żniwiarz: „Ten arkusz ma tylko 47 zakładek. Prawie jak baza danych!”','„Governor limits? Ja wolę limit Żniwiarzy: zero.”','Syra: „Chemia między nami? Status: Successfully Upserted.”','„Nie strzelaj w produkcję. Chyba że produkcja sprzedaje Excela.”','Zbieracz: „RODO? Ja zbieram tylko publiczne profile… i planety.”','„Data Loader nie pyta, czy jesteś gotowy. Pyta o separator.”','„Zwiastun ma 1200 HP i zero pokory. Jak konsultant po certyfikacji.”','„Żniwiarze wysłali ofertę w XLSX. Kwarantanna załącznika trwa.”','„Apex Predator? Raczej Apex CPU time limit exceeded.”','„Miłość to jedyny obiekt, na którym nie robimy hard delete.”','„Import udany. Błędne rekordy: cała galaktyka.”','„Zapisałem backup jako final_final_NAPRAWDE_ostateczny.csv.”','„Zwiastun: PRZEJMUJĘ KONTROLĘ. Admin: insufficient privileges.”','„401 Unauthorized. Nawet inwazja potrzebuje permission seta.”','„Validation Rule: ISBLANK(Sumienie) && ISPICKVAL(Rasa, Żniwiarz).”'];
@@ -70,7 +70,7 @@ function readSave(key=SAVE_KEY){try{let r=campaignStorage.getItem(key);if(!r)ret
 function notify(t){$('notice').textContent=t;noticeTime=6;voiceNotice(t);}
 function wipeCombat(){clearOmegaHazards();resetCombatAnimation();refillZipsert();clearExcelVisuals();combatWarnings.length=0;clearVisuals();combo=comboTime=overdrive=dodgeCooldown=dashTime=0;enemies=[];bullets=[];hostile=[];drops=[];particles=[];pulses=[];keys={};mouse.down=mouse.right=false;shotClock=massCooldown=relayCooldown=inv=0;qte=null;shake=muzzle=0;$('boss-hud').style.display='none'}
 // Validate incoming capacities before replacing current state; older saves gain optional cards.
-function restore(d){if(!validSaveSnapshot(d))throw Error('Niepoprawny zapis');active=true;wipeCombat();progress=d.progress;progress.nullStory??=freshNullStory();progress.cards=CardSystem.normalizeCardCollection(progress.cards);cardDuelToken=null;pendingWave=0;run=d.active?{...d.active.run,...(d.active.run.excel?{excel:{...d.active.run.excel}}:{})}:null;if(d.active){let a=d.active;player={...a.player};pendingWave=Number.isInteger(d.pendingWave)&&d.pendingWave>1&&d.pendingWave<=MISSIONS[run.mission].waves?d.pendingWave:0;buildEnvironment(pendingWave?'hub':'combat');enemies=a.enemies.map(e=>({...e,...(e.type==='boss'&&run.mission===3&&e.maxHp===260?{maxHp:410,hp:410*e.hp/260}:{}),castTime:0,t:Math.max(.8,e.t),specialTimer:Math.max(2,e.specialTimer??2),model:makeEnemy(e)}));bullets=a.bullets.map(b=>({...b,model:projectile(b,false)}));hostile=a.hostile.map(b=>({...b,model:projectile(b,true)}));drops=a.drops.map(b=>({...b,model:dropModel(b)}));medkits=a.medkits.map(m=>({...m}));syncMedkits();massCooldown=a.massCooldown;relayCooldown=a.relayCooldown;indo=a.indo;overdrive=Math.max(0,Math.min(6,a.overdrive||0));dodgeCooldown=Math.max(0,Math.min(2.5,a.dodgeCooldown||0));combo=Math.max(0,a.combo||0);comboTime=Math.max(0,Math.min(4,a.comboTime||0));flowDashCharges=a.flowDashCharges;flowDashRecharge=a.flowDashRecharge;mode=pendingWave?'break':'combat'}else{player=defensePlayer(0,8);buildEnvironment('hub');mode='hub'}reconcileBetrayalsAfterRestore();if(isExcelMission())showMarcSupport(run.excel);closePanel(false);cameraSnap();hud();save();if(pendingWave)breakMenu();notify('Progres wczytany. Żniwiarze też próbowali cofnąć zmiany — bez backupu.')}
+function restore(d){if(!validSaveSnapshot(d))throw Error('Niepoprawny zapis');active=true;wipeCombat();progress=d.progress;progress.nullStory??=freshNullStory();progress.cards=CardSystem.normalizeCardCollection(progress.cards);cardTable.cancelCardDuel();pendingWave=0;run=d.active?{...d.active.run,...(d.active.run.excel?{excel:{...d.active.run.excel}}:{})}:null;if(d.active){let a=d.active;player={...a.player};pendingWave=Number.isInteger(d.pendingWave)&&d.pendingWave>1&&d.pendingWave<=MISSIONS[run.mission].waves?d.pendingWave:0;buildEnvironment(pendingWave?'hub':'combat');enemies=a.enemies.map(e=>({...e,...(e.type==='boss'&&run.mission===3&&e.maxHp===260?{maxHp:410,hp:410*e.hp/260}:{}),castTime:0,t:Math.max(.8,e.t),specialTimer:Math.max(2,e.specialTimer??2),model:makeEnemy(e)}));bullets=a.bullets.map(b=>({...b,model:projectile(b,false)}));hostile=a.hostile.map(b=>({...b,model:projectile(b,true)}));drops=a.drops.map(b=>({...b,model:dropModel(b)}));medkits=a.medkits.map(m=>({...m}));syncMedkits();massCooldown=a.massCooldown;relayCooldown=a.relayCooldown;indo=a.indo;overdrive=Math.max(0,Math.min(6,a.overdrive||0));dodgeCooldown=Math.max(0,Math.min(2.5,a.dodgeCooldown||0));combo=Math.max(0,a.combo||0);comboTime=Math.max(0,Math.min(4,a.comboTime||0));flowDashCharges=a.flowDashCharges;flowDashRecharge=a.flowDashRecharge;mode=pendingWave?'break':'combat'}else{player=defensePlayer(0,8);buildEnvironment('hub');mode='hub'}reconcileBetrayalsAfterRestore();if(isExcelMission())showMarcSupport(run.excel);closePanel(false);cameraSnap();hud();save();if(pendingWave)breakMenu();notify('Progres wczytany. Żniwiarze też próbowali cofnąć zmiany — bez backupu.')}
 
 function newCampaign(){active=true;progress=fresh();run=null;pendingWave=0;wipeCombat();player=defensePlayer(0,8);camYaw=0;camZoom=1;buildEnvironment('hub');mode='hub';closePanel(false);hud();save();notify('Podejdź do głównego hologramu: E · terminal z misjami i rekreacją. M — misje · U — broń · F — załoga.')}
 function openPanel(title,tag,body='',back=null){dubbing.stop();terminalPanelOpen=false;cardShopOpen=false;returnMode=mode;mode='panel';keys={};mouse.down=mouse.right=false;$('panel').classList.remove('intro');$('panel').style.display='flex';$('panel-title').textContent=title;$('panel-tag').textContent=tag;$('panel-body').innerHTML=body;$('panel-actions').replaceChildren();modalBack=back}
@@ -531,23 +531,12 @@ function buyCampaignCard(id){
 }
 function canPlayCards(){return active&&terminalPanelOpen&&mode==='panel'&&nearShipTerminal();}
 function availableCardOpponents(){return [...(crewAvailable(0)?['vael']:[]),...(crewAvailable(1)?['syra']:[]),'excel'];}
-function saveCardDeck(deck){
- if(!canPlayCards()||cardDuelToken!==null||!CardSystem.validCardDeck(deck,progress.cards.owned))return false;
- progress.cards.deck=[...deck];save();return true;
-}
-function beginCardDuel(opponent){
- if(!canPlayCards()||cardDuelToken!==null||!availableCardOpponents().includes(opponent))return null;
- const token=++cardDuelSequence;cardDuelToken={token,opponent};return token;
-}
-function finishCardDuel(token,winner){
- if(!cardDuelToken||cardDuelToken.token!==token||!canPlayCards()||!['player','ai','draw'].includes(winner))return null;
- const {opponent}=cardDuelToken;cardDuelToken=null;let reward=null;
- if(winner==='player'){
-  const cards=progress.cards;cards.wins[opponent]=Math.min(999999,cards.wins[opponent]+1);
-  if(!cards.claimed.includes(opponent)){cards.claimed.push(opponent);const id=CardSystem.CARD_OPPONENTS[opponent].prize;if(!cards.owned.includes(id))cards.owned.push(id);reward=CardSystem.CARD_CATALOG[id].name;}
- }
- save();return {winner,reward};
-}
+const cardTable = CardSystem.createCardTable({
+ collection: () => progress.cards,
+ availableCardOpponents,
+ canPlay: canPlayCards,
+ save,
+});
 
 // v8: permanent crew departure and a single, persistent named enemy encounter.
 // Insert before final bootstrap, then call installBetrayalTypes() once.
@@ -1330,9 +1319,7 @@ window.BulkCampaign=Object.freeze({
  suspend(){dubbing.stop();soundEffects.stop();audioCtx?.close().catch(()=>{});audioCtx=null;shellSuspended=true;keys={};mouse.down=mouse.right=false;save();},
  resume(){shellSuspended=false;last=performance.now();lastRendered=last;accumulator=0;},
  save,
- canPlayCards,availableCardOpponents,saveCardDeck,beginCardDuel,finishCardDuel,
- getCardCollection(){return CardSystem.normalizeCardCollection(progress.cards);},
- cancelCardDuel(){cardDuelToken=null;},
+ canPlayCards, ...cardTable,
  canPlayBird(){return active&&terminalPanelOpen&&mode==='panel'&&nearShipTerminal();},
  get mode(){return mode;},get active(){return active;}
 });

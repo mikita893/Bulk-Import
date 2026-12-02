@@ -95,6 +95,47 @@ function validCardCollection(c) {
     c.claimed.every(id=>Object.hasOwn(CARD_OPPONENTS,id)&&c.owned.includes(CARD_OPPONENTS[id].prize));
 }
 function normalizeCardCollection(c) { return validCardCollection(c)?JSON.parse(JSON.stringify(c)):createCardCollection(); }
+// A table gets its collection from the campaign or the console. Both use the same duel and reward rules.
+function createCardTable({collection, availableCardOpponents, canPlay = () => true, save}) {
+  let sequence = 0;
+  let duel = null;
+  return {
+    availableCardOpponents,
+    getCardCollection() { return normalizeCardCollection(collection()); },
+    cancelCardDuel() { duel = null; },
+    saveCardDeck(deck) {
+      const cards = collection();
+      if (!canPlay() || duel || !validCardDeck(deck, cards.owned)) return false;
+      cards.deck = [...deck];
+      save();
+      return true;
+    },
+    beginCardDuel(opponent) {
+      if (!canPlay() || duel || !availableCardOpponents().includes(opponent)) return null;
+      duel = {token: ++sequence, opponent};
+      return duel.token;
+    },
+    finishCardDuel(token, winner) {
+      if (!duel || duel.token !== token || !canPlay() || !['player', 'ai', 'draw'].includes(winner)) return null;
+      const {opponent} = duel;
+      duel = null;
+      let reward = null;
+      if (winner === 'player') {
+        const cards = collection();
+        cards.wins[opponent] = Math.min(999999, cards.wins[opponent] + 1);
+        if (!cards.claimed.includes(opponent)) {
+          cards.claimed.push(opponent);
+          const id = CARD_OPPONENTS[opponent].prize;
+          if (!cards.owned.includes(id)) cards.owned.push(id);
+          reward = CARD_CATALOG[id].name;
+        }
+      }
+      save();
+      return {winner, reward};
+    },
+  };
+}
+
 const cardOther = side => side==='player'?'ai':'player';
 function cardRandom(s) { s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296; }
 function shuffleCards(s, array) { const a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.floor(cardRandom(s)*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a; }
@@ -198,6 +239,6 @@ function chooseCardAI(s) {
   return best||{type:'pass'};
 }
 const BulkCards=Object.freeze({CARD_CATALOG,CARD_ROWS,CARD_ROW_NAMES,CARD_STARTER,CARD_OWNABLE,CARD_OPPONENTS,CARD_ABILITY_TEXT,
-  validCardDeck,createCardCollection,validCardCollection,normalizeCardCollection,newCardMatch,cardUnitPower,cardRowScore,cardScore,cardActions,applyCardMove,nextCardRound,chooseCardAI});
+  createCardTable,validCardDeck,createCardCollection,validCardCollection,normalizeCardCollection,newCardMatch,cardUnitPower,cardRowScore,cardScore,cardActions,applyCardMove,nextCardRound,chooseCardAI});
 if(typeof window!=='undefined')window.BulkCards=BulkCards;
 if(typeof module!=='undefined')module.exports=BulkCards;

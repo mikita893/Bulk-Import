@@ -63,8 +63,9 @@ console.log('PASS shipped v10 validators: upgrades/defenses/relations, ZIPsert c
 // v16 collection is optional in old format-10 saves; explicit corrupt data still rejects.
 const beforeCards=clone(p);delete beforeCards.cards;assert(cx.validProgress(beforeCards));
 const corruptCards=clone(p);corruptCards.cards.deck.push('sf-hero');assert(!cx.validProgress(corruptCards));
-Object.assign(cx,{active:true,cardShopOpen:true,mode:'panel',terminalPanelOpen:true,cardDuelToken:null,cardDuelSequence:0,nearShipTerminal:()=>true,save:()=>{},hud:()=>{},notify:()=>{}});
-for(const name of ['buyCampaignCard','canPlayCards','availableCardOpponents','crewAvailable','saveCardDeck','beginCardDuel','finishCardDuel'])vm.runInContext(declaration(name),cx);
+Object.assign(cx,{active:true,cardShopOpen:true,mode:'panel',terminalPanelOpen:true,nearShipTerminal:()=>true,save:()=>{},hud:()=>{},notify:()=>{}});
+for(const name of ['buyCampaignCard','canPlayCards','availableCardOpponents','crewAvailable'])vm.runInContext(declaration(name),cx);
+Object.assign(cx,cx.CardSystem.createCardTable({collection:()=>cx.progress.cards,availableCardOpponents:cx.availableCardOpponents,canPlay:cx.canPlayCards,save:cx.save}));
 cx.progress=clone(p);cx.progress.credits=1000;assert(cx.buyCampaignCard('sf-bulk3'));assert.equal(cx.progress.credits,840);assert(!cx.buyCampaignCard('sf-bulk3'));assert(!cx.buyCampaignCard('prize-vael'));assert(!cx.buyCampaignCard('toString'));
 assert(cx.saveCardDeck([...cx.progress.cards.deck,'sf-bulk3']));const token=cx.beginCardDuel('vael');assert.equal(cx.beginCardDuel('syra'),null);assert(!cx.saveCardDeck(cx.progress.cards.deck));assert.equal(cx.finishCardDuel(token+1,'player'),null);assert(cx.finishCardDuel(token,'player').reward);assert.equal(cx.finishCardDuel(token,'player'),null);
 const repeat=cx.beginCardDuel('vael');assert.equal(cx.finishCardDuel(repeat,'player').reward,null);assert.equal(cx.progress.cards.wins.vael,2);assert.equal(cx.progress.credits,840);assert(cx.validProgress(cx.progress));

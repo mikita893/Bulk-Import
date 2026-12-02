@@ -19,5 +19,5 @@ const output=versioned(read('multiplayer/client-shell.html'))
  .replace('/*CLIENT_APP*/',()=>app);
 fs.writeFileSync(path.join(root,release.filename),output);
 fs.writeFileSync(path.join(root,'index.html'),'<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url='+release.filename+'"><title>Bulk Import v'+release.major+'</title></head><body style="background:#07121d;color:#dff5f5;font:18px Arial;padding:40px"><h1>Bulk Import: Wspólna Galaktyka</h1><p><a style="color:#80e9e2" href="'+release.filename+'">Otwórz grę v'+release.major+' — kampania solo i multiplayer</a></p></body></html>\n');
-console.log('Built '+release.filename+' ('+Buffer.byteLength(output)+' bytes): standalone campaign + multiplayer + Bird Game 3 + Gwintforce + CSV Double + Sudoku + Metro Import 3D + Apex Souls + Grand Theft CSV + Importic');
+console.log('Built '+release.filename+' ('+Buffer.byteLength(output)+' bytes): standalone campaign + multiplayer + Bird Game 3 + Gwintforce + CSV Double + Sudoku + Metro Import 3D + Apex Souls + Grand Theft CSV + Importic + Cellule Obscure');
 console.log('GitHub Pages: '+require('../deploy/pages/build.cjs').buildPages());
