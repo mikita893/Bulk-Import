@@ -24,3 +24,12 @@ jobs:
             Bulk-Import-v32.html
             docs/index.html
           if-no-files-found: error
+      - name: Check offline, Pages and multiplayer in Chromium
+        timeout-minutes: 12
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.58.2 --ignore-scripts --no-audit --no-fund
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          export BULK_CHROMIUM="$(which google-chrome)"
+          node tests/console-browser.cjs
+          node tests/pages-browser.cjs
+          node tests/multiplayer-browser.cjs
