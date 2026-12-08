@@ -89,6 +89,7 @@ function shipTerminalMenu(){
  button('Zbrojownia / modyfikacje',()=>open(shopMenu));
  button('Archiwum kampanii / zapis',()=>open(saveMenu));if(nullAct(progress.nullStory))button('Protokół NULL / dziennik',()=>nullJournal(base));
  button('Rekreacja: Bird Game 3',()=>window.parent.BulkUnified.openBird());
+ button('Rekreacja: Bus Fever Party',()=>window.parent.BulkUnified.openBus());
  button('Rekreacja: Gwintforce / wojna rekordów',()=>window.parent.BulkUnified.openCards());
  button('Wróć na pokład',back);
 }

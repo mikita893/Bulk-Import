@@ -13,7 +13,7 @@ const select = id => '[data-game="' + id + '"]';
 const gameScreens = {
   campaign: '#campaign-frame', bird: '#bird-start', cards: '[data-rival="excel"]',
   double: '#double-sudoku', sudoku: '#sudoku-grid', runner: '#runner-world',
-  souls: '#souls-world', city: '#city-world', colony: '#col-world', obscure: '[data-ob="attack"]',
+  souls: '#souls-world', city: '#city-world', colony: '#col-world', obscure: '[data-ob="attack"]', bus: '.bf-lot canvas',
 };
 
 async function unlock(page) {
@@ -160,7 +160,7 @@ async function unlock(page) {
       await online.locator('#open-console').click();
     }
     assert.deepEqual(errors, []);
-    console.log('PASS console password, all ten local entries, nested returns, saves, mobile, offline and both online rooms.');
+    console.log('PASS console password, all eleven local entries, nested returns, saves, mobile, offline and both online rooms.');
   } finally {
     await browser.close();
     if (server.server.listening) await server.close();
