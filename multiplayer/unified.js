@@ -146,6 +146,12 @@
       allowed: (colony) => colony.game.progress.wins > 0,
       mount: (host, options) => new BulkObscureGame(host, options),
     },
+    bus: {
+      title: 'Bus Fever Party',
+      parent: 'campaign',
+      allowed: (campaign) => campaign.api?.canPlayBird(),
+      mount: (host, options) => new BulkBusGame(host, options),
+    },
   };
   const onlineModes = {
     coop: 'Kooperacja · Import oddziałowy',

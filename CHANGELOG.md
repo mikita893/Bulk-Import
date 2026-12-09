@@ -2,6 +2,14 @@
 
 Historia zmian gry. Każde nowe wydanie otrzymuje osobny wpis na początku tego pliku, z datą, nazwą HTML, nowymi funkcjami, poprawkami i informacją o zgodności zapisów.
 
+## v32.0.0 — 2026-12-08
+
+[Bulk-Import-v32.html](Bulk-Import-v32.html) · [Graj na GitHub Pages](https://mikita893.github.io/Bulk-Import/)
+
+- Bus Fever Party w terminalu statku i konsoli. 12 parkingów 3D, trzy zatoki i pasażerowie oznaczeni kolorem oraz literą linii.
+- Priorytet, zatoka VIP od poziomu 4, cofanie ruchów i powtarzanie plansz.
+- Osobny zapis minigry. Format zapisów kampanii i pozostałych gier bez zmian.
+
 ## v31.0.0 — 2026-12-02
 
 [Bulk-Import-v31.html](Bulk-Import-v31.html) · [Graj na GitHub Pages](https://mikita893.github.io/Bulk-Import/)

@@ -1,0 +1,24 @@
+#bus-host{flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse at top,#193957,#091624 75%);color:#f3f8ff}
+.bf{width:min(100%,680px);margin:auto;padding:12px;display:flex;flex-direction:column;gap:9px;font:15px system-ui,sans-serif}
+.bf .bf-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.bf button,.bf select{font:600 14px system-ui;color:#eff8ff;background:#213953;border:1px solid #54718c;border-radius:10px;padding:9px;min-height:38px;letter-spacing:normal;text-transform:none;touch-action:manipulation}
+.bf button:enabled:hover,.bf button[aria-pressed=true],.bf .bf-next{background:#ffcf51;color:#14243a}
+.bf .bf-queue{display:flex;align-items:center;gap:4px;overflow:hidden;min-height:47px}
+.bf .bf-person{flex:1;max-width:38px;text-align:center;color:#102031;font-weight:900;min-width:0}
+.bf-person:before{content:'';display:block;width:13px;height:13px;border-radius:50%;margin:0 auto 2px;background:var(--line)}
+.bf-person span{display:block;background:var(--line);border-radius:8px 8px 3px 3px;padding:2px 0}
+.bf-person:first-child{outline:2px solid white;outline-offset:1px;border-radius:5px;margin-left:4px}
+.bf-bays{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bf-bays>div{border:2px dashed #5e758c;border-radius:10px;text-align:center;padding:6px 1px;font-weight:700;font-size:14px}
+.bf-bays>div:last-child{border-color:#e0ac49;color:#ffcf51}
+.bf-bays .full-bay{background:var(--line);color:#112237!important;border-style:solid;border-color:var(--line)}
+.bf-lot{position:relative;width:100%;height:min(90vw,max(310px,calc(100dvh - 360px)),610px);background:repeating-linear-gradient(90deg,#20364a 0 24px,#243b4e 24px 48px);border-radius:18px;overflow:hidden}
+.bf-lot canvas{width:100%;height:100%;display:block}
+.bf .bf-lot button,.bf .bf-lot button:enabled:hover{position:absolute;transform:translate(-50%,-50%);background:transparent;border:0;color:#09192e;display:flex;align-items:center;justify-content:center;gap:.12em;padding:0;min-height:0;min-width:0;box-shadow:none;line-height:1;outline-offset:-3px}
+.bf .bf-lot button:hover,.bf .bf-lot button:focus-visible{outline:2px solid white}
+.bf-lot strong{font:900 1.45em/1 Arial}
+.bf-lot span{font:bold .75em/1.1 Arial;background:#ffffffdb;padding:2px;border-radius:4px;white-space:nowrap}
+.bf-status{min-height:2.6em;color:#d9ecff;line-height:1.3}
+.bf-actions button{flex:auto}
+.bf .bf-label{font-size:12px;letter-spacing:1.4px;color:#99d9e8;font-weight:800}
+@media(max-width:500px){.bf{padding:9px;gap:7px}.bf button,.bf select{font-size:13px;padding:7px}.bf .bf-lot button{gap:0}.bf-lot span{font-size:max(10px,.72em)}}

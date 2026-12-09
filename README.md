@@ -1,14 +1,20 @@
-# Bulk Import: Wspólna Galaktyka — v31
+# Bulk Import: Wspólna Galaktyka — v32
 
 Historia zmian: [CHANGELOG.md](CHANGELOG.md) — aktualizowana przy każdym nowym wydaniu, począwszy od v16.
 
-**Jedna gra, jeden plik, dwa sposoby uruchomienia:** [Bulk-Import-v31.html](Bulk-Import-v31.html). Nowa wspólna gałąź: [`feature/bulk-import-unified-v13`](https://github.com/mikita893/Bulk-Import/tree/feature/bulk-import-unified-v13). Zawiera pełną kampanię 3D, kooperację, Salesforce kontra Excel i minigry **Bird Game 3**, **Gwintforce: Wojna rekordów**, **CSV Double**, **Sudoku**, **Metro Import 3D**, **Apex Souls 3D**, **Grand Theft CSV: Vice Import**, **Importic: Kolonia Legacy** i **Cellule Obscure**. Wcześniejsze wydania HTML i gałęzie pozostają zachowane.
+**Jedna gra, jeden plik, dwa sposoby uruchomienia:** [Bulk-Import-v32.html](Bulk-Import-v32.html). Nowa wspólna gałąź: [`feature/bulk-import-unified-v13`](https://github.com/mikita893/Bulk-Import/tree/feature/bulk-import-unified-v13). Zawiera pełną kampanię 3D, kooperację, Salesforce kontra Excel i minigry **Bird Game 3**, **Gwintforce: Wojna rekordów**, **CSV Double**, **Sudoku**, **Metro Import 3D**, **Apex Souls 3D**, **Grand Theft CSV: Vice Import**, **Importic: Kolonia Legacy**, **Cellule Obscure** i **Bus Fever Party**. Wcześniejsze wydania HTML i gałęzie pozostają zachowane.
 
 ## Konsola gier
 
-W menu głównym wybierz **Konsola** lub naciśnij klawisz pod **Esc**. Wpisz tajne hasło i zatwierdź Enterem. Możesz od razu wybrać kampanię albo dowolną z dziewięciu minigier. **Wróć do konsoli** otwiera ponownie listę. Po odświeżeniu strony konsola znowu poprosi o hasło.
+W menu głównym wybierz **Konsola** lub naciśnij klawisz pod **Esc**. Wpisz tajne hasło i zatwierdź Enterem. Możesz od razu wybrać kampanię albo dowolną z dziesięciu minigier. **Wróć do konsoli** otwiera ponownie listę. Po odświeżeniu strony konsola znowu poprosi o hasło.
 
 Minigry korzystają ze swoich zapisów. Gwintforce w konsoli ma osobną talię i kolekcję nagród. Sam wybór gry pozostawia postęp jej poprzedniczek bez zmian. Na serwerze z aktywnym multiplayerem konsola umożliwia również utworzenie pokoju kooperacji lub VS.
+
+## Bus Fever Party
+
+W terminalu statku (E) wybierz **Rekreacja → Bus Fever Party** lub uruchom grę z konsoli. Kliknij albo dotknij pojazdu. Musi mieć wolną drogę do krawędzi w kierunku strzałki. Litera i kolor wskazują linię. Samochód zabiera 3 osoby, autobus 5. Pasażerowie wsiadają od lewej. Pełny pojazd zwalnia zatokę.
+
+Masz trzy zatoki. Raz na planszę **Zapełnij pierwszy** przepuszcza pasażerów pierwszego zaparkowanego pojazdu. Od poziomu 4 przycisk **VIP** przenosi wybrany pojazd do dodatkowej zatoki nawet z zablokowanego miejsca. Możesz cofać ruchy i powtarzać odblokowane poziomy. Gra zapisuje postęp osobno w tej przeglądarce.
 
 ## Protokół NULL
 
@@ -18,9 +24,9 @@ Archiwum Usuniętych, Rollback Sumienia i FINAL_FINAL_REAL_v7 mają własne mapy
 
 ## Pobierz HTML i graj lokalnie
 
-Pobierz **Bulk-Import-v31.html** i otwórz go w przeglądarce z WebGL. Wystarcza ten jeden plik: kampania, Three.js, grafika, dźwięki, Bird Game 3, Gwintforce, CSV Double, Sudoku, Metro Import, Apex Souls, Vice Import, Importic i Cellule Obscure są osadzone. Nie potrzebujesz serwera, połączenia z Internetem ani pozostałych plików repozytorium.
+Pobierz **Bulk-Import-v32.html** i otwórz go w przeglądarce z WebGL. Wystarcza ten jeden plik: kampania, Three.js, grafika, dźwięki, Bird Game 3, Gwintforce, CSV Double, Sudoku, Metro Import, Apex Souls, Vice Import, Importic, Cellule Obscure i Bus Fever Party są osadzone. Nie potrzebujesz serwera, połączenia z Internetem ani pozostałych plików repozytorium.
 
-Menu automatycznie rozpoznaje uruchomienie z pliku. **Kampania solo działa offline; Bird Game 3 i Gwintforce uruchomisz w terminalu na statku; CSV Double otworzysz wewnątrz Bird Game 3, a Sudoku wewnątrz CSV Double. Kooperacja, VS oraz dołączanie do pokoju są wyszarzone.** Tryb lokalny nie otwiera WebSocketów i nie pobiera konfiguracji. Rekord minigry i kampania zapisują się w localStorage, jeżeli przeglądarka na to pozwala. Różne pliki mogą mieć odrębną pamięć: przed zmianą wydania wyeksportuj kampanię do JSON, a następnie ją zaimportuj.
+Menu automatycznie rozpoznaje uruchomienie z pliku. **Kampania solo działa offline; Bird Game 3, Bus Fever Party i Gwintforce uruchomisz w terminalu na statku; CSV Double otworzysz wewnątrz Bird Game 3, a Sudoku wewnątrz CSV Double. Kooperacja, VS oraz dołączanie do pokoju są wyszarzone.** Tryb lokalny nie otwiera WebSocketów i nie pobiera konfiguracji. Rekord minigry i kampania zapisują się w localStorage, jeżeli przeglądarka na to pozwala. Różne pliki mogą mieć odrębną pamięć: przed zmianą wydania wyeksportuj kampanię do JSON, a następnie ją zaimportuj.
 
 ## Publiczny link do solo — GitHub Pages
 

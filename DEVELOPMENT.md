@@ -1,6 +1,6 @@
 # Czytelne źródła Bulk Import
 
-Ta gałąź, `dev/readable-source`, zawiera tę samą grę v31 co `feature/bulk-import-unified-v13`, z sformatowanymi własnymi źródłami i dodatkową dokumentacją. Wygenerowany plik HTML pozostaje samodzielny; większa liczba białych znaków nie zmienia mechanik. Biblioteka Three.js i historyczne HTML nie są formatowane.
+Ta gałąź, `dev/readable-source`, zawiera tę samą grę v32 co `feature/bulk-import-unified-v13`, z sformatowanymi własnymi źródłami i dodatkową dokumentacją. Wygenerowany plik HTML pozostaje samodzielny; większa liczba białych znaków nie zmienia mechanik. Biblioteka Three.js i historyczne HTML nie są formatowane.
 
 ## Pierwsze uruchomienie
 
@@ -12,7 +12,7 @@ npm run build:client
 npm start
 ```
 
-Otwórz http://localhost:3000. Sam `Bulk-Import-v31.html` można też otworzyć lokalnie z dysku. Wtedy multiplayer jest wyszarzony. Minigry otwiera się w kampanii przez terminal przy hologramie (E). Bezpośredni wybór gier obsługuje konsola chroniona hasłem w menu głównym.
+Otwórz http://localhost:3000. Sam `Bulk-Import-v32.html` można też otworzyć lokalnie z dysku. Wtedy multiplayer jest wyszarzony. Minigry otwiera się w kampanii przez terminal przy hologramie (E). Bezpośredni wybór gier obsługuje konsola chroniona hasłem w menu głównym.
 
 ## Mapa modułów
 
@@ -235,3 +235,7 @@ Teksty i katalog nagrań pochodzą z `campaign/null-dialogues.js`. Reguły odblo
 Katalog w `multiplayer/unified.js` wiąże tytuł gry, jej zwykłego rodzica, warunek wejścia i konstruktor ekranu. Kampania i konsola korzystają z tych samych konstruktorów. Stos otwartych gier wyznacza cel powrotu oraz odpowiada za pauzę, wznowienie i zwolnienie zasobów. Obie drogi do Gwintforce używają `BulkCards.createCardTable`. Kolekcja konsoli ma klucz `bulk-import-aboba-cards-v1`.
 
 `node tests/console-browser.cjs` sprawdza hasło, wszystkie pozycje, zagnieżdżanie gier, pobrany HTML, publiczny tryb solo oraz pokoje kooperacji i VS.
+
+## v32 — Bus Fever Party
+
+Terminal i konsola montują tę samą grę. Plik `minigames/bus-sim.js` generuje plansze w odwrotnej kolejności wyjazdów i obsługuje zatoki. `bus-render.js` rysuje parking Three.js, a `bus-game.js` odtwarza zapisane ruchy z klucza `bulk-import-bus-v1`. Zmiana generatora wymaga uwzględnienia istniejących zapisów. Testy plansz uruchom przez `node --test tests/bus.test.cjs`. Wejście z terminala i cofanie po powrocie sprawdza `npm run test:pages`.

@@ -21,6 +21,7 @@ const gameScreens = {
   city: '#city-world',
   colony: '#col-world',
   obscure: '[data-ob="attack"]',
+  bus: '.bf-lot canvas',
 };
 
 async function unlock(page) {
@@ -212,7 +213,7 @@ async function unlock(page) {
     }
     assert.deepEqual(errors, []);
     console.log(
-      'PASS console password, all ten local entries, nested returns, saves, mobile, offline and both online rooms.',
+      'PASS console password, all eleven local entries, nested returns, saves, mobile, offline and both online rooms.',
     );
   } finally {
     await browser.close();

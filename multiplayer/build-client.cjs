@@ -83,6 +83,9 @@ const app =
     'minigames/city-game.js',
     'minigames/colony-sim.js',
     'minigames/colony-render.js',
+    'minigames/bus-sim.js',
+    'minigames/bus-render.js',
+    'minigames/bus-game.js',
     'minigames/obscure-game.js',
     'minigames/colony-game.js',
     'multiplayer/unified.js',
@@ -106,6 +109,7 @@ const output = versioned(read('multiplayer/client-shell.html'))
         'minigames/souls-game.css',
         'minigames/city-game.css',
         'minigames/colony-game.css',
+        'minigames/bus-game.css',
         'minigames/obscure-game.css',
       ]
         .map(read)
