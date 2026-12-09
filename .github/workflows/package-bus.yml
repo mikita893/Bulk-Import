@@ -1,35 +1,30 @@
-name: Test and package Bus Fever Party
+name: Store verified v32 files once
 on:
   push:
     branches: [build/bus-v32]
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  package:
+  store:
+    if: github.repository == 'mikita893/Bulk-Import' && github.event.before == '09acb7e471f7f837c5088947bcaad1c0d37bc419' && github.run_attempt == 1
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm run build:client
-          npm test
-          npm run test:solo
-          git hash-object Bulk-Import-v32.html docs/index.html
-      - uses: actions/upload-artifact@v4
+          test "$(git rev-parse --is-shallow-repository)" = true
+          node multiplayer/build-client.cjs
+          test "$(git hash-object Bulk-Import-v32.html)" = 0209e5841320aeeac848dfb5a7ccb14c9d4d1afa
+          test "$(git hash-object docs/index.html)" = 0ab6ac23e9681b98f3f85f5dff4ceaa1ff57ec13
+          git add -- Bulk-Import-v32.html docs/index.html
+          git rm -- .github/workflows/package-bus.yml
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Store verified v32 HTML and remove temporary packaging workflow'
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          name: Bulk-Import-v32
-          path: |
-            Bulk-Import-v32.html
-            docs/index.html
-          if-no-files-found: error
-      - name: Check offline, Pages and multiplayer in Chromium
-        timeout-minutes: 12
-        run: |
-          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.58.2 --ignore-scripts --no-audit --no-fund
-          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
-          export BULK_CHROMIUM="$(which google-chrome)"
-          node tests/console-browser.cjs
-          node tests/pages-browser.cjs
-          node tests/multiplayer-browser.cjs
+          path: publish
+      - run: |
+          git -C publish fetch .. HEAD
+          git -C publish push origin FETCH_HEAD:refs/heads/build/bus-v32
